@@ -617,8 +617,10 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
     const isOne = slot === "va1";
     const input = $(isOne ? "input1" : "input2");
     const hint = $(isOne ? "sync1" : "sync2");
-    if (!input || !hint) return;
+    if (!input) return;
+    // Nilai tetap diperbarui walaupun elemen notifikasi VA 2 disembunyikan/dihapus.
     input.value = value || "";
+    if (!hint) return;
     if (animate && value && value !== CLEAR_SIGNAL) {
       hint.innerHTML = '<span class="waveDots"><i></i><i></i><i></i><i></i><i></i></span>';
       setTimeout(() => { hint.textContent = ""; }, 900);
