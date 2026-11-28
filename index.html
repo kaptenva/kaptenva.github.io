@@ -294,33 +294,226 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
   .vaRow{grid-template-columns:52px minmax(0,1fr) 46px!important}
 }
 
-/* Toolbar dan halaman catatan */
+/* Toolbar dan halaman Withdraw */
 .appHeader{justify-content:flex-start!important;gap:8px!important}
 .toolbarLeft{display:flex;align-items:center;gap:8px}
 .toolbarBtn{height:42px;min-width:42px;padding:0 12px;border-radius:11px;background:#eef4ff;color:#1748a0;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
 .toolbarBtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
-.notesPage{padding:8px 0 18px}
-.notesTop{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
-.notesTop h2{font-size:21px;margin:0;flex:1;color:#14264a}
-.noteEditor{border:1px solid #d7dce5;border-radius:15px;padding:12px;background:#fff;margin-bottom:14px}
-.noteField{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px;font:inherit;font-size:15px;margin:5px 0 9px;color:#14264a}
-textarea.noteField{min-height:130px;resize:vertical}
-.noteActions{display:flex;gap:8px;flex-wrap:wrap}
-.noteAction{padding:9px 13px;border-radius:10px;background:#1762e8;color:#fff;font-size:14px}
-.noteAction.secondary{background:#eaf0fb;color:#1748a0}
-.noteAction.danger{background:#dc263d;color:#fff;width:auto;font-size:14px}
-.noteList{display:grid;gap:9px}
-.noteCard{border:1px solid #d8e0ed;border-radius:13px;padding:11px;background:#fff}
-.noteCard.pinned{border-color:#e3b341;background:#fffdf5}
-.noteCardHead{display:flex;align-items:center;gap:8px}
-.noteCardHead strong{flex:1;overflow-wrap:anywhere}
-.noteBody{white-space:pre-wrap;overflow-wrap:anywhere;color:#42516a;font-size:14px;margin:8px 0}
-.noteMeta{font-size:11px;color:#8792a5}
-.noteCardActions{display:flex;gap:6px;flex-wrap:wrap}
-.noteCardActions button{font-size:12px;padding:7px 9px;border-radius:8px;background:#edf2fb;color:#244b87}
-.noteCardActions button.deleteNote{background:#fff0f0;color:#b42335}
+.withdrawPage{padding:8px 0 18px}
+.withdrawHistoryBtn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(110deg,#4f46e5,#7c3aed);color:#fff;padding:9px 13px;border-radius:10px;font-size:14px}
+.withdrawHistoryBtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+.withdrawHistoryPanel{border:2px solid #7651d8;border-radius:12px;padding:9px;background:#f7f4ff;margin:0 0 12px}
+.withdrawHistoryPanel h3{margin:0 0 8px;color:#4c2b9b;font-size:16px}
+.withdrawHistoryList{display:grid;gap:6px;max-height:220px;overflow:auto}
+.withdrawTaskText{font-size:18px!important;font-weight:750;line-height:1.4!important}
+.withdrawTaskMain{flex:1;min-width:0}
+.withdrawHistoryEntry{background:#fff;border:1px solid #d8cafa;border-radius:9px;padding:8px;color:#32245c;overflow-wrap:anywhere}
+.withdrawHistoryEntry small{display:block;color:#7c6a9f;margin-top:4px}
+/* Daftar tugas dan riwayat memakai satu kolom kartu yang seragam */
+.withdrawTasks,.withdrawHistoryList{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.withdrawTask{border:1px solid #b8d8c5;border-radius:9px;padding:8px;background:#fff;min-height:46px}
+.withdrawHistoryEntry{display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0}
+.withdrawHistoryEntry strong{flex:1;min-width:0;overflow-wrap:anywhere}
+.withdrawHistoryEntry small{flex-shrink:0;margin:0;font-size:11px}
+.withdrawRestore{width:30px;height:30px;padding:5px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #16834b;border-radius:7px;background:#eafaf0;color:#087b35;flex-shrink:0}
+.withdrawRestore svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.withdrawTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 14px}
+.withdrawTop h2{font-size:21px;margin:0;flex:1;color:#14264a}
+.withdrawPanel{border:2px solid #245bd6;border-radius:13px;padding:9px;background:#fff;margin-bottom:11px}
+.withdrawLabel{display:block;font-weight:700;color:#173d91;margin-bottom:5px}
+.withdrawInput{width:100%;min-height:66px;height:66px;resize:vertical;border:2px solid #245bd6;border-radius:9px;padding:8px;font:inherit;font-size:14px;color:#14264a;box-sizing:border-box}
+.withdrawStatus{font-size:12px;margin-top:6px;color:#64748b}
+.withdrawTasks{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+/* Kartu Tugas Withdraw mengikuti susunan satu baris seperti Riwayat Hapus */
+.withdrawTask{display:flex;align-items:center;gap:10px;border:1px solid #d8cafa;border-radius:12px;padding:10px 12px;background:#fff;min-width:0;min-height:66px;color:#32245c;box-shadow:0 1px 2px #32245c0a}
+.withdrawTaskText{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#32245c;font-size:20px;font-weight:800;line-height:1.35}
+.withdrawCopy,.withdrawDelete{width:42px;height:42px;padding:7px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;flex-shrink:0}
+.withdrawCopy{border:1px solid #2862bd;background:#edf4ff;color:#2456a6}
+.withdrawDelete{border:1px solid #d52c3a;background:#fff0f1;color:#c51f32}
+.withdrawCopy svg,.withdrawDelete svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.empty{border:1px dashed #cbd5e1;border-radius:12px;padding:18px;text-align:center;color:#8792a5;font-size:14px}
 .hidden{display:none!important}
-@media(max-width:480px){.toolbarBtn{height:39px;min-width:39px;padding:0 9px}.notesTop h2{font-size:19px}}
+@media(max-width:480px){.toolbarBtn{height:39px;min-width:39px;padding:0 9px}.withdrawTop h2{font-size:19px}}
+/* Penyempurnaan ukuran kartu tugas dan warna lembut kolom input */
+.withdrawPanel{background:#f0f5ff;border-color:#315fae}
+.withdrawInput{background:#fff;border-color:#315fae}
+.withdrawTask{min-height:52px;padding:6px 9px;border:2px solid #25845b;border-radius:10px;gap:8px;box-shadow:none}
+.withdrawTaskText{font-size:18px;line-height:1.25}
+.withdrawCopy,.withdrawDelete{width:36px;height:36px;padding:6px;border-width:1.5px;border-radius:9px}
+.withdrawCopy svg,.withdrawDelete svg{width:19px;height:19px}
+
+/* Penyempurnaan lanjutan: kartu lebih ringkas, garis berwarna, ikon lebih tegas */
+.withdrawTasks{gap:6px}
+.withdrawTask{min-height:43px;padding:4px 7px;gap:7px;border:2px solid #3977bd;border-radius:9px}
+.withdrawTask:nth-child(4n+1){border-color:#287e68}
+.withdrawTask:nth-child(4n+2){border-color:#3977bd}
+.withdrawTask:nth-child(4n+3){border-color:#8a62c7}
+.withdrawTask:nth-child(4n){border-color:#c18a35}
+.withdrawTaskText{font-size:16px!important;line-height:1.2!important}
+.withdrawCopy,.withdrawDelete,.withdrawRestore{width:32px;height:32px;min-width:32px;padding:5px;border-width:2px;border-radius:8px}
+.withdrawCopy{background:#c7dcff;border-color:#2456a6;color:#174782}
+.withdrawDelete{background:#ffd0d5;border-color:#b91f35;color:#94172a}
+.withdrawRestore{background:#bcefd0;border-color:#087b45;color:#075c35}
+.withdrawCopy svg,.withdrawDelete svg,.withdrawRestore svg{width:18px;height:18px;stroke-width:2.4}
+
+
+/* Ikon aksi solid seperti contoh: warna kuat dan simbol putih */
+.withdrawCopy,.withdrawDelete,.withdrawRestore{
+  width:38px;height:38px;min-width:38px;padding:7px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid transparent;border-radius:11px;flex-shrink:0;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);
+}
+.withdrawCopy{background:#1260dc;border-color:#0b4fbd;color:#fff}
+.withdrawDelete{background:#df2638;border-color:#b91c2c;color:#fff}
+.withdrawRestore{background:#08a847;border-color:#07853a;color:#fff}
+.withdrawCopy svg,.withdrawDelete svg,.withdrawRestore svg{
+  width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.5;
+  stroke-linecap:round;stroke-linejoin:round
+}
+
+
+/* Penyesuaian terbaru: warna tombol kalem dan kartu riwayat lebih kecil */
+.withdrawCopy{background:#dceafe!important;border:1.5px solid #8eaddb!important;color:#315f9e!important;box-shadow:none!important}
+.withdrawDelete{background:#fbe1e4!important;border:1.5px solid #d9a0a8!important;color:#a94b57!important;box-shadow:none!important}
+.withdrawRestore{background:#dff2e6!important;border:1.5px solid #91c4a4!important;color:#32784d!important;box-shadow:none!important}
+.withdrawCopy svg,.withdrawDelete svg,.withdrawRestore svg{stroke:currentColor!important;stroke-width:2.3!important}
+.withdrawHistoryList{gap:5px!important}
+.withdrawHistoryEntry{padding:5px 7px!important;min-height:34px!important;border-width:1.5px!important;border-radius:8px!important;gap:6px!important}
+.withdrawHistoryEntry strong{font-size:14px!important;line-height:1.2!important}
+.withdrawHistoryEntry small{font-size:10px!important;white-space:nowrap!important}
+.withdrawHistoryEntry .withdrawRestore{width:29px!important;height:29px!important;min-width:29px!important;padding:4px!important;border-radius:7px!important}
+.withdrawHistoryEntry .withdrawRestore svg{width:16px!important;height:16px!important}
+
+
+/* Informasi jumlah tugas aktif */
+.withdrawRemaining{
+  display:inline-flex;
+  align-items:center;
+  margin:2px 0 8px;
+  padding:6px 11px;
+  border:1.5px solid #8bb8a0;
+  border-radius:8px;
+  background:#edf7f0;
+  color:#286347;
+  font-size:13px;
+  font-weight:700;
+}
+
+
+/* Revisi: info sisa tugas lebih kecil dan tidak tebal; ikon warna tua cerah */
+.withdrawRemaining{
+  display:inline-flex!important;
+  width:auto!important;
+  min-height:0!important;
+  margin:1px 0 6px!important;
+  padding:3px 7px!important;
+  border:1px solid #9bb5cf!important;
+  border-radius:6px!important;
+  background:#e8f0f8!important;
+  color:#40566f!important;
+  font-size:11px!important;
+  line-height:1.25!important;
+  font-weight:400!important;
+}
+.withdrawCopy{
+  background:#2468d8!important;
+  border:1.5px solid #174fae!important;
+  color:#fff!important;
+}
+.withdrawDelete{
+  background:#d94355!important;
+  border:1.5px solid #ad2638!important;
+  color:#fff!important;
+}
+.withdrawRestore{
+  background:#219b5c!important;
+  border:1.5px solid #147742!important;
+  color:#fff!important;
+}
+.withdrawCopy svg,.withdrawDelete svg,.withdrawRestore svg{
+  stroke:#fff!important;
+  stroke-width:2.4!important;
+}
+
+
+/* Warna tombol aksi cerah seperti tombol Riwayat Hapus */
+.withdrawCopy,
+.withdrawDelete,
+.withdrawRestore{
+  border:1.5px solid transparent!important;
+  color:#fff!important;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.13)!important;
+}
+.withdrawCopy{
+  background:linear-gradient(135deg,#2785f5 0%,#1455d9 100%)!important;
+  border-color:#1249bd!important;
+}
+.withdrawDelete{
+  background:linear-gradient(135deg,#ff5968 0%,#d91f3d 100%)!important;
+  border-color:#b81731!important;
+}
+.withdrawRestore{
+  background:linear-gradient(135deg,#20c56b 0%,#078b45 100%)!important;
+  border-color:#08743d!important;
+}
+.withdrawCopy svg,
+.withdrawDelete svg,
+.withdrawRestore svg{
+  stroke:#fff!important;
+  stroke-width:2.5!important;
+}
+
+
+/* Tombol aksi tanpa garis tepi */
+.withdrawCopy,
+.withdrawDelete,
+.withdrawRestore{
+  border:0!important;
+  outline:0;
+}
+
+
+/* Ketebalan garis simbol ikon dibuat normal, bukan tebal */
+.withdrawCopy svg,
+.withdrawDelete svg,
+.withdrawRestore svg{
+  stroke-width:1.7!important;
+}
+
+
+/* Tombol navigasi VA dan WD tanpa logo, dengan garis kolom berwarna */
+.toolbarBtn.navVa{
+  border:2px solid #2878d0!important;
+  background:#eaf3ff!important;
+  color:#174f91!important;
+  font-weight:800;
+}
+.toolbarBtn.navWd{
+  border:2px solid #8054c7!important;
+  background:#f3edff!important;
+  color:#57349a!important;
+}
+.toolbarBtn.navVa svg,.toolbarBtn.navWd svg{display:none!important}
+
+
+/* Samakan ukuran tombol navigasi VA dan WD */
+.toolbarBtn.navVa,.toolbarBtn.navWd{
+  width:64px!important;
+  min-width:64px!important;
+  height:42px!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  justify-content:center!important;
+}
+@media(max-width:480px){
+  .toolbarBtn.navVa,.toolbarBtn.navWd{
+    width:58px!important;
+    min-width:58px!important;
+    height:39px!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -328,13 +521,11 @@ textarea.noteField{min-height:130px;resize:vertical}
 <main id="app">
   <header class="appHeader">
     <div class="toolbarLeft">
-      <button class="toolbarBtn" id="notesNav" type="button" aria-label="Catatan" title="Catatan">
-        <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h6"/></svg>
-        <span>Catatan</span>
-      </button>
-      <button class="toolbarBtn hidden" id="homeNav" type="button" aria-label="Kembali ke VA" title="Kembali ke VA">
-        <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H5V10M9 20v-7h6v7"/></svg>
+      <button class="toolbarBtn navVa" id="homeNav" type="button" aria-label="VA" title="VA">
         <span>VA</span>
+      </button>
+      <button class="toolbarBtn navWd" id="notesNav" type="button" aria-label="WD" title="WD">
+        <span>WD</span>
       </button>
     </div>
   </header>
@@ -349,7 +540,7 @@ textarea.noteField{min-height:130px;resize:vertical}
         </section>
         <section class="vaRow greenBorder">
           <span class="vaTag">VA 2</span>
-          <div class="inputWrap"><input class="vaInput" id="input2" type="text" autocomplete="off" aria-label="VA 2"><div class="syncHint" id="sync2" aria-live="polite"></div></div>
+          <div class="inputWrap"><input class="vaInput" id="input2" type="text" autocomplete="off" aria-label="VA 2"></div>
           <button class="copyVa greenCopy" id="copy2" type="button" title="Salin teks VA 2" aria-label="Salin teks VA 2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button>
         </section>
       </div>
@@ -357,21 +548,19 @@ textarea.noteField{min-height:130px;resize:vertical}
     <div class="status" id="appStatus" role="status"></div>
   </section>
 
-  <section id="notesPage" class="notesPage hidden">
-    <div class="notesTop"><h2>Catatan</h2></div>
-    <div class="noteEditor">
-      <label for="noteTitle">Judul catatan</label>
-      <input class="noteField" id="noteTitle" type="text" maxlength="120" placeholder="Masukkan judul (opsional)">
-      <label for="noteBody">Isi catatan</label>
-      <textarea class="noteField" id="noteBody" placeholder="Tulis catatan di sini..."></textarea>
-      <div class="noteActions">
-        <button class="noteAction" id="saveNote" type="button">Simpan</button>
-        <button class="noteAction secondary" id="newNote" type="button">Catatan baru</button>
-        <button class="noteAction secondary" id="cancelEdit" type="button">Batal edit</button>
-      </div>
-      <div class="status" id="noteStatus" role="status"></div>
+  <section id="notesPage" class="withdrawPage hidden">
+    <div class="withdrawTop">
+      <h2>Withdraw</h2>
+      <button class="withdrawHistoryBtn" id="toggleWithdrawHistory" type="button" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5M12 7v5l3 2"/></svg>Riwayat Hapus</button>
     </div>
-    <div class="noteList" id="noteList"></div>
+    <section class="withdrawHistoryPanel hidden" id="withdrawHistoryPanel"><h3>Riwayat Hapus</h3><div class="withdrawHistoryList" id="withdrawHistoryList"></div></section>
+    <div class="withdrawPanel">
+      <label class="withdrawLabel" for="withdrawWA">Kolom Withdraw</label>
+      <textarea class="withdrawInput" id="withdrawWA" placeholder="Masukan teks"></textarea>
+    </div>
+    <div class="withdrawLabel">Tugas Withdraw</div>
+    <div class="withdrawRemaining" id="withdrawRemaining" role="status">Sisa tugas Withdraw: 0</div>
+    <div class="withdrawTasks" id="withdrawTasks"></div>
   </section>
 </main>
 </div>
@@ -397,10 +586,13 @@ textarea.noteField{min-height:130px;resize:vertical}
   const $ = id => document.getElementById(id);
   const sharedBase = "shared";
   let vaRefs = {};
-  let noteRef = null;
+  let withdrawRef = null;
   let vaListeners = [];
-  let notesListener = null;
-  let editingNoteId = null;
+  let withdrawListener = null;
+  let deletedWithdrawRef = null;
+  let deletedWithdrawListener = null;
+  let withdrawInputTimer = null;
+  let lastQueuedText = "";
   const saveTimers = { va1: null, va2: null };
   const CLEAR_SIGNAL = "__VA_COPY_CLEAR_SIGNAL__";
 
@@ -412,11 +604,10 @@ textarea.noteField{min-height:130px;resize:vertical}
   }
 
   function setPage(page) {
-    const notes = page === "notes";
-    $("vaPage").classList.toggle("hidden", notes);
-    $("notesPage").classList.toggle("hidden", !notes);
-    $("notesNav").classList.toggle("hidden", notes);
-    $("homeNav").classList.toggle("hidden", !notes);
+    const withdraw = page === "notes";
+    $("vaPage").classList.toggle("hidden", withdraw);
+    $("notesPage").classList.toggle("hidden", !withdraw);
+    // Tombol Home VA dan Withdraw selalu tampil terpisah.
   }
   $("notesNav").addEventListener("click", () => setPage("notes"));
   $("homeNav").addEventListener("click", () => setPage("va"));
@@ -439,9 +630,30 @@ textarea.noteField{min-height:130px;resize:vertical}
   function stopRealtime() {
     vaListeners.forEach(({ref, callback}) => ref.off("value", callback));
     vaListeners = [];
-    if (noteRef && notesListener) noteRef.off("value", notesListener);
-    noteRef = null;
-    notesListener = null;
+    if (withdrawRef && withdrawListener) withdrawRef.off("value", withdrawListener);
+    if (deletedWithdrawRef && deletedWithdrawListener) deletedWithdrawRef.off("value", deletedWithdrawListener);
+    deletedWithdrawRef = null;
+    deletedWithdrawListener = null;
+    withdrawRef = null;
+    withdrawListener = null;
+  }
+
+  // Hapus otomatis arsip Withdraw yang usianya lebih dari 7 hari.
+  async function cleanupOldWithdrawHistory(data) {
+    const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const updates = {};
+    Object.entries(data || {}).forEach(([id, task]) => {
+      const deletedAt = Number(task && task.deletedAt);
+      if (Number.isFinite(deletedAt) && deletedAt > 0 && deletedAt < cutoff) {
+        updates[`${sharedBase}/withdraw/riwayatHapus/${id}`] = null;
+      }
+    });
+    if (!Object.keys(updates).length) return;
+    try {
+      await database.ref().update(updates);
+    } catch (err) {
+      message("withdrawStatus", "Gagal membersihkan riwayat lebih dari 7 hari: " + err.message, true);
+    }
   }
 
   function connectUserData(user) {
@@ -461,9 +673,16 @@ textarea.noteField{min-height:130px;resize:vertical}
       vaListeners.push({ref, callback});
     });
 
-    noteRef = database.ref(`${base}/catatan`);
-    notesListener = snap => renderNotes(snap.val() || {});
-    noteRef.on("value", notesListener, err => message("noteStatus", "Gagal memuat catatan: " + err.message, true));
+    withdrawRef = database.ref(`${base}/withdraw/tugas`);
+    withdrawListener = snap => renderWithdrawTasks(snap.val() || {});
+    withdrawRef.on("value", withdrawListener, err => message("withdrawStatus", "Gagal memuat tugas: " + err.message, true));
+    deletedWithdrawRef = database.ref(`${base}/withdraw/riwayatHapus`);
+    deletedWithdrawListener = snap => {
+      const history = snap.val() || {};
+      renderDeletedWithdrawTasks(history);
+      cleanupOldWithdrawHistory(history);
+    };
+    deletedWithdrawRef.on("value", deletedWithdrawListener, err => message("withdrawStatus", "Gagal memuat riwayat hapus: " + err.message, true));
   }
 
   async function writeVa(slot, value) {
@@ -532,76 +751,139 @@ textarea.noteField{min-height:130px;resize:vertical}
     });
   });
 
-  function resetNoteEditor() {
-    editingNoteId = null;
-    $("noteTitle").value = "";
-    $("noteBody").value = "";
-    $("saveNote").textContent = "Simpan";
-    message("noteStatus", "");
-  }
-  $("newNote").addEventListener("click", resetNoteEditor);
-  $("cancelEdit").addEventListener("click", resetNoteEditor);
-
-  $("saveNote").addEventListener("click", async () => {
-    if (!noteRef) return;
-    const title = $("noteTitle").value.trim();
-    const body = $("noteBody").value.trim();
-    if (!title && !body) { message("noteStatus", "Isi judul atau isi catatan terlebih dahulu.", true); return; }
+  async function addWithdrawLines(rawText) {
+    if (!withdrawRef) return;
+    const lines = rawText.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    if (!lines.length) return;
     try {
-      const now = firebase.database.ServerValue.TIMESTAMP;
-      if (editingNoteId) {
-        const oldSnap = await noteRef.child(editingNoteId).once("value");
-        const old = oldSnap.val() || {};
-        await noteRef.child(editingNoteId).update({title, body, updatedAt: now});
-      } else {
-        const ref = noteRef.push();
-        await ref.set({title, body, pinned: false, createdAt: now, updatedAt: now});
-      }
-      resetNoteEditor();
-      message("noteStatus", "Catatan tersimpan dan tersinkron.");
+      const updates = {};
+      lines.forEach(text => {
+        const id = withdrawRef.push().key;
+        updates[id] = {text, createdAt: firebase.database.ServerValue.TIMESTAMP};
+      });
+      await withdrawRef.update(updates);
+      message("withdrawStatus", lines.length + " tugas berhasil ditambahkan dan disinkronkan.");
     } catch (err) {
-      message("noteStatus", "Gagal menyimpan catatan: " + err.message, true);
+      message("withdrawStatus", "Gagal menambahkan tugas: " + err.message, true);
     }
+  }
+
+  const withdrawInput = $("withdrawWA");
+  withdrawInput.addEventListener("input", () => {
+    clearTimeout(withdrawInputTimer);
+    const current = withdrawInput.value;
+    if (!current.trim()) return;
+    withdrawInputTimer = setTimeout(async () => {
+      const value = withdrawInput.value;
+      if (!value.trim() || value === lastQueuedText) return;
+      lastQueuedText = value;
+      await addWithdrawLines(value);
+      // Kosongkan kolom setelah baris berhasil dikirim ke daftar tugas.
+      withdrawInput.value = "";
+      lastQueuedText = "";
+    }, 900);
   });
 
-  function renderNotes(data) {
-    const list = $("noteList");
-    const notes = Object.entries(data || {}).map(([id,n]) => ({id, ...n}));
-    notes.sort((a,b) => Number(!!b.pinned)-Number(!!a.pinned) || (Number(b.updatedAt||b.createdAt||0)-Number(a.updatedAt||a.createdAt||0)));
+  function renderWithdrawTasks(data) {
+    const list = $("withdrawTasks");
+    const tasks = Object.entries(data || {}).map(([id, task]) => ({id, ...task}));
+    tasks.sort((a,b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
     list.innerHTML = "";
-    if (!notes.length) {
-      list.innerHTML = '<div class="empty">Belum ada catatan.</div>';
+    const remaining = $("withdrawRemaining");
+    if (remaining) remaining.textContent = `Sisa tugas Withdraw: ${tasks.length}`;
+    if (!tasks.length) {
+      list.innerHTML = '<div class="empty">Belum ada tugas Withdraw.</div>';
       return;
     }
-    notes.forEach(note => {
-      const card = document.createElement("article");
-      card.className = "noteCard" + (note.pinned ? " pinned" : "");
-      const head = document.createElement("div"); head.className = "noteCardHead";
-      const title = document.createElement("strong"); title.textContent = (note.pinned ? "📌 " : "") + (note.title || "Tanpa judul");
-      head.appendChild(title);
-      const body = document.createElement("div"); body.className = "noteBody"; body.textContent = note.body || "";
-      const meta = document.createElement("div"); meta.className = "noteMeta";
-      meta.textContent = note.updatedAt ? "Diperbarui: " + new Date(note.updatedAt).toLocaleString("id-ID") : "";
-      const actions = document.createElement("div"); actions.className = "noteCardActions";
-      const edit = document.createElement("button"); edit.textContent = "Edit";
-      edit.addEventListener("click", () => {
-        editingNoteId = note.id; $("noteTitle").value = note.title || ""; $("noteBody").value = note.body || "";
-        $("saveNote").textContent = "Simpan perubahan"; window.scrollTo({top:0,behavior:"smooth"});
-      });
-      const pin = document.createElement("button"); pin.textContent = note.pinned ? "Lepas pin" : "Pin";
-      pin.addEventListener("click", () => noteRef.child(note.id).update({pinned: !note.pinned, updatedAt: firebase.database.ServerValue.TIMESTAMP}));
-      const del = document.createElement("button"); del.textContent = "Hapus"; del.className = "deleteNote";
-      del.addEventListener("click", async () => {
-        if (confirm("Hapus catatan ini?")) {
-          try { await noteRef.child(note.id).remove(); if (editingNoteId === note.id) resetNoteEditor(); }
-          catch(err) { message("noteStatus", "Gagal menghapus: " + err.message, true); }
+    tasks.forEach(task => {
+      const row = document.createElement("article");
+      row.className = "withdrawTask";
+      const text = document.createElement("div");
+      text.className = "withdrawTaskText";
+      text.textContent = task.text || "";
+      const copy = document.createElement("button");
+      copy.className = "withdrawCopy";
+      copy.type = "button";
+      copy.setAttribute("aria-label", "Salin tugas Withdraw");
+      copy.title = "Salin";
+      copy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg>';
+      copy.addEventListener("click", async () => {
+        if (await copyText(task.text || "")) {
+          message("withdrawStatus", "Tugas berhasil disalin.");
+        } else {
+          message("withdrawStatus", "Tidak dapat menyalin tugas.", true);
         }
       });
-      actions.append(edit,pin,del);
-      card.append(head,body,meta,actions); list.appendChild(card);
+      const del = document.createElement("button");
+      del.className = "withdrawDelete";
+      del.type = "button";
+      del.setAttribute("aria-label", "Hapus tugas Withdraw");
+      del.title = "Hapus";
+      del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></svg>';
+      del.addEventListener("click", async () => {
+        try {
+          const archived = {...task, deletedAt: firebase.database.ServerValue.TIMESTAMP};
+          const updates = {};
+          updates[`shared/withdraw/riwayatHapus/${task.id}`] = archived;
+          updates[`shared/withdraw/tugas/${task.id}`] = null;
+          await database.ref().update(updates);
+          message("withdrawStatus", "Tugas dipindahkan ke Riwayat Hapus.");
+        } catch (err) {
+          message("withdrawStatus", "Gagal memindahkan tugas: " + err.message, true);
+        }
+      });
+      row.append(text, copy, del);
+      list.appendChild(row);
     });
   }
 
+  function renderDeletedWithdrawTasks(data) {
+    const list = $("withdrawHistoryList");
+    const tasks = Object.entries(data || {}).map(([id, task]) => ({id, ...task}));
+    tasks.sort((a,b) => Number(b.deletedAt || 0) - Number(a.deletedAt || 0));
+    list.innerHTML = "";
+    if (!tasks.length) {
+      list.innerHTML = '<div class="empty">Belum ada riwayat tugas yang dihapus.</div>';
+      return;
+    }
+    tasks.forEach(task => {
+      const item = document.createElement("div");
+      item.className = "withdrawHistoryEntry";
+      const title = document.createElement("strong");
+      title.textContent = task.text || "";
+      item.appendChild(title);
+      const date = document.createElement("small");
+      date.textContent = task.deletedAt ? new Date(task.deletedAt).toLocaleString("id-ID") : "";
+      const restore = document.createElement("button");
+      restore.className = "withdrawRestore";
+      restore.type = "button";
+      restore.setAttribute("aria-label", "Pulihkan tugas Withdraw");
+      restore.title = "Restore tugas";
+      restore.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5M3 12h8m-3-3 3 3-3 3"/></svg>';
+      restore.addEventListener("click", async () => {
+        try {
+          const restored = {...task};
+          delete restored.deletedAt;
+          const updates = {};
+          updates[`shared/withdraw/tugas/${task.id}`] = restored;
+          updates[`shared/withdraw/riwayatHapus/${task.id}`] = null;
+          await database.ref().update(updates);
+          message("withdrawStatus", "Tugas berhasil dipulihkan ke Tugas Withdraw.");
+        } catch (err) {
+          message("withdrawStatus", "Gagal memulihkan tugas: " + err.message, true);
+        }
+      });
+      item.append(date, restore);
+      list.appendChild(item);
+    });
+  }
+
+  $("toggleWithdrawHistory").addEventListener("click", () => {
+    const panel = $("withdrawHistoryPanel");
+    const opening = panel.classList.contains("hidden");
+    panel.classList.toggle("hidden", !opening);
+    $("toggleWithdrawHistory").setAttribute("aria-expanded", String(opening));
+  });
 
   // Tanpa login dan tanpa Firebase Authentication.
   // Semua perangkat memakai satu ruang data bersama di Realtime Database: /shared
