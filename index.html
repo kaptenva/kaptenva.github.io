@@ -518,6 +518,15 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
 /* Sedikit turunkan posisi kolom VA 1 dan VA 2 */
 .vaRows{margin-top:10px!important}
 
+
+/* Notifikasi penghapusan berada tepat di tengah kolom VA */
+.vaInput.deletedNotice::placeholder{
+  text-align:center;
+  color:#64748b;
+  opacity:1;
+  font-weight:600;
+}
+
 </style>
 </head>
 <body>
@@ -598,6 +607,7 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
   let withdrawInputTimer = null;
   let lastQueuedText = "";
   const saveTimers = { va1: null, va2: null };
+  const deletedNoticeTimers = { va1: null, va2: null };
   const CLEAR_SIGNAL = "__VA_COPY_CLEAR_SIGNAL__";
 
   function message(id, text, isError=false) {
@@ -617,13 +627,48 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
   $("homeNav").addEventListener("click", () => setPage("va"));
 
 
-  function setInput(slot, value, animate=false) {
+  function showDeletedNotice(slot, deletedAt) {
+    const input = $(slot === "va1" ? "input1" : "input2");
+    if (!input) return;
+    if (deletedNoticeTimers[slot]) clearTimeout(deletedNoticeTimers[slot]);
+
+    const originalPlaceholder = input.dataset.originalPlaceholder || "";
+    const elapsed = Date.now() - Number(deletedAt || 0);
+    const duration = Math.max(0, 1800 - elapsed);
+    if (!deletedAt || duration <= 0) {
+      input.placeholder = originalPlaceholder;
+      input.classList.remove("deletedNotice");
+      return;
+    }
+
+    input.value = "";
+    input.placeholder = "Teks Dihapus";
+    input.classList.add("deletedNotice");
+    deletedNoticeTimers[slot] = window.setTimeout(() => {
+      if (input.value === "" && input.classList.contains("deletedNotice")) {
+        input.placeholder = input.dataset.originalPlaceholder || "";
+        input.classList.remove("deletedNotice");
+      }
+      deletedNoticeTimers[slot] = null;
+    }, duration);
+  }
+
+  function setInput(slot, value, animate=false, deletedAt=null) {
     const isOne = slot === "va1";
     const input = $(isOne ? "input1" : "input2");
     const hint = $(isOne ? "sync1" : "sync2");
     if (!input) return;
-    // Nilai tetap diperbarui walaupun elemen notifikasi VA 2 disembunyikan/dihapus.
+
+    if (value) {
+      if (deletedNoticeTimers[slot]) clearTimeout(deletedNoticeTimers[slot]);
+      deletedNoticeTimers[slot] = null;
+      input.classList.remove("deletedNotice");
+      input.placeholder = input.dataset.originalPlaceholder || "";
+    }
     input.value = value || "";
+
+    if (!value && deletedAt) showDeletedNotice(slot, deletedAt);
+
     if (!hint) return;
     if (animate && value && value !== CLEAR_SIGNAL) {
       hint.innerHTML = '<span class="waveDots"><i></i><i></i><i></i><i></i><i></i></span>';
@@ -673,7 +718,8 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
       const callback = snap => {
         const data = snap.val();
         const text = data && typeof data === "object" ? (data.text || "") : "";
-        setInput(slot, text === CLEAR_SIGNAL ? "" : text, true);
+        const deletedAt = data && typeof data === "object" ? data.deletedAt : null;
+        setInput(slot, text === CLEAR_SIGNAL ? "" : text, true, deletedAt);
       };
       ref.on("value", callback, err => message("appStatus", "Sinkronisasi " + slot.toUpperCase() + " gagal: " + err.message, true));
       vaListeners.push({ref, callback});
@@ -691,10 +737,14 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
     deletedWithdrawRef.on("value", deletedWithdrawListener, err => message("withdrawStatus", "Gagal memuat riwayat hapus: " + err.message, true));
   }
 
-  async function writeVa(slot, value) {
+  async function writeVa(slot, value, wasCopied=false) {
     if (!vaRefs[slot]) return;
     try {
-      await vaRefs[slot].set({text: value, updatedAt: firebase.database.ServerValue.TIMESTAMP});
+      await vaRefs[slot].set({
+        text: value,
+        updatedAt: firebase.database.ServerValue.TIMESTAMP,
+        deletedAt: wasCopied ? firebase.database.ServerValue.TIMESTAMP : null
+      });
     } catch (err) {
       message("appStatus", "Gagal menyimpan " + slot.toUpperCase() + ": " + err.message, true);
     }
@@ -729,16 +779,10 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
       return;
     }
     input.value = "";
-    // Tampilkan pemberitahuan di dalam kolom setelah teks berhasil disalin.
-    const originalPlaceholder = input.placeholder;
-    input.placeholder = "Teks Dihapus";
-    await writeVa(slot, "");
+    input.dataset.originalPlaceholder = input.placeholder;
+    // Simpan peristiwa penghapusan ke Firebase agar semua perangkat tertaut menampilkan notifikasi yang sama.
+    await writeVa(slot, "", true);
     message("appStatus", "Teks berhasil disalin.");
-    window.setTimeout(() => {
-      if (input.value === "" && input.placeholder === "Teks Dihapus") {
-        input.placeholder = originalPlaceholder;
-      }
-    }, 1800);
   }
   $("copy1").addEventListener("click", () => copyVa("va1"));
   $("copy2").addEventListener("click", () => copyVa("va2"));
