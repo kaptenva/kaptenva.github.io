@@ -514,6 +514,10 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
   }
 }
 
+
+/* Sedikit turunkan posisi kolom VA 1 dan VA 2 */
+.vaRows{margin-top:10px!important}
+
 </style>
 </head>
 <body>
@@ -725,8 +729,16 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
       return;
     }
     input.value = "";
+    // Tampilkan pemberitahuan di dalam kolom setelah teks berhasil disalin.
+    const originalPlaceholder = input.placeholder;
+    input.placeholder = "Teks Dihapus";
     await writeVa(slot, "");
     message("appStatus", "Teks berhasil disalin.");
+    window.setTimeout(() => {
+      if (input.value === "" && input.placeholder === "Teks Dihapus") {
+        input.placeholder = originalPlaceholder;
+      }
+    }, 1800);
   }
   $("copy1").addEventListener("click", () => copyVa("va1"));
   $("copy2").addEventListener("click", () => copyVa("va2"));
