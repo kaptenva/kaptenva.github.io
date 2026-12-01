@@ -527,6 +527,20 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
   font-weight:600;
 }
 
+
+/* Tombol hapus permanen pada setiap item Riwayat Hapus WD */
+.withdrawHistoryDelete{
+  width:29px!important;height:29px!important;min-width:29px!important;
+  padding:4px!important;display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;border:0!important;border-radius:7px!important;
+  background:linear-gradient(135deg,#ff5968 0%,#d91f3d 100%)!important;
+  color:#fff!important;
+}
+.withdrawHistoryDelete svg{
+  width:16px!important;height:16px!important;stroke:#fff!important;
+  fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+
 </style>
 </head>
 <body>
@@ -553,7 +567,7 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
         </section>
         <section class="vaRow greenBorder">
           <span class="vaTag">VA 2</span>
-          <div class="inputWrap"><input class="vaInput" id="input2" type="text" autocomplete="off" aria-label="VA 2"></div>
+          <div class="inputWrap"><input class="vaInput" id="input2" type="text" autocomplete="off" aria-label="VA 2"><div class="syncHint" id="sync2" aria-live="polite"></div></div>
           <button class="copyVa greenCopy" id="copy2" type="button" title="Salin teks VA 2" aria-label="Salin teks VA 2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button>
         </section>
       </div>
@@ -931,7 +945,23 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
           message("withdrawStatus", "Gagal memulihkan tugas: " + err.message, true);
         }
       });
-      item.append(date, restore);
+
+      const deleteHistory = document.createElement("button");
+      deleteHistory.className = "withdrawHistoryDelete";
+      deleteHistory.type = "button";
+      deleteHistory.setAttribute("aria-label", "Hapus riwayat tugas");
+      deleteHistory.title = "Hapus dari riwayat";
+      deleteHistory.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>';
+      deleteHistory.addEventListener("click", async () => {
+        try {
+          await database.ref(`shared/withdraw/riwayatHapus/${task.id}`).remove();
+          message("withdrawStatus", "Riwayat tugas berhasil dihapus.");
+        } catch (err) {
+          message("withdrawStatus", "Gagal menghapus riwayat: " + err.message, true);
+        }
+      });
+
+      item.append(date, restore, deleteHistory);
       list.appendChild(item);
     });
   }
