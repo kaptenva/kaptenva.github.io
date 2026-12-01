@@ -541,6 +541,23 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
   fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
 }
 
+
+/* Tombol navigasi LINK terpisah dengan warna berbeda */
+.toolbarBtn.navLink{
+  width:64px!important;min-width:64px!important;height:42px!important;
+  padding:0!important;box-sizing:border-box!important;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:2px solid #c58a24!important;border-radius:11px;
+  background:#fff3d6!important;color:#81520d!important;
+  font-size:14px;font-weight:800;text-decoration:none!important;
+}
+.toolbarLeft{gap:8px!important}
+.vaRows{margin-top:48px!important}
+@media(max-width:480px){
+  .toolbarBtn.navLink{width:58px!important;min-width:58px!important;height:39px!important}
+  .vaRows{margin-top:42px!important}
+}
+
 </style>
 </head>
 <body>
@@ -554,6 +571,7 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
       <button class="toolbarBtn navWd" id="notesNav" type="button" aria-label="WD" title="WD">
         <span>WD</span>
       </button>
+      <a class="toolbarBtn navLink" href="./link.html" aria-label="LINK" title="LINK">LINK</a>
     </div>
   </header>
 
@@ -572,7 +590,6 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
         </section>
       </div>
     </div>
-    <div class="status" id="appStatus" role="status"></div>
   </section>
 
   <section id="notesPage" class="withdrawPage hidden">
@@ -984,6 +1001,6 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
   }
 })();
 </script>
- <a href="./link.html" style="display:block;width:100%;text-align:center;padding:10px;margin:15px 0;background:#dcefdc;color:#36523a;border-radius:10px;text-decoration:none;font-weight:600;">BUKA HALAMAN LINK</a>
+
 </body>
 </html>
