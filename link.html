@@ -127,19 +127,605 @@
   }
 }
 
+
+
+/* Kartu LINK berdampingan kanan-kiri */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 12px;
+}
+.card{
+  grid-template-columns:42px minmax(0,1fr) 72px;
+  min-width:0;
+}
+.main{min-width:0;padding:7px 9px}
+.title{overflow-wrap:anywhere}
+.actions{min-width:0}
+.action{width:30px}
+
+/* Tombol Tambah lebih pendek, tinggi tetap */
+.add{
+  min-width:108px!important;
+  width:108px!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0 10px!important;
+}
+@media(max-width:620px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 8px}
+  .card{grid-template-columns:30px minmax(0,1fr) 52px;min-height:58px}
+  .copy svg{width:19px;height:19px}
+  .main{padding:6px 6px}
+  .title{font-size:12px}
+  .action{width:24px;height:34px}
+  .action svg{width:15px;height:15px}
+  .add{
+    min-width:96px!important;
+    width:96px!important;
+    height:36px!important;
+    min-height:36px!important;
+  }
+}
+
+
+
+/* Penyempurnaan kartu LINK */
+.title{font-size:16px!important}
+.actions{
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:3px;
+  padding:3px 0;
+}
+.action{
+  width:38px!important;
+  height:34px!important;
+}
+.action svg{width:22px!important;height:22px!important}
+.add{
+  background:#1687ff!important;
+  border-color:#0874e8!important;
+  color:#fff!important;
+}
+.add span{color:#fff!important}
+
+/* Tombol salin username pada form edit */
+.username-row{display:flex;align-items:stretch;gap:7px}
+.username-row input{flex:1;min-width:0}
+.copy-user{
+  width:42px;min-width:42px;border:1px solid #0874e8;border-radius:9px;
+  background:#1687ff;color:#fff;display:flex;align-items:center;justify-content:center;
+}
+.copy-user svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:620px){
+ .title{font-size:14px!important}
+ .card{grid-template-columns:30px minmax(0,1fr) 38px!important}
+ .actions{gap:1px;padding:2px 0}
+ .action{width:32px!important;height:29px!important}
+ .action svg{width:20px!important;height:20px!important}
+ .copy-user{width:38px;min-width:38px}
+}
+
+
+
+/* Efek garis kartu seperti lampu warna berjalan */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.card{
+  position:relative;
+  border:2px solid transparent!important;
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--border-angle),#ff3158,#ffb52e,#fff12e,#35d66f,#20cfff,#477bff,#c34cff,#ff3158) border-box!important;
+  animation:borderLightRun 4s linear infinite;
+}
+@keyframes borderLightRun{
+  to{--border-angle:360deg}
+}
+
+/* Tombol salin URL / Link */
+#copyEditUrl{flex:0 0 42px}
+@media(max-width:620px){#copyEditUrl{flex-basis:38px}}
+
+/* Simpan berubah biru terang ketika URL / Link terisi */
+#editForm .save{
+  background:#dce5ef;
+  color:#526174;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+#editForm .save.url-filled{
+  background:#1687ff!important;
+  color:#fff!important;
+  box-shadow:0 3px 10px #1687ff55;
+}
+
+
+
+/* Garis lampu mengikuti warna masing-masing kartu */
+.card{
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--border-angle),var(--border),#ffffff,var(--border),#ffffff,var(--border)) border-box!important;
+  animation:borderLightRun 4s linear infinite;
+}
+
+/* Hilangkan semua bayangan pada tombol yang diminta */
+.home,
+.add,
+#editForm .save,
+#editForm .save.url-filled{
+  box-shadow:none!important;
+}
+
+/* Judul kartu diperbesar */
+.title{
+  font-size:18px!important;
+  line-height:1.25!important;
+}
+@media(max-width:620px){
+  .title{font-size:15px!important}
+}
+
+
+
+/* Hapus efek lampu bergerak pada garis tepi kartu */
+.card{
+  animation:none!important;
+  border:2px solid var(--border)!important;
+  background:#fff!important;
+}
+
+/* Warna kartu lebih tua dan cerah */
+.card .main{
+  background:var(--bg)!important;
+}
+.card .actions{
+  background:var(--bg)!important;
+}
+.card .main{
+  border-right:1px dashed var(--border)!important;
+}
+
+/* Judul kartu diperbesar lagi */
+.title{
+  font-size:20px!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+}
+@media(max-width:620px){
+  .title{font-size:17px!important}
+}
+
+
+
+/* Warna kartu lebih tua dan terang, bagian judul serta ikon tetap putih */
+.card{
+  background:var(--border)!important;
+  border:2px solid var(--border)!important;
+  padding:3px;
+  gap:3px;
+}
+.card .copy,
+.card .main,
+.card .actions{
+  background:#fff!important;
+}
+.card .main{
+  border-right:1px dashed var(--border)!important;
+}
+.card .copy,
+.card .action{
+  color:var(--border)!important;
+}
+
+
+
+/* Kembali ke sketsa kartu sebelumnya: strip kiri berwarna, isi dan ikon putih */
+.card{
+  background:var(--border)!important;
+  border:2px solid var(--border)!important;
+  padding:0!important;
+  gap:0!important;
+  overflow:hidden;
+}
+.card .copy{
+  background:var(--copy)!important;
+  color:#fff!important;
+}
+.card .copy svg{stroke:#fff!important}
+.card .main,
+.card .actions{background:#fff!important}
+.card .main{border-right:1px dashed #c6ced8!important}
+.card .action{color:#4b5563!important}
+
+
+
+/* Home hanya berupa ikon */
+.home{
+  width:54px!important;height:48px!important;
+  padding:0!important;
+  display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+}
+.home svg{width:26px!important;height:26px!important}
+
+/* Tombol Tambah memakai biru tua-terang seperti warna kartu */
+.add{
+  background:#287fce!important;
+  border-color:#287fce!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+.add span{color:#fff!important}
+
+/* Tombol Simpan pada Edit mengikuti warna kartu yang sedang diedit */
+#editForm .save,
+#editForm .save.url-filled{
+  background:var(--edit-card-color,#287fce)!important;
+  border-color:var(--edit-card-color,#287fce)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+
+
+
+/* Home berupa ikon saja tanpa kotak/border */
+.home{
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#35533b!important;
+}
+.home svg{
+  width:30px!important;
+  height:30px!important;
+  fill:currentColor!important;
+}
+
+/* Panel Edit Kartu biru tua-terang */
+#editOverlay .dialog{
+  background:#e7f1ff!important;
+  border:2px solid #287fce!important;
+  box-shadow:none!important;
+}
+#editOverlay .head{
+  background:#287fce!important;
+  color:#fff!important;
+}
+#editOverlay .head button{color:#fff!important}
+#editOverlay .body{
+  background:#e7f1ff!important;
+}
+#editOverlay .field label{
+  color:#174f87!important;
+}
+#editOverlay .field input,
+#editOverlay .field textarea{
+  background:#fff!important;
+  border-color:#287fce!important;
+}
+
+/* Tombol Simpan selalu biru tua-terang, tidak berubah warna */
+#editForm .save,
+#editForm .save.url-filled{
+  background:#287fce!important;
+  border:1px solid #287fce!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+
+
+
+/* Panel Edit Kartu: hapus latar biru muda, ganti putih */
+#editOverlay .dialog,
+#editOverlay .body{
+  background:#fff!important;
+}
+#editOverlay .field label{
+  color:#303846!important;
+}
+#editOverlay .field input,
+#editOverlay .field textarea{
+  background:#fff!important;
+}
+
+/* Saat daftar kartu bertambah, halaman tetap di posisi atas */
+html,body{
+  overflow-anchor:none;
+}
+.cards{
+  overflow-anchor:none;
+}
+
+
+
+/* Panel Tambah Link memakai sketsa dan warna yang sama dengan Edit Link */
+#addOverlay .dialog{
+  background:#fff!important;
+  border:2px solid #287fce!important;
+  box-shadow:none!important;
+}
+#addOverlay .head{
+  background:#287fce!important;
+  color:#fff!important;
+}
+#addOverlay .head button{color:#fff!important}
+#addOverlay .body{background:#fff!important}
+#addOverlay .field label{color:#303846!important}
+#addOverlay .field input,
+#addOverlay .field textarea{
+  background:#fff!important;
+  border-color:#287fce!important;
+}
+#addOverlay .save{
+  background:#287fce!important;
+  border:1px solid #287fce!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+
+
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 16px}
+.section-title{font-size:22px;font-weight:750;color:#263244}
+.brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.brand-card{min-height:92px;border:2px solid var(--brand-color);border-radius:17px;background:var(--brand-color);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;text-align:left;font-weight:700;font-size:18px}
+.brand-card small{display:block;font-size:12px;font-weight:600;opacity:.9;margin-top:5px}
+.brand-card .chevron{font-size:28px;line-height:1}
+.detail-head{margin-top:18px}
+.back-brand{border:1.5px solid #287fce;border-radius:10px;background:#e7f3ff;color:#174f87;padding:9px 12px;font-weight:700}
+#brandOverlay .dialog{background:#fff;border:2px solid #287fce;box-shadow:none}
+#brandOverlay .head{background:#287fce;color:#fff}
+#brandOverlay .head button{color:#fff}
+#brandOverlay .body{background:#fff}
+#brandOverlay .field input{border-color:#287fce}
+#brandOverlay .save{background:#287fce;color:#fff;box-shadow:none}
+@media(max-width:620px){
+ .section-head{margin:18px 0 13px}
+ .section-title{font-size:19px}
+ .brand-grid{gap:9px}
+ .brand-card{min-height:78px;padding:11px 12px;font-size:16px;border-radius:14px}
+ .brand-card small{font-size:11px}
+}
+
+
+[hidden]{display:none!important}
+
+.brand-card{position:relative;display:flex;align-items:center;gap:8px;padding:12px 10px 12px 15px}
+.brand-info{flex:1;min-width:0;cursor:pointer}
+.brand-tools{display:flex;align-items:center;gap:5px}
+.brand-tool{width:34px;height:36px;border:0;border-radius:9px;display:flex;align-items:center;justify-content:center;background:#ffffff35;color:#fff;padding:5px}
+.brand-tool svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand-open{border:0;border-left:1px solid #ffffff9c;background:transparent;color:#fff;font-size:27px;padding:0 2px 0 9px;height:38px}
+.delete-dialog{width:min(430px,100%);padding:22px;text-align:center;background:#fff!important;border:2px solid #d6dce5!important;box-shadow:none!important}
+.delete-symbol{width:66px;height:66px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#ffe3e3;color:#e51f2a;font-size:40px;font-weight:800}
+.delete-dialog h2{margin:6px 0 10px;font-size:23px;color:#202b3c}
+.delete-dialog p{margin:8px 0;color:#364152;line-height:1.4}
+.delete-dialog strong{color:#e51f2a}
+.delete-dialog .delete-warning{font-weight:650}
+.delete-dialog .form-actions{display:flex;gap:9px;margin-top:18px}
+.delete-dialog .btn{flex:1;min-width:0}
+.delete-dialog .cancel{background:#e9edf2;color:#354052}
+.delete-dialog .danger{background:#e51f2a;color:#fff}
+#brandEditOverlay .dialog{background:#fff;border:2px solid #287fce;box-shadow:none}
+#brandEditOverlay .head{background:#287fce;color:#fff}
+#brandEditOverlay .head button{color:#fff}
+#brandEditOverlay .body{background:#fff}
+#brandEditOverlay .field input{border-color:#287fce}
+#brandEditOverlay .save{background:#287fce;color:#fff;box-shadow:none}
+@media(max-width:620px){
+ .brand-card{padding:10px 8px 10px 11px;gap:5px}
+ .brand-tool{width:29px;height:31px;padding:4px}
+ .brand-tool svg{width:19px;height:19px}
+ .brand-open{font-size:23px;padding-left:6px}
+ .delete-dialog{padding:18px}
+}
+
+
+/* Judul kategori dibuat pada baris tersendiri, lebih kecil dan bergaris */
+.detail-head{display:block!important;margin:18px 0 14px!important}
+.brand-title-box{
+  width:100%;min-height:44px;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid #287fce;border-radius:12px;
+  background:#fff;color:#174f87;
+  font-size:20px;font-weight:800;padding:7px 12px;
+  margin-bottom:10px;
+}
+.detail-controls{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.detail-controls .back-brand{
+  min-height:38px;padding:7px 12px!important;
+  font-size:14px!important;border-radius:10px;
+}
+.detail-controls .add{
+  width:auto!important;min-width:0!important;
+  min-height:38px!important;height:38px!important;
+  padding:0 13px!important;font-size:14px!important;
+  border-radius:10px!important;
+}
+.detail-controls .add span{font-size:18px!important}
+@media(max-width:620px){
+ .detail-head{margin:16px 0 12px!important}
+ .brand-title-box{min-height:40px;font-size:18px;padding:6px 10px;margin-bottom:9px}
+ .detail-controls .back-brand{min-height:36px;padding:6px 10px!important;font-size:13px!important}
+ .detail-controls .add{height:36px!important;min-height:36px!important;padding:0 11px!important;font-size:13px!important}
+ .detail-controls .add span{font-size:17px!important}
+}
+
+
+/* Tombol edit dan hapus kategori disusun vertikal */
+.brand-card{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+}
+.brand-tools{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+}
+.brand-tool{
+  width:38px!important;
+  height:34px!important;
+  border-radius:9px!important;
+  background:#ffffff38!important;
+  color:#fff!important;
+}
+.brand-tool svg{width:22px!important;height:22px!important}
+
+/* Hilangkan pemisah dan tombol panah; klik isi kartu untuk membuka kategori */
+.brand-open{display:none!important}
+.brand-info{cursor:pointer!important}
+
+
+/* Pastikan panel judul/tombol kategori tidak muncul di halaman utama */
+#detailHead[hidden],
+#cards[hidden],
+#brandGrid[hidden],
+#brandHead[hidden]{
+  display:none!important;
+}
+
+
+/* Kartu kategori HP diperkecil agar lebih ringkas seperti kartu catatan */
+.brand-card{
+  min-height:74px!important;
+  padding:8px 10px!important;
+  border-radius:13px!important;
+  font-size:16px!important;
+}
+.brand-card small{
+  font-size:11px!important;
+  margin-top:3px!important;
+}
+.brand-tools{
+  gap:4px!important;
+}
+.brand-tool{
+  width:30px!important;
+  height:28px!important;
+  padding:3px!important;
+  border-radius:7px!important;
+}
+.brand-tool svg{
+  width:18px!important;
+  height:18px!important;
+}
+@media(max-width:620px){
+  .brand-card{
+    min-height:68px!important;
+    padding:7px 9px!important;
+    border-radius:12px!important;
+    font-size:15px!important;
+  }
+  .brand-card small{
+    font-size:10px!important;
+    margin-top:2px!important;
+  }
+  .brand-tool{
+    width:27px!important;
+    height:26px!important;
+  }
+  .brand-tool svg{
+    width:17px!important;
+    height:17px!important;
+  }
+}
+
+
+/* Background judul kategori putih, garis tepi dan tulisan biru */
+.brand-title-box{
+  background:#ffffff!important;
+  border:2px solid #287fce!important;
+  color:#174f87!important;
+}
+
+
+/* Tampilkan isi Catatan tepat di bawah judul kartu */
+.card .main{
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:4px!important;
+  padding-top:9px!important;
+  padding-bottom:9px!important;
+  min-height:66px;
+}
+.card .title{
+  display:block;
+  width:100%;
+  line-height:1.2;
+}
+.card .card-note{
+  display:block;
+  width:100%;
+  color:#687384;
+  font-size:12px;
+  font-weight:500;
+  line-height:1.3;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+@media(max-width:620px){
+  .card .main{gap:3px!important;min-height:62px}
+  .card .card-note{font-size:11px}
+}
+
+
+/* Catatan tampil dengan highlight kuning di bawah judul */
+.card .card-note{
+  display:inline-block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  box-sizing:border-box;
+  color:#222!important;
+  background:#fff000!important;
+  border-radius:5px;
+  padding:2px 5px;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.3;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+@media(max-width:620px){
+  .card .card-note{font-size:11px}
+}
+
 </style></head><body><div class="page">
 <nav class="topbar"><a class="home" href="./index.html" aria-label="Kembali ke halaman VA dan WD"><svg viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-5.8v-6.3H9.3V21H3.5a.5.5 0 0 1-.5-.5z"/></svg><span class="sr-only">Home</span></a></nav>
-<button class="add" id="addButton" type="button" aria-label="Tambah kartu baru"><span>＋</span>Tambah</button><div id="status" class="status" aria-live="polite"></div>
-<section id="cards" class="cards"><div class="empty">Memuat data LINK...</div></section></div>
-<div class="overlay" id="addOverlay"><section class="dialog" role="dialog" aria-modal="true"><div class="head"><span>Tambah Link Baru</span><button type="button" data-close="addOverlay">×</button></div><form class="body" id="addForm">
-<div class="field"><label for="addTitle">Judul Kartu</label><input id="addTitle" required></div><div class="field"><label for="addUser">User Name</label><input id="addUser"></div><div class="field"><label for="addUrl">URL / Link</label><input id="addUrl" type="url" required></div><div class="field"><label for="addOrder">No Urut</label><input id="addOrder" type="number" min="2" step="1"></div><div class="field"><label for="addNote">Catatan</label><textarea id="addNote"></textarea></div><div class="form-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div>
-<div class="overlay" id="editOverlay"><section class="dialog" role="dialog" aria-modal="true"><div class="head"><span>Edit Kartu</span><button type="button" data-close="editOverlay">×</button></div><form class="body" id="editForm"><input type="hidden" id="editId">
-<div class="field"><label for="editTitle">Judul Kartu</label><input id="editTitle" required></div><div class="field"><label for="editUser">User Name</label><input id="editUser"></div><div class="field"><label for="editUrl">Link / Url</label><input id="editUrl" type="url" required></div><div class="field" id="editOrderField"><label for="editOrder">No Urut</label><input id="editOrder" type="number" min="2" step="1"></div><div class="field"><label for="editNote">Catatan</label><textarea id="editNote"></textarea></div><div class="form-actions edit-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div><div id="toast" class="toast"></div>
+<div class="section-head" id="brandHead"><div class="section-title">LINK</div><button class="add" id="addBrandButton" type="button"><span>＋</span>Tambah</button></div>
+<div id="brandGrid" class="brand-grid"></div>
+<div class="detail-head" id="detailHead" hidden>
+<div class="brand-title-box" id="currentBrandTitle"></div>
+<div class="detail-controls"><button class="back-brand" id="backBrands" type="button">‹ Kembali</button><button class="add" id="addButton" type="button"><span>＋</span>Tambah</button></div>
+</div>
+<div id="status" class="status" aria-live="polite"></div>
+<section id="cards" class="cards" hidden><div class="empty">Memuat data LINK...</div></section></div>
+<div class="overlay" id="brandOverlay"><section class="dialog" role="dialog" aria-modal="true"><div class="head"><span>Tambah Kategori HP</span><button type="button" data-close="brandOverlay">×</button></div><form class="body" id="brandForm"><div class="field"><label for="brandName">Nama Merek HP</label><input id="brandName" placeholder="Contoh: Redmi" required></div><div class="form-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div>
+<div class="overlay" id="brandEditOverlay"><section class="dialog" role="dialog" aria-modal="true"><div class="head"><span>Edit Kartu</span><button type="button" data-close="brandEditOverlay">×</button></div><form class="body" id="brandEditForm"><input type="hidden" id="brandEditOld"><div class="field"><label for="brandEditTitle">Judul</label><input id="brandEditTitle" required></div><div class="field"><label for="brandEditOrder">No Urut</label><input id="brandEditOrder" type="number" min="1" step="1" required></div><div class="form-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div>
+<div class="overlay" id="brandDeleteOverlay"><section class="dialog delete-dialog" role="alertdialog" aria-modal="true"><div class="delete-symbol">!</div><h2>Hapus Kartu?</h2><p>Yakin ingin menghapus kategori <strong id="brandDeleteName"></strong>?</p><p class="delete-warning">Semua catatan di dalam kategori ini juga akan ikut terhapus.</p><div class="form-actions"><button class="btn cancel" type="button" id="cancelBrandDelete">Batal</button><button class="btn danger" type="button" id="confirmBrandDelete">Hapus</button></div></section></div>
+<div class="overlay" id="addOverlay"><section class="dialog" role="dialog" aria-modal="true"><div class="head"><span>Tambah Link</span><button type="button" data-close="addOverlay">×</button></div><form class="body" id="addForm">
+<div class="field"><label for="addTitle">Judul</label><input id="addTitle" required></div><div class="field"><label for="addUser">User Name</label><input id="addUser"></div><div class="field"><label for="addUrl">URL / Link</label><input id="addUrl" type="url" required></div><div class="field"><label for="addOrder">No Urut</label><input id="addOrder" type="number" min="1" step="1"></div><div class="field"><label for="addNote">Catatan</label><textarea id="addNote"></textarea></div><div class="form-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div>
+<div class="overlay" id="editOverlay"><section class="dialog" role="dialog" aria-modal="true"><div class="head"><span>Edit Link</span><button type="button" data-close="editOverlay">×</button></div><form class="body" id="editForm"><input type="hidden" id="editId">
+<div class="field"><label for="editTitle">Judul</label><input id="editTitle" required></div><div class="field"><label for="editUser">User Name</label><div class="username-row"><input id="editUser"><button type="button" class="copy-user" id="copyEditUser" title="Salin User Name" aria-label="Salin User Name"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button></div></div><div class="field"><label for="editUrl">URL / Link</label><div class="username-row"><input id="editUrl" type="url" required><button type="button" class="copy-user" id="copyEditUrl" title="Salin URL / Link" aria-label="Salin URL / Link"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button></div></div><div class="field" id="editOrderField"><label for="editOrder">No Urut</label><input id="editOrder" type="number" min="1" step="1"></div><div class="field"><label for="editNote">Catatan</label><textarea id="editNote"></textarea></div><div class="form-actions edit-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div><div id="toast" class="toast"></div>
 <script>
 (()=>{const cfg={apiKey:"AIzaSyCOoI0-por0PN1T-ZS4AXK-olhYPMqd9eQ",authDomain:"kaptenva.firebaseapp.com",databaseURL:"https://kaptenva-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"kaptenva",storageBucket:"kaptenva.firebasestorage.app",messagingSenderId:"312532383405",appId:"1:312532383405:web:36cee8afc06572f8487824"};
-const $=id=>document.getElementById(id),status=$("status"),cards=$("cards"),toast=$("toast");let ref=null,data={};let toastTimer;
+const $=id=>document.getElementById(id),status=$("status"),cards=$("cards"),toast=$("toast");let ref=null,brandsRef=null,data={},brands=["Redmi","OPPO","Vivo","Samsung","Realme","Lainnya"],brandKeys={},brandOrders={},currentBrand=null,pendingDeleteBrand=null;let toastTimer;
 const svg={copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg>',pin:'<svg viewBox="0 0 24 24"><path d="M9 4h6l-.8 5 3.8 3.8v1.7H6v-1.7L9.8 9 9 4Z"></path><path d="M12 14.5V22"></path></svg>',edit:'<svg viewBox="0 0 24 24"><path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4z"></path><path d="m14.8 5.7 3.5 3.5"></path></svg>',trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6"></path></svg>'};
-const palette=[["#8fc4f2","#e7f3ff","#d5eaff"],["#a9cda9","#eff8ed","#dcefd9"],["#e6c998","#fff7e6","#fff0cf"],["#c7afe7","#f6efff","#eadfff"],["#8bc9c7","#eaf8f7","#d6f1ef"],["#e6a8bd","#fff0f4","#fbdde7"]];
+const palette=[["#287fce","#e7f3ff","#287fce"],["#23964d","#e9f8ed","#23964d"],["#d58a13","#fff5df","#d58a13"],["#8050c7","#f2eaff","#8050c7"],["#168f91","#e2f7f5","#168f91"],["#d64d79","#ffedf2","#d64d79"]];
 function msg(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),1900)}
 function modal(id,on){$(id).classList.toggle("show",on)}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>modal(b.dataset.close,false));
@@ -185,14 +771,99 @@ async function placeAtPosition(id, requestedPosition){
    return current;
  });
 }
-function render(){cards.replaceChildren();const list=ordered();if(!list.length){const e=document.createElement("div");e.className="empty";e.textContent="Belum ada kartu LINK. Tekan Tambah Link Baru untuk membuat kartu pertama.";cards.append(e);return}
+function renderCards(){cards.replaceChildren();const list=ordered().filter(([,item])=>(item.brand||"Umum")===currentBrand);if(!list.length){const e=document.createElement("div");e.className="empty";e.textContent="Belum ada catatan di kategori "+currentBrand+". Tekan Tambah untuk membuat catatan pertama.";cards.append(e);return}
 list.forEach(([id,item],i)=>{const p=i===0?palette[0]:palette[((i-1)%(palette.length-1))+1],card=document.createElement("article");card.className="card";card.style.setProperty("--border",p[0]);card.style.setProperty("--bg",p[1]);card.style.setProperty("--copy",p[2]);
 const cp=document.createElement("button");cp.className="copy";cp.type="button";cp.title="Salin link";cp.innerHTML=svg.copy;cp.onclick=async()=>{try{const value=String(item.url||"");if(!value)throw Error("Link kosong");if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{const t=document.createElement("textarea");t.value=value;t.setAttribute("readonly","");t.style.position="fixed";t.style.left="-9999px";t.style.top="0";document.body.append(t);t.focus();t.select();t.setSelectionRange(0,t.value.length);const ok=document.execCommand("copy");t.remove();if(!ok)throw Error("Browser menolak salin")}msg("Link berhasil disalin")}catch(e){msg("Gagal menyalin link")}};
-const main=document.createElement("div");main.className="main";main.tabIndex=0;main.setAttribute("role","link");const title=document.createElement("div");title.className="title";title.textContent=item.title||"(Tanpa judul)";main.append(title);const open=()=>{let u=String(item.url||"").trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;if(u)window.open(u,"_blank","noopener,noreferrer")};main.onclick=open;main.onkeydown=e=>{if(e.key==="Enter")open()};
+const main=document.createElement("div");main.className="main";main.tabIndex=0;main.setAttribute("role","link");const title=document.createElement("div");title.className="title";title.textContent=item.title||"(Tanpa judul)";main.append(title);if(String(item.note||"").trim()){const note=document.createElement("div");note.className="card-note";note.textContent=item.note;main.append(note)}const open=()=>{let u=String(item.url||"").trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;if(u)window.open(u,"_blank","noopener,noreferrer")};main.onclick=open;main.onkeydown=e=>{if(e.key==="Enter")open()};
 const acts=document.createElement("div");acts.className="actions";
-const edit=document.createElement("button");edit.className="action";edit.type="button";edit.title="Edit";edit.innerHTML=svg.edit;edit.onclick=()=>{$("editId").value=id;$("editOrder").value=(i===0)?"":String(i+1);$("editOrderField").style.display=(i===0)?"none":"block";$("editTitle").value=item.title||"";$("editUser").value=item.userName||"";$("editUrl").value=item.url||"";$("editNote").value=item.note||"";modal("editOverlay",true)};acts.append(edit);
-if(i!==0){const del=document.createElement("button");del.className="action";del.type="button";del.title="Hapus";del.innerHTML=svg.trash;del.onclick=async()=>{if(!confirm('Hapus kartu "'+(item.title||"tanpa judul")+'"?'))return;try{await ref.child(id).remove()}catch(e){msg("Gagal menghapus kartu")}};acts.append(del)}
+const edit=document.createElement("button");edit.className="action";edit.type="button";edit.title="Edit";edit.innerHTML=svg.edit;edit.onclick=()=>{$("editId").value=id;$("editOrder").value=String(i+1);$("editOrderField").style.display="block";$("editTitle").value=item.title||"";$("editUser").value=item.userName||"";$("editUrl").value=item.url||"";$("editNote").value=item.note||"";updateEditSaveColor();modal("editOverlay",true)};acts.append(edit);
+const del=document.createElement("button");del.className="action";del.type="button";del.title="Hapus";del.innerHTML=svg.trash;del.onclick=async()=>{if(!confirm('Hapus kartu "'+(item.title||"tanpa judul")+'"?'))return;try{await ref.child(id).remove()}catch(e){msg("Gagal menghapus kartu")}};acts.append(del);
 card.append(cp,main,acts);cards.append(card)})}
+
+const brandColors=["#d58a13","#23964d","#287fce","#8050c7","#d64d79","#168f91"];
+function render(){
+ const grid=$("brandGrid"),brandHead=$("brandHead"),detailHead=$("detailHead");
+ grid.replaceChildren();
+ if(currentBrand===null){
+   brandHead.hidden=false;grid.hidden=false;detailHead.hidden=true;cards.hidden=true;
+   const counts={};ordered().forEach(([,item])=>{const b=item.brand||"Umum";counts[b]=(counts[b]||0)+1});
+   const allNames=[...brands];
+   if(counts["Umum"]&&!allNames.includes("Umum"))allNames.push("Umum");
+   allNames.sort((a,b)=>(brandOrders[a]||9999)-(brandOrders[b]||9999));
+   allNames.forEach((name,i)=>{
+     const b=document.createElement("article");b.className="brand-card";
+     b.style.setProperty("--brand-color",brandColors[i%brandColors.length]);
+     const left=document.createElement("div");left.className="brand-info";left.tabIndex=0;
+     const title=document.createElement("span");title.textContent=name;
+     const small=document.createElement("small");small.textContent=(counts[name]||0)+" catatan";left.append(title,small);
+     const tools=document.createElement("div");tools.className="brand-tools";
+     const edit=document.createElement("button");edit.type="button";edit.className="brand-tool";edit.title="Edit kategori";
+     edit.innerHTML=svg.edit;edit.onclick=()=>{const order=allNames.indexOf(name)+1;$("brandEditOld").value=name;$("brandEditTitle").value=name;$("brandEditOrder").value=order;modal("brandEditOverlay",true)};
+     const del=document.createElement("button");del.type="button";del.className="brand-tool";del.title="Hapus kategori";
+     del.innerHTML=svg.trash;del.onclick=()=>{pendingDeleteBrand=name;$("brandDeleteName").textContent='"'+name+'"';modal("brandDeleteOverlay",true)};
+     const arrow=document.createElement("button");arrow.type="button";arrow.className="brand-open";arrow.textContent="›";arrow.title="Buka kategori";
+     const open=()=>{currentBrand=name;render();window.scrollTo({top:0,left:0,behavior:"instant"})};
+     left.onclick=open;left.onkeydown=e=>{if(e.key==="Enter")open()};arrow.onclick=open;
+     tools.append(edit,del);b.append(left,tools,arrow);grid.append(b);
+   });
+ }else{
+   brandHead.hidden=true;grid.hidden=true;detailHead.hidden=false;cards.hidden=false;
+   $("currentBrandTitle").textContent=currentBrand;
+   renderCards();
+ }
+}
+$("addBrandButton").onclick=()=>{$("brandForm").reset();modal("brandOverlay",true)};
+$("brandForm").onsubmit=async e=>{
+ e.preventDefault();const name=$("brandName").value.trim();
+ if(!name)return;
+ if(brands.some(b=>b.toLowerCase()===name.toLowerCase())){msg("Kategori sudah tersedia");return}
+ try{
+   if(brandsRef){const key=name.toLowerCase().replace(/[^a-z0-9]+/g,"_");await brandsRef.child(key).set({name,order:brands.length+1})}
+   else brands.push(name);
+   modal("brandOverlay",false);msg("Kategori berhasil ditambahkan");render();
+ }catch(err){msg("Gagal menambahkan kategori")}
+};
+
+$("brandEditForm").onsubmit=async e=>{
+ e.preventDefault();
+ const oldName=$("brandEditOld").value,newName=$("brandEditTitle").value.trim(),newOrder=Number.parseInt($("brandEditOrder").value,10);
+ if(!newName||!Number.isInteger(newOrder)||newOrder<1)return msg("Judul dan No Urut harus diisi dengan benar");
+ if(brands.some(n=>n.toLowerCase()===newName.toLowerCase()&&n!==oldName))return msg("Nama kategori sudah digunakan");
+ try{
+   const all=[...brands];if(!all.includes("Umum")&&ordered().some(([,v])=>(v.brand||"Umum")==="Umum"))all.push("Umum");
+   const rest=all.filter(n=>n!==oldName);rest.splice(Math.min(newOrder-1,rest.length),0,newName);
+   const updates={};
+   rest.forEach((name,index)=>{brandOrders[name]=index+1});
+   if(brandsRef){
+     const oldKey=brandKeys[oldName]||oldName.toLowerCase().replace(/[^a-z0-9]+/g,"_");
+     const newKey=newName.toLowerCase().replace(/[^a-z0-9]+/g,"_");
+     if(oldKey!==newKey){updates[oldKey]=null;updates[newKey]={name:newName,order:newOrder}}
+     else updates[oldKey]={name:newName,order:newOrder};
+     rest.forEach((name,index)=>{const key=(name===newName?newKey:(brandKeys[name]||name.toLowerCase().replace(/[^a-z0-9]+/g,"_")));if(name!==newName)updates[key+"/order"]=index+1});
+     await brandsRef.update(updates);
+   }
+   if(oldName!==newName&&ref){const snap=await ref.once("value"),entryUpdates={};Object.entries(snap.val()||{}).forEach(([id,item])=>{if(item&&((item.brand||"Umum")===oldName))entryUpdates[id+"/brand"]=newName});if(Object.keys(entryUpdates).length)await ref.update(entryUpdates)}
+   brands=brands.filter(n=>n!==oldName);if(!brands.includes(newName))brands.push(newName);
+   brandKeys[newName]=newName.toLowerCase().replace(/[^a-z0-9]+/g,"_");
+   if(oldName!==newName)delete brandKeys[oldName];
+   if(currentBrand===oldName)currentBrand=newName;
+   modal("brandEditOverlay",false);msg("Kategori berhasil diperbarui");render();
+ }catch(err){msg("Gagal mengubah kategori")}
+};
+$("cancelBrandDelete").onclick=()=>{pendingDeleteBrand=null;modal("brandDeleteOverlay",false)};
+$("confirmBrandDelete").onclick=async()=>{
+ const name=pendingDeleteBrand;if(!name)return;
+ try{
+   if(ref){const snap=await ref.once("value"),updates={};Object.entries(snap.val()||{}).forEach(([id,item])=>{if(item&&((item.brand||"Umum")===name))updates[id]=null});if(Object.keys(updates).length)await ref.update(updates)}
+   if(brandsRef){const key=brandKeys[name]||name.toLowerCase().replace(/[^a-z0-9]+/g,"_");await brandsRef.child(key).remove()}
+   brands=brands.filter(n=>n!==name);delete brandKeys[name];delete brandOrders[name];
+   if(currentBrand===name)currentBrand=null;
+   pendingDeleteBrand=null;modal("brandDeleteOverlay",false);msg("Kategori dan seluruh catatannya berhasil dihapus");render();
+ }catch(err){msg("Gagal menghapus kategori")}
+};
+
+$("backBrands").onclick=()=>{currentBrand=null;render();window.scrollTo({top:0,left:0,behavior:"instant"})};
+
 $("addButton").onclick=()=>{$("addForm").reset();modal("addOverlay",true)};
 $("addForm").onsubmit=async e=>{
  e.preventDefault();if(!ref)return msg("Firebase belum terhubung");
@@ -204,7 +875,7 @@ $("addForm").onsubmit=async e=>{
      .sort((a,b)=>Number(a[1].order||a[1].createdAt||0)-Number(b[1].order||b[1].createdAt||0));
    const first=existing[0]||null,rest=existing.slice(1);
    const newRef=ref.push();
-   const newItem={title,userName,url,note,createdAt:firebase.database.ServerValue.TIMESTAMP,order:0,pinned:false};
+   const newItem={title,userName,url,note,brand:currentBrand||"Umum",createdAt:firebase.database.ServerValue.TIMESTAMP,order:0,pinned:false};
    rest.push([newRef.key,newItem]);
    const target=Number.isFinite(requested)&&requested>=2?Math.min(requested,rest.length+1):rest.length+1;
    const selected=rest.pop();
@@ -213,9 +884,31 @@ $("addForm").onsubmit=async e=>{
    const updates={};
    all.forEach(([key,item],index)=>{updates[key]=key===newRef.key?{...newItem,order:index+1}: {...item,order:index+1,pinned:item.pinned===true};});
    await ref.update(updates);
-   modal("addOverlay",false);e.target.reset();msg("Kartu berhasil disimpan");
+   modal("addOverlay",false);e.target.reset();window.scrollTo({top:0,left:0,behavior:"instant"});msg("Kartu berhasil disimpan");
  }catch(err){msg("Gagal menyimpan kartu")}
 };
+$("copyEditUser").onclick=async()=>{
+ const value=$("editUser").value.trim();
+ if(!value)return msg("User Name masih kosong");
+ try{
+   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}
+   else{const t=document.createElement("textarea");t.value=value;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();document.execCommand("copy");t.remove()}
+   msg("User Name berhasil disalin");
+ }catch(e){msg("Gagal menyalin User Name")}
+};
+$("copyEditUrl").onclick=async()=>{
+ const value=$("editUrl").value.trim();
+ if(!value)return msg("URL / Link masih kosong");
+ try{
+   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}
+   else{const t=document.createElement("textarea");t.value=value;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();document.execCommand("copy");t.remove()}
+   msg("URL / Link berhasil disalin");
+ }catch(e){msg("Gagal menyalin URL / Link")}
+};
+const editUrlInput=$("editUrl"),editSaveButton=document.querySelector("#editForm .save");
+function updateEditSaveColor(){editSaveButton.classList.toggle("url-filled",editUrlInput.value.trim().length>0)}
+editUrlInput.addEventListener("input",updateEditSaveColor);
+editUrlInput.addEventListener("change",updateEditSaveColor);
 $("editForm").onsubmit=async e=>{
  e.preventDefault();
  const id=$("editId").value;
@@ -242,6 +935,6 @@ $("editForm").onsubmit=async e=>{
    modal("editOverlay",false);msg("Perubahan berhasil disimpan");
  }catch(err){msg("Gagal menyimpan perubahan")}
 };
-try{if(!firebase.apps.length)firebase.initializeApp(cfg);const db=firebase.database();db.ref(".info/connected").on("value",s=>{status.textContent=s.val()?"Terhubung ke Firebase • Sinkronisasi aktif":"Menghubungkan ke Firebase..."});ref=db.ref("shared/link/entries");ref.on("value",s=>{data=s.val()||{};render()},e=>{status.textContent="Gagal memuat data: "+e.message})}catch(e){status.textContent="Firebase gagal dijalankan: "+e.message}
+try{if(!firebase.apps.length)firebase.initializeApp(cfg);const db=firebase.database();db.ref(".info/connected").on("value",s=>{status.textContent=s.val()?"Terhubung ke Firebase • Sinkronisasi aktif":"Menghubungkan ke Firebase..."});ref=db.ref("shared/link/entries");brandsRef=db.ref("shared/link/brands");brandsRef.on("value",s=>{const saved=s.val();brandKeys={};brandOrders={};if(saved&&typeof saved==="object"){const entries=Object.entries(saved).map(([key,value])=>{const name=typeof value==="string"?value:(value&&value.name)||key;brandKeys[name]=key;brandOrders[name]=Number(value&&value.order)||9999;return {name,order:brandOrders[name]}});brands=[...new Set([...["Redmi","OPPO","Vivo","Samsung","Realme","Lainnya"],...entries.map(x=>x.name)])];entries.forEach(x=>{if(x.order!==9999)brandOrders[x.name]=x.order})}render()});ref.on("value",s=>{data=s.val()||{};render()},e=>{status.textContent="Gagal memuat data: "+e.message})}catch(e){status.textContent="Firebase gagal dijalankan: "+e.message}
 })();
 </script></body></html>
