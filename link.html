@@ -704,26 +704,431 @@ html,body{
   .card .card-note{font-size:11px}
 }
 
+
+/* Ikon uang dan centang: outline hitam, ruang dalam putih, aktif biru */
+.card .main{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:3px!important;min-width:0!important}
+.card-title-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;width:100%!important;min-width:0!important}
+.card-title-row .title{flex:1 1 auto!important;min-width:0!important;overflow-wrap:anywhere!important}
+.card-flags{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important;flex:0 0 auto!important}
+.flag-action{
+  width:21px!important;height:23px!important;min-width:21px!important;flex:0 0 21px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:1px!important;border:0!important;border-radius:0!important;
+  background:#fff!important;color:#202832!important;box-shadow:none!important;
+}
+.flag-action svg{width:100%!important;height:100%!important;display:block!important;fill:none!important;stroke:#202832!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.flag-action.active svg{stroke:#1685e8!important}
+.flag-action:focus-visible{outline:1px solid #1685e8!important;outline-offset:2px!important}
+@media(max-width:620px){
+ .card-title-row{gap:3px!important}
+ .card-flags{gap:3px!important}
+ .flag-action{width:18px!important;height:20px!important;min-width:18px!important;flex-basis:18px!important}
+}
+
+
+/* Ikon $ dan centang: putih di dalam, outline hitam seperti ikon edit */
+.flag-action{background:#fff!important;color:#202832!important}
+.flag-action svg{background:#fff!important}
+.flag-action svg path{fill:#fff!important;stroke:#202832!important}
+.flag-action.active svg path{stroke:#1685e8!important}
+#cardDeleteOverlay .dialog{padding:17px 18px!important}
+#cardDeleteOverlay .delete-symbol{width:42px;height:42px;font-size:25px;margin-bottom:6px}
+#cardDeleteOverlay h2{font-size:18px;margin:4px 0 6px}
+#cardDeleteOverlay p{font-size:14px;margin:5px 0}
+#cardDeleteOverlay .form-actions{margin-top:12px}
+#cardDeleteOverlay .btn{padding:9px 12px}
+
+
+/* Centang outline tebal hitam, tanpa latar tombol; aktif menjadi biru */
+.card .card-title-row .card-flags .flag-action{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+.card .card-title-row .card-flags .flag-action svg{
+  width:100%!important;height:100%!important;
+  background:transparent!important;
+  fill:none!important;
+  overflow:visible!important;
+}
+.card .card-title-row .card-flags .flag-action svg path{
+  fill:none!important;
+  stroke:#171c22!important;
+  stroke-width:2.9!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+.card .card-title-row .card-flags .flag-action.active svg path{
+  stroke:#1685e8!important;
+}
+
+
+/* Ikon centang outline hitam dengan bagian tengah putih */
+.flag-action{
+  background:#fff!important;
+  color:#171c22!important;
+}
+.flag-action svg{
+  background:#fff!important;
+  fill:none!important;
+  overflow:visible!important;
+}
+.flag-action svg path:first-child{
+  stroke:#fff!important;
+  stroke-width:5.2!important;
+}
+.flag-action svg path:last-child{
+  stroke:#171c22!important;
+  stroke-width:2.5!important;
+}
+.flag-action.active svg path:last-child{
+  stroke:#12b832!important;
+  stroke-width:5.5!important;
+}
+
+
+/* Ikon centang sesuai sketsa: bentuk tebal tertutup, putih saat nonaktif,
+   hijau solid saat aktif. */
+.card .card-title-row .card-flags .flag-action svg{
+  width:100%!important;
+  height:100%!important;
+  display:block!important;
+  overflow:visible!important;
+  background:transparent!important;
+}
+.card .card-title-row .card-flags .flag-action svg path{
+  fill:#ffffff!important;
+  stroke:#171c22!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+.card .card-title-row .card-flags .flag-action.active svg path{
+  fill:#16b83a!important;
+  stroke:#16b83a!important;
+  stroke-width:1.8!important;
+}
+
+
+/* Posisi centang tetap di pojok kanan atas area putih, sebelum kolom Edit/Hapus */
+.card .main{
+  position:relative!important;
+  padding-top:2px!important;
+}
+.card .card-title-row{
+  display:block!important;
+  position:relative!important;
+  min-height:28px!important;
+  padding-right:34px!important;
+  box-sizing:border-box!important;
+}
+.card .card-title-row .title{
+  display:block!important;
+  width:100%!important;
+  padding-right:0!important;
+  box-sizing:border-box!important;
+}
+.card .card-title-row .card-flags{
+  position:absolute!important;
+  top:0!important;
+  right:2px!important;
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:flex-end!important;
+  width:22px!important;
+  height:24px!important;
+  margin:0!important;
+  padding:0!important;
+}
+.card .card-title-row .card-flags .flag-action{
+  width:21px!important;
+  height:23px!important;
+  min-width:21px!important;
+  flex:0 0 21px!important;
+  margin:0!important;
+  padding:0!important;
+}
+@media(max-width:620px){
+  .card .card-title-row{min-height:25px!important;padding-right:29px!important}
+  .card .card-title-row .card-flags{right:1px!important;width:20px!important;height:22px!important}
+  .card .card-title-row .card-flags .flag-action{width:19px!important;height:21px!important;min-width:19px!important;flex-basis:19px!important}
+}
+
+
+/* FIX FINAL: centang menempel di pojok kanan ATAS area putih kartu,
+   sejajar secara horizontal dengan tombol Edit di panel sebelahnya. */
+.card .main{
+  position:relative!important;
+  display:block!important;
+  align-self:stretch!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:10px 34px 8px 10px!important;
+}
+.card .main .card-title-row{
+  position:static!important;
+  display:block!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+.card .main .card-title-row .title{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+.card .main .card-title-row .card-flags{
+  position:absolute!important;
+  top:7px!important;
+  right:7px!important;
+  left:auto!important;
+  bottom:auto!important;
+  z-index:3!important;
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  width:22px!important;
+  height:24px!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+}
+.card .main .card-title-row .card-flags .flag-action{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:22px!important;
+  height:24px!important;
+  min-width:22px!important;
+  flex:0 0 22px!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1!important;
+}
+.card .main .card-title-row .card-flags .flag-action svg{
+  display:block!important;
+  width:20px!important;
+  height:20px!important;
+  margin:0!important;
+}
+.card .main .card-note{
+  margin-top:5px!important;
+}
+@media(max-width:620px){
+  .card .main{padding:9px 30px 7px 9px!important}
+  .card .main .card-title-row .card-flags{
+    top:6px!important;
+    right:5px!important;
+    width:20px!important;
+    height:22px!important;
+  }
+  .card .main .card-title-row .card-flags .flag-action{
+    width:20px!important;
+    height:22px!important;
+    min-width:20px!important;
+    flex-basis:20px!important;
+  }
+  .card .main .card-title-row .card-flags .flag-action svg{
+    width:18px!important;
+    height:18px!important;
+  }
+}
+
+
+/* Tombol Kembali, Tambah, dan Hapus Kartu satu baris rata dari kiri */
+.detail-controls{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  width:100%!important;
+}
+.detail-controls .back-brand,
+.detail-controls .add,
+.detail-controls .delete-brand-cards{
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+}
+.detail-controls .delete-brand-cards{
+  min-height:38px!important;
+  height:38px!important;
+  padding:0 12px!important;
+  border:1.5px solid #c83f4d!important;
+  border-radius:10px!important;
+  background:#fff0f1!important;
+  color:#a92736!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+}
+.detail-controls .delete-brand-cards span{font-size:17px!important;line-height:1}
+@media(max-width:620px){
+  .detail-controls{gap:6px!important}
+  .detail-controls .back-brand{padding:6px 9px!important;font-size:12px!important}
+  .detail-controls .add{padding:0 9px!important;font-size:12px!important}
+  .detail-controls .delete-brand-cards{
+    height:36px!important;min-height:36px!important;
+    padding:0 8px!important;font-size:11px!important;border-radius:9px!important
+  }
+  .detail-controls .delete-brand-cards span{font-size:15px!important}
+}
+
+
+/* Dialog konfirmasi hapus semua kartu */
+#allCardsDeleteOverlay .delete-dialog{width:min(92vw,390px)!important;padding:20px!important;border-radius:18px!important;text-align:center!important}
+#allCardsDeleteOverlay .delete-symbol{width:42px;height:42px;margin:0 auto 9px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff0f1;color:#c43d4b;font-size:24px;font-weight:800}
+#allCardsDeleteOverlay h2{font-size:19px;margin:5px 0 8px}
+#allCardsDeleteOverlay p{font-size:14px;line-height:1.45;margin:0 0 15px;color:#4b5563}
+#allCardsDeleteOverlay .form-actions{display:flex;justify-content:center;gap:10px;margin-top:12px}
+#allCardsDeleteOverlay .btn{min-width:100px;padding:10px 14px}
+#allCardsDeleteOverlay .btn.danger{background:#d64550!important;color:#fff!important}
+#allCardsDeleteOverlay .btn.cancel{background:#eef2f7!important;color:#334155!important}
+/* Kembali, Tambah, Hapus Kartu berjejer dari kiri */
+.detail-controls{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;flex-wrap:nowrap!important;gap:8px!important;width:100%!important}
+.detail-controls>*{flex:0 0 auto!important;margin:0!important}
+.detail-controls .back-brand{order:0!important}
+.detail-controls .add{order:1!important}
+.detail-controls .delete-brand-cards{order:2!important}
+@media(max-width:620px){
+ .detail-controls{justify-content:flex-start!important;gap:6px!important}
+ .detail-controls .back-brand{padding-left:8px!important;padding-right:8px!important}
+ .detail-controls .add{padding-left:8px!important;padding-right:8px!important}
+ .detail-controls .delete-brand-cards{padding-left:7px!important;padding-right:7px!important}
+}
+
+
+/* Catatan kartu: gunakan lebar sampai garis pemisah; satu baris bila muat,
+   dan otomatis membungkus ke baris berikutnya bila teks lebih panjang. */
+.card .main .card-note{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:fit-content!important;
+  max-width:calc(100% + 30px)!important;
+  margin-top:5px!important;
+  margin-right:-30px!important;
+  white-space:normal!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  line-height:1.25!important;
+}
+
+
+/* Judul halaman dan ikon Home */
+.section-title{letter-spacing:0!important}
+.home{color:#111!important;border-color:transparent!important;background:transparent!important}
+.home svg{fill:#111!important}
+
+
+/* Tombol kontrol minimalis berbentuk ikon saja */
+.detail-controls{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:9px!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+}
+.detail-controls .icon-control{
+  width:48px!important;
+  min-width:48px!important;
+  height:42px!important;
+  min-height:42px!important;
+  flex:0 0 48px!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:13px!important;
+  box-shadow:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.detail-controls .icon-control svg{
+  width:22px!important;
+  height:22px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:2.4!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+.detail-controls .back-icon{
+  background:#eceff2!important;
+  color:#4b5563!important;
+}
+.detail-controls .add-icon{
+  background:#d9f3d2!important;
+  color:#188b35!important;
+}
+.detail-controls .delete-icon{
+  background:#fde1e2!important;
+  color:#c02f3c!important;
+}
+.detail-controls .icon-control:active{transform:scale(.96)}
+@media(max-width:620px){
+  .detail-controls{gap:8px!important}
+  .detail-controls .icon-control{
+    width:46px!important;min-width:46px!important;
+    height:40px!important;min-height:40px!important;flex-basis:46px!important;
+    border-radius:12px!important;
+  }
+}
+
+
+/* Tombol Kembali, Tambah, Hapus: outline biru seragam */
+.detail-controls .icon-control{
+  background:#ffffff!important;
+  color:#111111!important;
+  border:2px solid #2583c7!important;
+  box-shadow:none!important;
+}
+.detail-controls .back-icon,
+.detail-controls .add-icon,
+.detail-controls .delete-icon{
+  background:#ffffff!important;
+  color:#111111!important;
+  border-color:#2583c7!important;
+}
+.detail-controls .icon-control svg{
+  stroke:#111111!important;
+  fill:none!important;
+}
+
 </style></head><body><div class="page">
 <nav class="topbar"><a class="home" href="./index.html" aria-label="Kembali ke halaman VA dan WD"><svg viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-5.8v-6.3H9.3V21H3.5a.5.5 0 0 1-.5-.5z"/></svg><span class="sr-only">Home</span></a></nav>
-<div class="section-head" id="brandHead"><div class="section-title">LINK</div><button class="add" id="addBrandButton" type="button"><span>＋</span>Tambah</button></div>
+<div class="section-head" id="brandHead"><div class="section-title">LINK AKUN UTAMA</div><button class="add" id="addBrandButton" type="button"><span>＋</span>Tambah</button></div>
 <div id="brandGrid" class="brand-grid"></div>
 <div class="detail-head" id="detailHead" hidden>
 <div class="brand-title-box" id="currentBrandTitle"></div>
-<div class="detail-controls"><button class="back-brand" id="backBrands" type="button">‹ Kembali</button><button class="add" id="addButton" type="button"><span>＋</span>Tambah</button></div>
+<div class="detail-controls"><button class="back-brand icon-control back-icon" id="backBrands" type="button" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><button class="add icon-control add-icon" id="addButton" type="button" aria-label="Tambah" title="Tambah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="delete-brand-cards icon-control delete-icon" id="deleteBrandCards" type="button" aria-label="Hapus semua kartu" title="Hapus semua kartu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button></div>
 </div>
 <div id="status" class="status" aria-live="polite"></div>
 <section id="cards" class="cards" hidden><div class="empty">Memuat data LINK...</div></section></div>
-<div class="overlay" id="brandOverlay"><section class="dialog" role="dialog" aria-modal="true"><div class="head"><span>Tambah Kategori HP</span><button type="button" data-close="brandOverlay">×</button></div><form class="body" id="brandForm"><div class="field"><label for="brandName">Nama Merek HP</label><input id="brandName" placeholder="Contoh: Redmi" required></div><div class="form-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div>
+<div class="overlay" id="brandOverlay"><section class="dialog" role="dialog" aria-modal="true"><div class="head"><span>Tambah Kategori HP</span><button type="button" data-close="brandOverlay">×</button></div><form class="body" id="brandForm"><div class="field"><label for="brandName">Nama Merek HP</label><input id="brandName" required></div><div class="form-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div>
 <div class="overlay" id="brandEditOverlay"><section class="dialog" role="dialog" aria-modal="true"><div class="head"><span>Edit Kartu</span><button type="button" data-close="brandEditOverlay">×</button></div><form class="body" id="brandEditForm"><input type="hidden" id="brandEditOld"><div class="field"><label for="brandEditTitle">Judul</label><input id="brandEditTitle" required></div><div class="field"><label for="brandEditOrder">No Urut</label><input id="brandEditOrder" type="number" min="1" step="1" required></div><div class="form-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div>
-<div class="overlay" id="brandDeleteOverlay"><section class="dialog delete-dialog" role="alertdialog" aria-modal="true"><div class="delete-symbol">!</div><h2>Hapus Kartu?</h2><p>Yakin ingin menghapus kategori <strong id="brandDeleteName"></strong>?</p><p class="delete-warning">Semua catatan di dalam kategori ini juga akan ikut terhapus.</p><div class="form-actions"><button class="btn cancel" type="button" id="cancelBrandDelete">Batal</button><button class="btn danger" type="button" id="confirmBrandDelete">Hapus</button></div></section></div>
+<div class="overlay" id="allCardsDeleteOverlay"><section class="dialog delete-dialog" role="alertdialog" aria-modal="true" aria-labelledby="allCardsDeleteTitle"><div class="delete-symbol">!</div><h2 id="allCardsDeleteTitle">Hapus semua kartu?</h2><p id="allCardsDeleteText">Semua kartu pada kategori ini akan dihapus.</p><div class="form-actions"><button class="btn cancel" type="button" id="cancelAllCardsDelete">Batal</button><button class="btn danger" type="button" id="confirmAllCardsDelete">Hapus</button></div></section></div><div class="overlay" id="brandDeleteOverlay"><section class="dialog delete-dialog" role="alertdialog" aria-modal="true"><div class="delete-symbol">!</div><h2>Hapus?</h2><p><strong id="brandDeleteName"></strong></p><p class="delete-warning">Catatan di dalamnya ikut terhapus.</p><div class="form-actions"><button class="btn cancel" type="button" id="cancelBrandDelete">Batal</button><button class="btn danger" type="button" id="confirmBrandDelete">Hapus</button></div></section></div>
 <div class="overlay" id="addOverlay"><section class="dialog" role="dialog" aria-modal="true"><div class="head"><span>Tambah Link</span><button type="button" data-close="addOverlay">×</button></div><form class="body" id="addForm">
-<div class="field"><label for="addTitle">Judul</label><input id="addTitle" required></div><div class="field"><label for="addUser">User Name</label><input id="addUser"></div><div class="field"><label for="addUrl">URL / Link</label><input id="addUrl" type="url" required></div><div class="field"><label for="addOrder">No Urut</label><input id="addOrder" type="number" min="1" step="1"></div><div class="field"><label for="addNote">Catatan</label><textarea id="addNote"></textarea></div><div class="form-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div>
+<div class="field"><label for="addTitle">Judul</label><input id="addTitle" required></div><div class="field"><label for="addUser">User Name</label><input id="addUser"></div><div class="field"><label for="addUrl">URL / Link</label><input id="addUrl" type="url" required></div><div class="field"><label for="addNoWa">No WA</label><input id="addNoWa" type="tel" inputmode="tel"></div><div class="field"><label for="addOrder">No Urut</label><input id="addOrder" type="number" min="1" step="1"></div><div class="field"><label for="addNote">Catatan</label><textarea id="addNote"></textarea></div><div class="form-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div>
 <div class="overlay" id="editOverlay"><section class="dialog" role="dialog" aria-modal="true"><div class="head"><span>Edit Link</span><button type="button" data-close="editOverlay">×</button></div><form class="body" id="editForm"><input type="hidden" id="editId">
-<div class="field"><label for="editTitle">Judul</label><input id="editTitle" required></div><div class="field"><label for="editUser">User Name</label><div class="username-row"><input id="editUser"><button type="button" class="copy-user" id="copyEditUser" title="Salin User Name" aria-label="Salin User Name"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button></div></div><div class="field"><label for="editUrl">URL / Link</label><div class="username-row"><input id="editUrl" type="url" required><button type="button" class="copy-user" id="copyEditUrl" title="Salin URL / Link" aria-label="Salin URL / Link"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button></div></div><div class="field" id="editOrderField"><label for="editOrder">No Urut</label><input id="editOrder" type="number" min="1" step="1"></div><div class="field"><label for="editNote">Catatan</label><textarea id="editNote"></textarea></div><div class="form-actions edit-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div><div id="toast" class="toast"></div>
+<div class="field"><label for="editTitle">Judul</label><input id="editTitle" required></div><div class="field"><label for="editUser">User Name</label><div class="username-row"><input id="editUser"><button type="button" class="copy-user" id="copyEditUser" title="Salin User Name" aria-label="Salin User Name"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button></div></div><div class="field"><label for="editUrl">URL / Link</label><div class="username-row"><input id="editUrl" type="url" required><button type="button" class="copy-user" id="copyEditUrl" title="Salin URL / Link" aria-label="Salin URL / Link"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button></div></div><div class="field"><label for="editNoWa">No WA</label><div class="username-row"><input id="editNoWa" type="tel" inputmode="tel"><button type="button" class="copy-user" id="copyEditNoWa" title="Salin No WA" aria-label="Salin No WA"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button></div></div><div class="field" id="editOrderField"><label for="editOrder">No Urut</label><input id="editOrder" type="number" min="1" step="1"></div><div class="field"><label for="editNote">Catatan</label><textarea id="editNote"></textarea></div><div class="form-actions edit-actions"><button class="btn save" type="submit">Simpan</button></div></form></section></div><div class="overlay" id="cardDeleteOverlay"><section class="dialog delete-dialog" role="alertdialog" aria-modal="true"><div class="delete-symbol">!</div><h2>Hapus kartu?</h2><p id="cardDeleteName"></p><div class="form-actions"><button class="btn cancel" type="button" id="cancelCardDelete">Batal</button><button class="btn danger" type="button" id="confirmCardDelete">Hapus</button></div></section></div><div id="toast" class="toast"></div>
 <script>
 (()=>{const cfg={apiKey:"AIzaSyCOoI0-por0PN1T-ZS4AXK-olhYPMqd9eQ",authDomain:"kaptenva.firebaseapp.com",databaseURL:"https://kaptenva-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"kaptenva",storageBucket:"kaptenva.firebasestorage.app",messagingSenderId:"312532383405",appId:"1:312532383405:web:36cee8afc06572f8487824"};
-const $=id=>document.getElementById(id),status=$("status"),cards=$("cards"),toast=$("toast");let ref=null,brandsRef=null,data={},brands=[],brandKeys={},brandOrders={},currentBrand=null,pendingDeleteBrand=null;let toastTimer;
+const $=id=>document.getElementById(id),status=$("status"),cards=$("cards"),toast=$("toast");let ref=null,brandsRef=null,data={},brands=[],brandKeys={},brandOrders={},currentBrand=null,pendingDeleteBrand=null;let toastTimer,pendingDeleteCard=null;
 const svg={copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg>',pin:'<svg viewBox="0 0 24 24"><path d="M9 4h6l-.8 5 3.8 3.8v1.7H6v-1.7L9.8 9 9 4Z"></path><path d="M12 14.5V22"></path></svg>',edit:'<svg viewBox="0 0 24 24"><path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4z"></path><path d="m14.8 5.7 3.5 3.5"></path></svg>',trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6"></path></svg>'};
 const palette=[["#287fce","#e7f3ff","#287fce"],["#23964d","#e9f8ed","#23964d"],["#d58a13","#fff5df","#d58a13"],["#8050c7","#f2eaff","#8050c7"],["#168f91","#e2f7f5","#168f91"],["#d64d79","#ffedf2","#d64d79"]];
 function msg(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),1900)}
@@ -749,24 +1154,24 @@ async function normalizeOrder(refNode, rows){
 async function placeAtPosition(id, requestedPosition){
  await ref.transaction(current=>{
    if(!current||!current[id])return current;
-   const rows=Object.entries(current).filter(([,v])=>v&&typeof v==="object")
+   const selectedItem=current[id];
+   const selectedBrand=selectedItem.brand||"Umum";
+   const rows=Object.entries(current)
+     .filter(([,v])=>v&&typeof v==="object"&&(v.brand||"Umum")===selectedBrand)
      .sort((a,b)=>{
-       const ao=Number.isFinite(Number(a[1].order))?Number(a[1].order):Number(a[1].createdAt||0);
-       const bo=Number.isFinite(Number(b[1].order))?Number(b[1].order):Number(b[1].createdAt||0);
-       return ao-bo;
+       const ao=Number(a[1].order);
+       const bo=Number(b[1].order);
+       const av=Number.isFinite(ao)&&ao>0?ao:Number(a[1].createdAt||0);
+       const bv=Number.isFinite(bo)&&bo>0?bo:Number(b[1].createdAt||0);
+       return av-bv;
      });
-   const first=rows[0];
-   const rest=rows.slice(1).filter(([key])=>key!==id);
-   const selected=rows.find(([key])=>key===id);
-   if(!selected)return current;
-   const maxPosition=rows.length;
-   const target=Math.max(2,Math.min(maxPosition,Number(requestedPosition)||maxPosition));
-   rest.splice(target-2,0,selected);
-   const reordered=[first,...rest];
-   reordered.forEach(([key,item],index)=>{
-     item.order=index+1;
-     if(key===id)item.pinned=false;
-     else if(item.pinned===true)item.pinned=false;
+   const selectedIndex=rows.findIndex(([key])=>key===id);
+   if(selectedIndex<0)return current;
+   const [selected]=rows.splice(selectedIndex,1);
+   const target=Math.max(1,Math.min(rows.length+1,Number.parseInt(requestedPosition,10)||1));
+   rows.splice(target-1,0,selected);
+   rows.forEach(([key,item],index)=>{
+     current[key].order=index+1;
    });
    return current;
  });
@@ -774,10 +1179,15 @@ async function placeAtPosition(id, requestedPosition){
 function renderCards(){cards.replaceChildren();const list=ordered().filter(([,item])=>(item.brand||"Umum")===currentBrand);if(!list.length){const e=document.createElement("div");e.className="empty";e.textContent="Belum ada catatan di kategori "+currentBrand+". Tekan Tambah untuk membuat catatan pertama.";cards.append(e);return}
 list.forEach(([id,item],i)=>{const p=i===0?palette[0]:palette[((i-1)%(palette.length-1))+1],card=document.createElement("article");card.className="card";card.style.setProperty("--border",p[0]);card.style.setProperty("--bg",p[1]);card.style.setProperty("--copy",p[2]);
 const cp=document.createElement("button");cp.className="copy";cp.type="button";cp.title="Salin link";cp.innerHTML=svg.copy;cp.onclick=async()=>{try{const value=String(item.url||"");if(!value)throw Error("Link kosong");if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{const t=document.createElement("textarea");t.value=value;t.setAttribute("readonly","");t.style.position="fixed";t.style.left="-9999px";t.style.top="0";document.body.append(t);t.focus();t.select();t.setSelectionRange(0,t.value.length);const ok=document.execCommand("copy");t.remove();if(!ok)throw Error("Browser menolak salin")}msg("Link berhasil disalin")}catch(e){msg("Gagal menyalin link")}};
-const main=document.createElement("div");main.className="main";main.tabIndex=0;main.setAttribute("role","link");const title=document.createElement("div");title.className="title";title.textContent=item.title||"(Tanpa judul)";main.append(title);if(String(item.note||"").trim()){const note=document.createElement("div");note.className="card-note";note.textContent=item.note;main.append(note)}const open=()=>{let u=String(item.url||"").trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;if(u)window.open(u,"_blank","noopener,noreferrer")};main.onclick=open;main.onkeydown=e=>{if(e.key==="Enter")open()};
+const main=document.createElement("div");main.className="main";main.tabIndex=0;main.setAttribute("role","link");main.setAttribute("aria-label","Buka "+(item.title||"link"));
+const titleRow=document.createElement("div");titleRow.className="card-title-row";
+const title=document.createElement("div");title.className="title";title.textContent=item.title||"(Tanpa judul)";
+const flags=document.createElement("div");flags.className="card-flags";
+const check=document.createElement("button");check.type="button";check.className="flag-action"+(item.checked?" active":"");check.title="Centang";check.setAttribute("aria-label","Centang");check.setAttribute("aria-pressed",String(!!item.checked));check.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 12.2 6.1 8.9 9.2 12 18.1 3.1 21.4 6.4 9.2 18.6Z" fill="#ffffff" stroke="#171c22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';check.onclick=async e=>{e.stopPropagation();const next=!item.checked;try{await ref.child(id).update({checked:next});item.checked=next;check.classList.toggle("active",next);check.setAttribute("aria-pressed",String(next))}catch(err){msg("Gagal")}};
+flags.append(check);titleRow.append(title,flags);main.append(titleRow);if(String(item.note||"").trim()){const note=document.createElement("div");note.className="card-note";note.textContent=item.note;main.append(note)}const open=()=>{let u=String(item.url||"").trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;if(u)window.open(u,"_blank","noopener,noreferrer")};main.onclick=open;main.onkeydown=e=>{if(e.key==="Enter")open()};
 const acts=document.createElement("div");acts.className="actions";
-const edit=document.createElement("button");edit.className="action";edit.type="button";edit.title="Edit";edit.innerHTML=svg.edit;edit.onclick=()=>{$("editId").value=id;$("editOrder").value=String(i+1);$("editOrderField").style.display="block";$("editTitle").value=item.title||"";$("editUser").value=item.userName||"";$("editUrl").value=item.url||"";$("editNote").value=item.note||"";updateEditSaveColor();modal("editOverlay",true)};acts.append(edit);
-const del=document.createElement("button");del.className="action";del.type="button";del.title="Hapus";del.innerHTML=svg.trash;del.onclick=async()=>{if(!confirm('Hapus kartu "'+(item.title||"tanpa judul")+'"?'))return;try{await ref.child(id).remove()}catch(e){msg("Gagal menghapus kartu")}};acts.append(del);
+const edit=document.createElement("button");edit.className="action";edit.type="button";edit.title="Edit";edit.innerHTML=svg.edit;edit.onclick=()=>{$("editId").value=id;$("editOrder").value=String(i+1);$("editOrderField").style.display="block";$("editTitle").value=item.title||"";$("editUser").value=item.userName||"";$("editUrl").value=item.url||"";$("editNoWa").value=item.noWa||"";$("editNote").value=item.note||"";updateEditSaveColor();modal("editOverlay",true)};acts.append(edit);
+const del=document.createElement("button");del.className="action";del.type="button";del.title="Hapus";del.innerHTML=svg.trash;del.onclick=()=>{pendingDeleteCard=id;$("cardDeleteName").textContent=(item.title||"Kartu");modal("cardDeleteOverlay",true)};acts.append(del);
 card.append(cp,main,acts);cards.append(card)})}
 
 const brandColors=["#d58a13","#23964d","#287fce","#8050c7","#d64d79","#168f91"];
@@ -820,8 +1230,8 @@ $("brandForm").onsubmit=async e=>{
  try{
    if(brandsRef){const key=name.toLowerCase().replace(/[^a-z0-9]+/g,"_");await brandsRef.child(key).set({name,order:brands.length+1})}
    else brands.push(name);
-   modal("brandOverlay",false);msg("Kategori berhasil ditambahkan");render();
- }catch(err){msg("Gagal menambahkan kategori")}
+   modal("brandOverlay",false);msg("Tersimpan");render();
+ }catch(err){msg("Gagal")}
 };
 
 $("brandEditForm").onsubmit=async e=>{
@@ -847,8 +1257,8 @@ $("brandEditForm").onsubmit=async e=>{
    brandKeys[newName]=newName.toLowerCase().replace(/[^a-z0-9]+/g,"_");
    if(oldName!==newName)delete brandKeys[oldName];
    if(currentBrand===oldName)currentBrand=newName;
-   modal("brandEditOverlay",false);msg("Kategori berhasil diperbarui");render();
- }catch(err){msg("Gagal mengubah kategori")}
+   modal("brandEditOverlay",false);msg("Disimpan");render();
+ }catch(err){msg("Gagal")}
 };
 $("cancelBrandDelete").onclick=()=>{pendingDeleteBrand=null;modal("brandDeleteOverlay",false)};
 $("confirmBrandDelete").onclick=async()=>{
@@ -858,16 +1268,62 @@ $("confirmBrandDelete").onclick=async()=>{
    if(brandsRef){const key=brandKeys[name]||name.toLowerCase().replace(/[^a-z0-9]+/g,"_");await brandsRef.child(key).remove()}
    brands=brands.filter(n=>n!==name);delete brandKeys[name];delete brandOrders[name];
    if(currentBrand===name)currentBrand=null;
-   pendingDeleteBrand=null;modal("brandDeleteOverlay",false);msg("Kategori dan seluruh catatannya berhasil dihapus");render();
- }catch(err){msg("Gagal menghapus kategori")}
+   pendingDeleteBrand=null;modal("brandDeleteOverlay",false);msg("Dihapus");render();
+ }catch(err){msg("Gagal")}
 };
 
+$("cancelCardDelete").onclick=()=>{pendingDeleteCard=null;modal("cardDeleteOverlay",false)};
+$("confirmCardDelete").onclick=async()=>{const id=pendingDeleteCard;if(!id)return;try{await ref.child(id).remove();pendingDeleteCard=null;modal("cardDeleteOverlay",false);msg("Dihapus")}catch(e){msg("Gagal")}};
+
 $("backBrands").onclick=()=>{currentBrand=null;render();window.scrollTo({top:0,left:0,behavior:"instant"})};
+let pendingDeleteAllBrand=null;
+$("deleteBrandCards").onclick=()=>{
+ if(!ref||!currentBrand)return msg("Belum terhubung");
+ pendingDeleteAllBrand=currentBrand;
+ $("allCardsDeleteText").textContent='Semua kartu pada kategori "'+currentBrand+'" akan dihapus.';
+ modal("allCardsDeleteOverlay",true);
+};
+$("cancelAllCardsDelete").onclick=()=>{
+ pendingDeleteAllBrand=null;
+ modal("allCardsDeleteOverlay",false);
+};
+$("confirmAllCardsDelete").onclick=async()=>{
+ if(!ref||!pendingDeleteAllBrand)return;
+ const label=pendingDeleteAllBrand;
+ $("confirmAllCardsDelete").disabled=true;
+ try{
+   const snap=await ref.once("value");
+   const all=snap.val()||{};
+   const updates={};
+   let count=0;
+   Object.entries(all).forEach(([key,item])=>{
+     if(item&&typeof item==="object"&&(item.brand||"Umum")===label){
+       updates[key]=null;
+       count++;
+     }
+   });
+   if(count===0){
+     modal("allCardsDeleteOverlay",false);
+     pendingDeleteAllBrand=null;
+     msg("Tidak ada kartu");
+     return;
+   }
+   await ref.update(updates);
+   modal("allCardsDeleteOverlay",false);
+   pendingDeleteAllBrand=null;
+   msg(count+" kartu dihapus");
+ }catch(err){
+   msg("Gagal menghapus kartu");
+ }finally{
+   $("confirmAllCardsDelete").disabled=false;
+ }
+};
+
 
 $("addButton").onclick=()=>{$("addForm").reset();modal("addOverlay",true)};
 $("addForm").onsubmit=async e=>{
  e.preventDefault();if(!ref)return msg("Firebase belum terhubung");
- const title=$("addTitle").value.trim(),userName=$("addUser").value.trim(),url=$("addUrl").value.trim(),note=$("addNote").value.trim();
+ const title=$("addTitle").value.trim(),userName=$("addUser").value.trim(),url=$("addUrl").value.trim(),noWa=$("addNoWa").value.trim(),note=$("addNote").value.trim();
  const requested=Number.parseInt($("addOrder").value,10);
  if(!title||!url)return msg("Judul Kartu dan Link wajib diisi");
  try{
@@ -875,7 +1331,7 @@ $("addForm").onsubmit=async e=>{
      .sort((a,b)=>Number(a[1].order||a[1].createdAt||0)-Number(b[1].order||b[1].createdAt||0));
    const first=existing[0]||null,rest=existing.slice(1);
    const newRef=ref.push();
-   const newItem={title,userName,url,note,brand:currentBrand||"Umum",createdAt:firebase.database.ServerValue.TIMESTAMP,order:0,pinned:false};
+   const newItem={title,userName,url,noWa,note,brand:currentBrand||"Umum",createdAt:firebase.database.ServerValue.TIMESTAMP,order:0,pinned:false};
    rest.push([newRef.key,newItem]);
    const target=Number.isFinite(requested)&&requested>=2?Math.min(requested,rest.length+1):rest.length+1;
    const selected=rest.pop();
@@ -887,6 +1343,18 @@ $("addForm").onsubmit=async e=>{
    modal("addOverlay",false);e.target.reset();window.scrollTo({top:0,left:0,behavior:"instant"});msg("Kartu berhasil disimpan");
  }catch(err){msg("Gagal menyimpan kartu")}
 };
+
+async function copyNoWaField(inputId){
+ const value=$(inputId).value.trim();
+ if(!value)return msg("No WA masih kosong");
+ try{
+   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}
+   else{const t=document.createElement("textarea");t.value=value;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();document.execCommand("copy");t.remove()}
+   msg("No WA disalin");
+ }catch(e){msg("Gagal menyalin No WA")}
+}
+$("copyEditNoWa").onclick=()=>copyNoWaField("editNoWa");
+
 $("copyEditUser").onclick=async()=>{
  const value=$("editUser").value.trim();
  if(!value)return msg("User Name masih kosong");
@@ -912,27 +1380,16 @@ editUrlInput.addEventListener("change",updateEditSaveColor);
 $("editForm").onsubmit=async e=>{
  e.preventDefault();
  const id=$("editId").value;
- const updates={title:$("editTitle").value.trim(),userName:$("editUser").value.trim(),url:$("editUrl").value.trim(),note:$("editNote").value.trim()};
+ const updates={title:$("editTitle").value.trim(),userName:$("editUser").value.trim(),url:$("editUrl").value.trim(),noWa:$("editNoWa").value.trim(),note:$("editNote").value.trim()};
  const orderText=$("editOrder").value.trim();
  const requested=orderText===""?null:Number.parseInt(orderText,10);
  if(!updates.title||!updates.url)return msg("Judul Kartu dan Link wajib diisi");
- if(orderText!==""&&(!Number.isInteger(requested)||requested<2))return msg("No Urut minimal 2");
+ if(orderText!==""&&(!Number.isInteger(requested)||requested<1))return msg("No Urut minimal 1");
  try{
    await ref.child(id).update(updates);
-   if(requested!==null){
-     const snap=await ref.once("value");
-     const rows=Object.entries(snap.val()||{}).filter(([,v])=>v&&typeof v==="object")
-       .sort((a,b)=>Number(a[1].order||a[1].createdAt||0)-Number(b[1].order||b[1].createdAt||0));
-     if(rows.length>1&&rows[0][0]!==id){
-       const first=rows[0],rest=rows.slice(1).filter(([key])=>key!==id),selected=rows.find(([key])=>key===id);
-       const target=Math.min(requested,rows.length);
-       rest.splice(target-2,0,selected);
-       const reordered=[first,...rest],orderUpdates={};
-       reordered.forEach(([key,item],index)=>{orderUpdates[key+"/order"]=index+1;});
-       await ref.update(orderUpdates);
-     }
-   }
-   modal("editOverlay",false);msg("Perubahan berhasil disimpan");
+   if(requested!==null)await placeAtPosition(id,requested);
+   modal("editOverlay",false);
+   msg("Perubahan berhasil disimpan");
  }catch(err){msg("Gagal menyimpan perubahan")}
 };
 try{if(!firebase.apps.length)firebase.initializeApp(cfg);const db=firebase.database();db.ref(".info/connected").on("value",s=>{status.textContent=s.val()?"Terhubung ke Firebase • Sinkronisasi aktif":"Menghubungkan ke Firebase..."});ref=db.ref("shared/link/entries");brandsRef=db.ref("shared/link/brands");brandsRef.on("value",s=>{const saved=s.val();brandKeys={};brandOrders={};if(saved&&typeof saved==="object"){const entries=Object.entries(saved).map(([key,value])=>{const name=typeof value==="string"?value:(value&&value.name)||key;brandKeys[name]=key;brandOrders[name]=Number(value&&value.order)||9999;return {name,order:brandOrders[name]}});brands=[...new Set(entries.map(x=>x.name))];entries.forEach(x=>{if(x.order!==9999)brandOrders[x.name]=x.order})}else{brands=[]}render()});ref.on("value",s=>{data=s.val()||{};render()},e=>{status.textContent="Gagal memuat data: "+e.message})}catch(e){status.textContent="Firebase gagal dijalankan: "+e.message}
