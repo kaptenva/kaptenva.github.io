@@ -132,8 +132,8 @@
 
     .register-panel {
       display: none;
-      width: fit-content;
-      min-width: 175px;
+      width: 245px;
+      min-width: 0;
       max-width: 100%;
       margin-top: 12px;
       padding: 0 10px 8px;
@@ -247,7 +247,21 @@
       outline: none !important;
       box-shadow: none !important;
       filter: none !important;
-      transform: none !important;
+    }
+
+    /* Animasi tekan ringan untuk seluruh tombol dan tautan navigasi */
+    button, a {
+      transition: transform 120ms ease-out !important;
+      transform-origin: center;
+    }
+
+    button:active, a:active {
+      transform: scale(0.95) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button, a { transition: none !important; }
+      button:active, a:active { transform: none !important; }
     }
 
     .nav-va:active, .nav-va:focus,
@@ -344,7 +358,8 @@
 
     .va-choices {
       display: none;
-      min-width: 220px;
+      width: 100%;
+      min-width: 0;
       padding: 0 2px 4px;
     }
 
@@ -380,7 +395,12 @@
     }
 
     .va-choice-item {
-      padding: 8px 9px;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px 5px 9px;
       border: 1px solid #d5e4f2;
       border-radius: 7px;
       color: #245f9b;
@@ -388,6 +408,25 @@
       font-weight: 700;
       overflow-wrap: anywhere;
     }
+    .va-choice-name { min-width: 0; overflow-wrap: anywhere; }
+    .va-choice-delete {
+      width: 30px; height: 30px; flex: 0 0 30px;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 4px; border: 0; border-radius: 6px;
+      background: transparent; color: #a83d5c; cursor: pointer;
+    }
+    .va-choice-delete svg {
+      width: 22px; height: 22px; fill: none; stroke: currentColor;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .va-delete-toast {
+      position: fixed; left: 50%; bottom: 28px; z-index: 1500;
+      transform: translateX(-50%); padding: 8px 14px;
+      border-radius: 8px; background: #333; color: #fff;
+      font-size: 13px; line-height: 1.2; white-space: nowrap;
+      display: none; pointer-events: none;
+    }
+    .va-delete-toast.is-visible { display: block; }
 
     .va-choices-empty {
       padding: 8px 4px;
@@ -531,6 +570,24 @@
       border-radius: 10px;
       background: #fff;
     }
+    .va-managed-card {
+      display:flex; flex-direction:column; gap:6px; width:100%; min-width:0;
+      padding:7px; border:1.5px solid #3984c4; border-radius:11px; background:#fff;
+    }
+    .va-managed-top { display:flex; align-items:center; gap:6px; min-width:0; }
+    .va-managed-actions { display:flex; align-items:center; gap:5px; margin-left:auto; }
+    .va-managed-actions button {
+      width:40px; height:34px; flex:0 0 40px; display:inline-flex; align-items:center; justify-content:center;
+      border:1.6px solid; border-radius:9px; background:#fff; padding:4px;
+    }
+    .va-managed-actions svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .va-managed-save { color:#229b48; border-color:#229b48 !important; background:#effaf1 !important; }
+    .va-managed-copy { color:#245f9b; border-color:#3984c4 !important; background:#edf5ff !important; }
+    .va-managed-delete { color:#b8324a; border-color:#d16a78 !important; background:#fff0f2 !important; }
+    .va-managed-input {
+      width:100%; min-width:0; height:39px; padding:6px 10px; border:1.5px solid #245f9b;
+      border-radius:9px; background:#fff; color:#222; font:inherit; font-size:clamp(13px,3.8vw,16px); font-weight:600;
+    }
     .va-general-label {
       flex: 0 0 32px;
       min-height: 32px;
@@ -547,9 +604,11 @@
     .va-general-number {
       flex: 1 1 auto;
       min-width: 0;
-      font-size: 18px;
-      font-weight: 600;
-      overflow-wrap: anywhere;
+      font-size: clamp(16px, 4.3vw, 19px);
+      font-weight: 650;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .va-general-copy {
       width: 42px; height: 38px; flex: 0 0 42px;
@@ -576,7 +635,30 @@
     .va-title-control-row {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
+      flex-wrap: nowrap;
+    }
+    .va-title-control-row .va-title-picker { flex: 1 1 118px; min-width: 0; max-width: 118px; }
+    .va-history-button, .va-top-action {
+      width: 36px; height: 34px; flex: 0 0 36px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1.5px solid; border-radius: 9px; padding: 4px;
+      background: #fff; font: inherit; font-size: 14px; font-weight: 700;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .va-history-button { color:#b8324a; border-color:#d16a78; background:#fff0f2; }
+    .va-top-save { color:#229b48; border-color:#229b48; background:#effaf1; }
+    .va-top-copy { color:#245f9b; border-color:#3984c4; background:#edf5ff; }
+    .va-top-delete { color:#b8324a; border-color:#d16a78; background:#fff0f2; }
+    .va-top-action svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    /* Pilihan Umum hanya menampilkan dropdown, gembok, dan penghitung. */
+    .va-title-control-row.is-general .va-top-action { display: none; }
+    @media (max-width: 380px) {
+      .va-title-control-row { gap:4px; }
+      .va-title-control-row .va-title-picker { flex-basis:108px; max-width:108px; }
+      .va-lock-button, .va-history-button, .va-top-action { width:33px; height:33px; flex-basis:33px; }
     }
 
     .va-title-picker {
@@ -724,9 +806,63 @@
       font-size: 12px;
     }
 
+    .va-history-button {
+      width: 42px; height: 34px; flex: 0 0 42px;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 2px 4px; border: 1.5px solid #d16a78; border-radius: 9px;
+      background: #fff0f2; color: #b8324a; cursor: pointer;
+      font-size: 17px; font-weight: 700; line-height: 1;
+    }
+    .va-history-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 1100;
+      align-items: flex-end; justify-content: center; padding: 0;
+      background: rgba(0,0,0,.28);
+    }
+    .va-history-backdrop.is-visible { display: flex; }
+    .va-history-sheet {
+      width: 100%; height: 50vh; max-height: 50vh; display: flex; flex-direction: column; overflow: hidden; padding: 14px 12px 12px;
+      border-radius: 22px 22px 0 0; background: #fff;
+      box-shadow: 0 -5px 22px rgba(0,0,0,.18);
+    }
+    .va-history-heading { display:flex; flex: 0 0 auto; align-items:center; justify-content:center; position:relative; gap:8px; margin-bottom:12px; color:#a92332; font-size:18px; font-weight:700; }
+    .va-history-heading svg { width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:2; }
+    .va-history-close { position:absolute; right:0; top:-4px; width:30px; height:30px; border:0; background:transparent; color:#222; font-size:25px; }
+    .va-history-clear { position:absolute; left:0; top:-1px; width:32px; height:30px; display:inline-flex; align-items:center; justify-content:center; border:1.5px solid #d16a78; border-radius:8px; background:#fff0f2; color:#b8324a; padding:4px; }
+    .va-history-clear svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .va-history-list { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:8px; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding-bottom:4px; }
+    .va-history-item { display:grid; grid-template-columns:34px minmax(0,1fr) auto; align-items:center; gap:8px; padding:8px; border:1.5px solid #3984c4; border-radius:10px; }
+    .va-history-label { width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:8px; background:#e8f3ff; color:#245f9b; font-weight:700; }
+    .va-history-info { min-width:0; }
+    .va-history-number { font-size:15px; font-weight:700; overflow-wrap:anywhere; }
+    .va-history-time { margin-top:3px; color:#666; font-size:11px; }
+    .va-history-actions { display:flex; gap:5px; }
+    .va-history-actions button { width:38px; height:34px; display:inline-flex; align-items:center; justify-content:center; border:1.5px solid; border-radius:8px; background:#fff; padding:4px; }
+    .va-history-actions svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .va-history-restore { color:#16833a; border-color:#16833a !important; background:#effaf1 !important; }
+    .va-history-permanent { color:#b8324a; border-color:#d16a78 !important; background:#fff0f2 !important; }
+    .va-history-empty { padding:18px 8px; text-align:center; color:#777; font-size:13px; }
+    .va-confirm-backdrop { display:none; position:fixed; inset:0; z-index:1300; align-items:center; justify-content:center; padding:22px; background:rgba(20,28,38,.38); }
+    .va-confirm-backdrop.is-visible { display:flex; }
+    .va-confirm-card { width:100%; max-width:290px; padding:18px 16px 14px; border:1px solid #e5eaf0; border-radius:16px; background:#fff; box-shadow:0 10px 32px rgba(0,0,0,.18); text-align:center; }
+    .va-confirm-icon { width:42px; height:42px; margin:0 auto 9px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:#fff0f2; color:#b8324a; }
+    .va-confirm-icon svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .va-confirm-title { margin:0 0 5px; color:#283746; font-size:17px; font-weight:700; }
+    .va-confirm-message { margin:0 0 16px; color:#66717d; font-size:13px; line-height:1.45; }
+    .va-confirm-actions { display:flex; justify-content:center; gap:9px; }
+    .va-confirm-actions button { min-width:86px; padding:8px 13px; border:1px solid #d6dde5; border-radius:9px; background:#f6f8fa; color:#465363; font:inherit; font-size:13px; font-weight:600; }
+    .va-confirm-actions .va-confirm-delete { border-color:#c85b6d; background:#c85b6d; color:#fff; }
+
     @media (max-width: 340px) {
       .va-title-picker { width: 112px; }
       .va-picker-dialog { width: 225px; }
+    }
+
+    /* Latar abu-abu sementara saat tombol disentuh, animasi mengecil tetap aktif */
+    button:active, a:active {
+      background-color: #e2e2e2 !important;
+      background-image: none !important;
+      transform: scale(0.95) !important;
+      transition: transform 120ms ease-out, background-color 120ms ease-out !important;
     }
 
   </style>
@@ -786,19 +922,46 @@
           <path d="M8 10V7a4 4 0 0 1 7.7-1.5"></path>
         </svg>
       </button>
+      <button class="va-history-button" id="openVaHistory" type="button" aria-label="Riwayat Hapus, 0 item" title="Riwayat Hapus">0</button>
+      <button class="va-top-action va-top-save" id="copyVaNumber" type="button" aria-label="Simpan nomor VA" title="Simpan">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1z"></path><path d="M7 3v6h10V3M7 21v-8h10v8"></path></svg>
+      </button>
+      <button class="va-top-action va-top-copy" id="copySelectedVa" type="button" aria-label="Salin nomor VA" title="Salin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="7" width="12" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
+      <button class="va-top-action va-top-delete" id="deleteSelectedVa" type="button" aria-label="Hapus nomor VA" title="Hapus">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-11 0 1 15h12l1-15M10 10v7m4-7v7"></path></svg>
+      </button>
     </div>
     <div class="va-entry-row">
       <input class="va-number-input" id="mainVaNumber" type="text" inputmode="numeric" placeholder="Masukkan No VA" aria-label="Nomor Virtual Account">
-      <button class="va-action-button save-va" id="copyVaNumber" type="button" aria-label="Simpan nomor VA" title="Simpan">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 3h13l4 4v14H3V3h1z"></path>
-          <path d="M7 3v6h10V3M7 21v-8h10v8"></path>
-        </svg>
-      </button>
     </div>
     <div class="va-general-list" id="vaGeneralList" aria-live="polite"></div>
   </section>
 
+  <div class="va-history-backdrop" id="vaHistoryBackdrop" aria-hidden="true">
+    <section class="va-history-sheet" role="dialog" aria-modal="true" aria-label="Riwayat Hapus">
+      <div class="va-history-heading">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        <span>Riwayat Hapus</span>
+        <button class="va-history-clear" id="clearVaHistory" type="button" aria-label="Hapus semua riwayat" title="Hapus semua riwayat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg></button>
+        <button class="va-history-close" id="closeVaHistory" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="va-history-list" id="vaHistoryList"></div>
+    </section>
+  </div>
+
+  <div class="va-confirm-backdrop" id="vaConfirmBackdrop" aria-hidden="true">
+    <section class="va-confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="vaConfirmTitle" aria-describedby="vaConfirmMessage">
+      <div class="va-confirm-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg></div>
+      <h2 class="va-confirm-title" id="vaConfirmTitle">Hapus semua riwayat?</h2>
+      <p class="va-confirm-message" id="vaConfirmMessage"></p>
+      <div class="va-confirm-actions">
+        <button type="button" id="cancelVaConfirm">Batal</button>
+        <button type="button" class="va-confirm-delete" id="acceptVaConfirm">Hapus</button>
+      </div>
+    </section>
+  </div>
 
   <div class="va-picker-backdrop" id="vaPickerBackdrop" aria-hidden="true">
     <div class="va-picker-dialog" role="dialog" aria-modal="true" aria-label="Pilih VA">
@@ -809,6 +972,8 @@
       <div class="va-picker-list" id="vaPickerList"></div>
     </div>
   </div>
+
+  <div class="va-delete-toast" id="vaDeleteToast" role="status" aria-live="polite"></div>
 
   <section class="register-panel" id="registerPanel" aria-hidden="true">
     <div class="register-heading">
@@ -865,6 +1030,7 @@
     let currentNumberHandler = null;
     const VA_TITLES_PATH = '/shared/virtualAccount/titles';
     const VA_NUMBERS_PATH = '/shared/virtualAccount/numbers';
+    const VA_DELETED_HISTORY_PATH = '/shared/virtualAccount/deletedHistory';
 
     try {
       if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
@@ -892,8 +1058,11 @@
     const mainVaTitle = document.getElementById('mainVaTitle');
     const mainVaNumber = document.getElementById('mainVaNumber');
     const saveVaNumberButton = document.getElementById('copyVaNumber');
+    const copySelectedVaButton = document.getElementById('copySelectedVa');
+    const deleteSelectedVaButton = document.getElementById('deleteSelectedVa');
     const vaEntryMessage = document.getElementById('vaEntryMessage');
     const VA_NUMBERS_KEY = 'virtualAccountNumbers';
+    const VA_SELECTED_TITLE_KEY = 'virtualAccountSelectedTitle';
 
     const openVaPicker = document.getElementById('openVaPicker');
     const vaPickerBackdrop = document.getElementById('vaPickerBackdrop');
@@ -901,7 +1070,8 @@
     const closeVaPicker = document.getElementById('closeVaPicker');
     const toggleVaLock = document.getElementById('toggleVaLock');
     const vaLockIcon = document.getElementById('vaLockIcon');
-    let isVaSelectionLocked = false;
+    const VA_LOCK_STATE_KEY = 'virtualAccountSelectionLocked';
+    let isVaSelectionLocked = localStorage.getItem(VA_LOCK_STATE_KEY) === 'true';
 
     function updateVaLockButton() {
       toggleVaLock.classList.toggle('is-locked', isVaSelectionLocked);
@@ -915,6 +1085,7 @@
 
     toggleVaLock.addEventListener('click', () => {
       isVaSelectionLocked = !isVaSelectionLocked;
+      localStorage.setItem(VA_LOCK_STATE_KEY, String(isVaSelectionLocked));
       if (isVaSelectionLocked) closeVaPickerDialog();
       updateVaLockButton();
     });
@@ -951,6 +1122,7 @@
 
         item.addEventListener('click', () => {
           mainVaTitle.value = title;
+          localStorage.setItem(VA_SELECTED_TITLE_KEY, title);
           loadSelectedVaNumber();
           closeVaPickerDialog();
           renderVaPicker();
@@ -984,9 +1156,17 @@
 
     const vaGeneralList = document.getElementById('vaGeneralList');
     const vaEntryRow = document.querySelector('.va-entry-row');
+    const openVaHistory = document.getElementById('openVaHistory');
+    const vaHistoryBackdrop = document.getElementById('vaHistoryBackdrop');
+    const closeVaHistory = document.getElementById('closeVaHistory');
+    const clearVaHistory = document.getElementById('clearVaHistory');
+    const vaHistoryList = document.getElementById('vaHistoryList');
+    let deletedHistoryCache = {};
 
     function renderGeneralVaCards(numbers = getVaNumbers()) {
       const isGeneral = mainVaTitle.value.trim().toLowerCase() === 'umum';
+      // Pilihan A/B/C menampilkan satu kolom input utama saja.
+      // Daftar kartu hanya ditampilkan ketika pilihan Umum aktif.
       vaEntryRow.style.display = isGeneral ? 'none' : 'flex';
       vaGeneralList.classList.toggle('is-visible', isGeneral);
       vaGeneralList.replaceChildren();
@@ -997,51 +1177,161 @@
         const number = String(numbers[title] || '').trim();
         if (!number) return;
 
-        const card = document.createElement('div');
-        card.className = 'va-general-card';
-        const label = document.createElement('div');
-        label.className = 'va-general-label';
-        label.textContent = title;
-        const value = document.createElement('div');
-        value.className = 'va-general-number';
-        value.textContent = number;
-        const copy = document.createElement('button');
-        copy.type = 'button';
-        copy.className = 'va-general-copy';
-        copy.setAttribute('aria-label', `Salin nomor VA ${title}`);
-        copy.title = 'Salin';
-        copy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="7" width="12" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"></path></svg>';
-        copy.addEventListener('click', async () => {
-          const copied = await copyTextCompat(number);
-          if (!copied) showVaEntryMessage('Gagal menyalin nomor VA.');
-        });
+        {
+          const card = document.createElement('div');
+          card.className = 'va-general-card';
+          const label = document.createElement('div');
+          label.className = 'va-general-label';
+          label.textContent = title;
+          const value = document.createElement('div');
+          value.className = 'va-general-number';
+          value.textContent = number;
+          const copy = document.createElement('button');
+          copy.type = 'button'; copy.className = 'va-general-copy';
+          copy.setAttribute('aria-label', `Salin nomor VA ${title}`); copy.title = 'Salin';
+          copy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="7" width="12" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"></path></svg>';
+          copy.addEventListener('click', async () => { if (!await copyTextCompat(number)) showVaEntryMessage('Gagal menyalin nomor VA.'); });
+          const remove = document.createElement('button');
+          remove.type = 'button'; remove.className = 'va-general-delete';
+          remove.setAttribute('aria-label', `Hapus nomor VA ${title}`); remove.title = 'Hapus';
+          remove.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg>';
+          remove.addEventListener('click', async () => {
+            remove.disabled = true;
+            try { await moveVaNumberToHistory(title, number); renderGeneralVaCards(getVaNumbers()); }
+            catch (error) { console.error('Gagal menghapus nomor VA:', error); showVaEntryMessage('Gagal menghapus nomor VA. Periksa koneksi.'); remove.disabled = false; }
+          });
+          card.append(label, value, copy, remove);
+          vaGeneralList.appendChild(card);
+          return;
+        }
 
-        const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.className = 'va-general-delete';
-        remove.setAttribute('aria-label', `Hapus nomor VA ${title}`);
-        remove.title = 'Hapus';
-        remove.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg>';
-        remove.addEventListener('click', async () => {
-          remove.disabled = true;
-          try {
-            if (vaDatabase) {
-              await vaDatabase.ref(`${VA_NUMBERS_PATH}/${vaTitleKey(title)}`).remove();
-            }
-            const updated = getVaNumbers();
-            delete updated[title];
-            localStorage.setItem(VA_NUMBERS_KEY, JSON.stringify(updated));
-            renderGeneralVaCards(updated);
-            if (mainVaTitle.value === title) mainVaNumber.value = '';
-          } catch (error) {
-            console.error('Gagal menghapus nomor VA:', error);
-            showVaEntryMessage('Gagal menghapus nomor VA. Periksa koneksi.');
-            remove.disabled = false;
-          }
-        });
-        card.append(label, value, copy, remove);
-        vaGeneralList.appendChild(card);
       });
+    }
+
+    function formatDeletedAt(timestamp) {
+      const date = new Date(Number(timestamp) || Date.now());
+      return date.toLocaleString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    }
+
+    async function moveVaNumberToHistory(title, number) {
+      if (!vaDatabase) throw new Error('Firebase belum terhubung');
+      const historyRef = vaDatabase.ref(VA_DELETED_HISTORY_PATH).push();
+      await historyRef.set({ title, number, deletedAt: Date.now() });
+      await vaDatabase.ref(`${VA_NUMBERS_PATH}/${vaTitleKey(title)}`).remove();
+      const updated = getVaNumbers();
+      delete updated[title];
+      localStorage.setItem(VA_NUMBERS_KEY, JSON.stringify(updated));
+    }
+
+    function renderVaHistory(data = deletedHistoryCache) {
+      vaHistoryList.replaceChildren();
+      const entries = Object.entries(data || {}).sort((a,b) => (b[1]?.deletedAt || 0) - (a[1]?.deletedAt || 0));
+      if (!entries.length) {
+        const empty = document.createElement('div');
+        empty.className = 'va-history-empty';
+        empty.textContent = 'Belum ada nomor VA yang dihapus.';
+        vaHistoryList.appendChild(empty);
+        return;
+      }
+      entries.forEach(([key, record]) => {
+        if (!record || !record.title || !record.number) return;
+        const item = document.createElement('div'); item.className = 'va-history-item';
+        const label = document.createElement('div'); label.className = 'va-history-label'; label.textContent = record.title;
+        const info = document.createElement('div'); info.className = 'va-history-info';
+        const number = document.createElement('div'); number.className = 'va-history-number'; number.textContent = record.number;
+        const time = document.createElement('div'); time.className = 'va-history-time'; time.textContent = formatDeletedAt(record.deletedAt);
+        info.append(number,time);
+        const actions = document.createElement('div'); actions.className = 'va-history-actions';
+        const restore = document.createElement('button'); restore.type='button'; restore.className='va-history-restore'; restore.title='Pulihkan'; restore.setAttribute('aria-label','Pulihkan nomor VA');
+        restore.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 6.4M3 4v7h7"></path><path d="M12 7v5l3 2"></path></svg>';
+        restore.addEventListener('click', async () => {
+          restore.disabled=true;
+          try {
+            const numberRef=vaDatabase.ref(`${VA_NUMBERS_PATH}/${vaTitleKey(record.title)}`);
+            const result=await numberRef.transaction(current => current === null ? record.number : current);
+            if (!result.committed || result.snapshot.val() !== record.number) {
+              showVaEntryMessage('VA tersebut sudah memiliki nomor. Riwayat tidak dipulihkan.');
+              restore.disabled=false; return;
+            }
+            await vaDatabase.ref(`${VA_DELETED_HISTORY_PATH}/${key}`).remove();
+          } catch(error) { console.error('Gagal memulihkan nomor VA:',error); restore.disabled=false; }
+        });
+        const permanent=document.createElement('button'); permanent.type='button'; permanent.className='va-history-permanent'; permanent.title='Hapus permanen'; permanent.setAttribute('aria-label','Hapus permanen');
+        permanent.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg>';
+        permanent.addEventListener('click', async()=>{ permanent.disabled=true; try { await vaDatabase.ref(`${VA_DELETED_HISTORY_PATH}/${key}`).remove(); } catch(error) { console.error('Gagal menghapus riwayat:',error); permanent.disabled=false; } });
+        actions.append(restore,permanent); item.append(label,info,actions); vaHistoryList.appendChild(item);
+      });
+    }
+
+    function updateVaHistoryCount() {
+      const selectedTitle = String(mainVaTitle.value || '').trim();
+      const allEntries = Object.values(deletedHistoryCache || {}).filter(record => record && record.title && record.number);
+      // Umum menampilkan jumlah seluruh riwayat; pilihan A/B/C hanya menghitung riwayat miliknya.
+      const count = selectedTitle.toLowerCase() === 'umum'
+        ? allEntries.length
+        : allEntries.filter(record => record.title === selectedTitle).length;
+      openVaHistory.textContent = String(count);
+      openVaHistory.setAttribute('aria-label', `Riwayat Hapus ${selectedTitle || 'VA'}, ${count} item`);
+      openVaHistory.title = `Riwayat Hapus ${selectedTitle || 'VA'} (${count})`;
+    }
+
+    function setVaHistoryOpen(open) {
+      vaHistoryBackdrop.classList.toggle('is-visible', open);
+      vaHistoryBackdrop.setAttribute('aria-hidden', String(!open));
+      if (open) renderVaHistory();
+    }
+    openVaHistory.addEventListener('click', () => setVaHistoryOpen(true));
+    closeVaHistory.addEventListener('click', () => setVaHistoryOpen(false));
+    const vaConfirmBackdrop = document.getElementById('vaConfirmBackdrop');
+    const vaConfirmMessage = document.getElementById('vaConfirmMessage');
+    const vaConfirmTitle = document.getElementById('vaConfirmTitle');
+    const cancelVaConfirm = document.getElementById('cancelVaConfirm');
+    const acceptVaConfirm = document.getElementById('acceptVaConfirm');
+    let vaConfirmResolver = null;
+    function askClearVaHistory(count) {
+      vaConfirmTitle.textContent = 'Hapus semua riwayat?';
+      vaConfirmMessage.textContent = `Hapus ${count} riwayat VA secara permanen? Tindakan ini tidak dapat dibatalkan.`;
+      vaConfirmBackdrop.classList.add('is-visible');
+      vaConfirmBackdrop.setAttribute('aria-hidden','false');
+      return new Promise(resolve => { vaConfirmResolver = resolve; });
+    }
+    function askDeleteVaTitle(title) {
+      vaConfirmTitle.textContent = 'Hapus Judul VA?';
+      vaConfirmMessage.textContent = `Judul VA "${title}" dan nomor VA terkait akan dihapus. Lanjutkan?`;
+      vaConfirmBackdrop.classList.add('is-visible');
+      vaConfirmBackdrop.setAttribute('aria-hidden','false');
+      return new Promise(resolve => { vaConfirmResolver = resolve; });
+    }
+    function closeVaConfirm(result) {
+      vaConfirmBackdrop.classList.remove('is-visible');
+      vaConfirmBackdrop.setAttribute('aria-hidden','true');
+      if (vaConfirmResolver) { vaConfirmResolver(result); vaConfirmResolver = null; }
+    }
+    cancelVaConfirm.addEventListener('click', () => closeVaConfirm(false));
+    acceptVaConfirm.addEventListener('click', () => closeVaConfirm(true));
+    vaConfirmBackdrop.addEventListener('click', event => { if (event.target === vaConfirmBackdrop) closeVaConfirm(false); });
+    clearVaHistory.addEventListener('click', async () => {
+      const entries = Object.values(deletedHistoryCache || {}).filter(record => record && record.title && record.number);
+      if (!entries.length) { showVaEntryMessage('Riwayat sudah kosong.'); return; }
+      const confirmed = await askClearVaHistory(entries.length);
+      if (!confirmed) return;
+      clearVaHistory.disabled = true;
+      try {
+        await vaDatabase.ref(VA_DELETED_HISTORY_PATH).remove();
+        showVaEntryMessage('Semua riwayat hapus berhasil dibersihkan.');
+      } catch (error) {
+        console.error('Gagal menghapus semua riwayat:', error);
+        showVaEntryMessage('Riwayat gagal dihapus. Periksa koneksi.');
+      } finally { clearVaHistory.disabled = false; }
+    });
+    vaHistoryBackdrop.addEventListener('click', event => { if (event.target === vaHistoryBackdrop) setVaHistoryOpen(false); });
+
+    if (vaDatabase) {
+      vaDatabase.ref(VA_DELETED_HISTORY_PATH).on('value', snapshot => {
+        deletedHistoryCache = snapshot.val() || {};
+        updateVaHistoryCount();
+        renderVaHistory();
+      }, error => console.error('Gagal membaca riwayat hapus VA:', error));
     }
 
     if (vaDatabase) {
@@ -1076,7 +1366,13 @@
         mainVaTitle.appendChild(option);
       });
 
-      if (titles.includes(selected)) mainVaTitle.value = selected;
+      const savedSelection = localStorage.getItem(VA_SELECTED_TITLE_KEY) || selected;
+      if (titles.includes(savedSelection)) {
+        mainVaTitle.value = savedSelection;
+      } else {
+        mainVaTitle.value = '';
+        localStorage.removeItem(VA_SELECTED_TITLE_KEY);
+      }
       loadSelectedVaNumber();
     }
 
@@ -1086,6 +1382,7 @@
 
     function loadSelectedVaNumber() {
       const title = mainVaTitle.value;
+      document.querySelector(".va-title-control-row").classList.toggle("is-general", title.trim().toLowerCase() === "umum");
       renderGeneralVaCards();
       if (currentNumberRef && currentNumberHandler) {
         currentNumberRef.off('value', currentNumberHandler);
@@ -1095,6 +1392,7 @@
       mainVaNumber.value = '';
       if (vaEntryMessage) vaEntryMessage.classList.remove('visible');
 
+      updateVaHistoryCount();
       if (!title) return;
 
       const localNumbers = getVaNumbers();
@@ -1126,7 +1424,20 @@
       console.info(message);
     }
 
-    mainVaTitle.addEventListener('change', loadSelectedVaNumber);
+    mainVaTitle.addEventListener('change', () => {
+      if (mainVaTitle.value) localStorage.setItem(VA_SELECTED_TITLE_KEY, mainVaTitle.value);
+      else localStorage.removeItem(VA_SELECTED_TITLE_KEY);
+      loadSelectedVaNumber();
+    });
+
+    async function saveVaNumberForTitle(title, number) {
+      const cleanNumber = String(number || '').trim();
+      if (!title || !cleanNumber) return;
+      const numbers = getVaNumbers(); numbers[title] = cleanNumber;
+      localStorage.setItem(VA_NUMBERS_KEY, JSON.stringify(numbers));
+      if (vaDatabase) await vaDatabase.ref(`${VA_NUMBERS_PATH}/${vaTitleKey(title)}`).set(cleanNumber);
+      renderGeneralVaCards(numbers);
+    }
 
     async function saveSelectedVaNumber(number) {
       const title = mainVaTitle.value;
@@ -1169,6 +1480,27 @@
         return;
       }
       await saveSelectedVaNumber(number);
+    });
+
+    copySelectedVaButton.addEventListener('click', async () => {
+      const number = mainVaNumber.value.trim();
+      if (!number) return;
+      if (!await copyTextCompat(number)) showVaEntryMessage('Gagal menyalin nomor VA.');
+    });
+
+    deleteSelectedVaButton.addEventListener('click', async () => {
+      const title = mainVaTitle.value;
+      const number = mainVaNumber.value.trim();
+      if (!title || title.trim().toLowerCase() === 'umum' || !number) return;
+      try {
+        await moveVaNumberToHistory(title, number);
+        mainVaNumber.value = '';
+        renderGeneralVaCards();
+        showVaEntryMessage('Nomor VA dipindahkan ke Riwayat Hapus.');
+      } catch (error) {
+        console.error('Gagal menghapus nomor VA:', error);
+        showVaEntryMessage('Gagal menghapus nomor VA. Periksa koneksi Firebase.');
+      }
     });
 
     async function copyTextCompat(text) {
@@ -1253,6 +1585,51 @@
       renderVaChoices();
     }
 
+    let vaDeleteToastTimer = null;
+    function showVaDeleteToast(message) {
+      const toast = document.getElementById('vaDeleteToast');
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+      clearTimeout(vaDeleteToastTimer);
+      vaDeleteToastTimer = setTimeout(() => toast.classList.remove('is-visible'), 1600);
+    }
+
+    async function deleteVaTitle(title, button) {
+      if (!title || title.trim().toLowerCase() === 'umum' || button.disabled) return;
+      const confirmed = await askDeleteVaTitle(title);
+      if (!confirmed) return;
+      button.disabled = true;
+      try {
+        if (vaDatabase) {
+          const titlesRef = vaDatabase.ref(VA_TITLES_PATH);
+          const result = await titlesRef.transaction(current => {
+            const list = Array.isArray(current) ? current : [];
+            return list.filter(item => item !== title);
+          });
+          if (!result.committed) throw new Error('Daftar VA gagal diperbarui');
+          await vaDatabase.ref(`${VA_NUMBERS_PATH}/${vaTitleKey(title)}`).remove();
+        }
+
+        const titles = getVaTitles().filter(item => item !== title);
+        localStorage.setItem(VA_STORAGE_KEY, JSON.stringify(titles));
+        const numbers = getVaNumbers();
+        delete numbers[title];
+        localStorage.setItem(VA_NUMBERS_KEY, JSON.stringify(numbers));
+
+        if (localStorage.getItem(VA_SELECTED_TITLE_KEY) === title) {
+          localStorage.removeItem(VA_SELECTED_TITLE_KEY);
+        }
+        refreshMainVaTitles();
+        renderVaPicker();
+        renderVaChoices();
+        showVaDeleteToast('Judul VA dihapus');
+      } catch (error) {
+        console.error('Gagal menghapus Judul VA:', error);
+        button.disabled = false;
+        showVaDeleteToast('Gagal menghapus');
+      }
+    }
+
     function renderVaChoices() {
       const titles = getVaTitles();
       vaChoicesList.replaceChildren();
@@ -1268,7 +1645,22 @@
       titles.forEach((title) => {
         const item = document.createElement('div');
         item.className = 'va-choice-item';
-        item.textContent = title;
+        const name = document.createElement('span');
+        name.className = 'va-choice-name';
+        name.textContent = title;
+        item.appendChild(name);
+
+        // "Umum" adalah pilihan bawaan dan tidak boleh dihapus.
+        if (String(title).trim().toLowerCase() !== 'umum') {
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'va-choice-delete';
+          remove.title = 'Hapus';
+          remove.setAttribute('aria-label', `Hapus ${title}`);
+          remove.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg>';
+          remove.addEventListener('click', () => deleteVaTitle(title, remove));
+          item.appendChild(remove);
+        }
         vaChoicesList.appendChild(item);
       });
     }
