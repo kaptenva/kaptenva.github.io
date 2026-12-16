@@ -1,0 +1,550 @@
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14264a;background:#dbeafe}
+*{box-sizing:border-box}body{margin:0;padding:0;background:#fff;min-height:100vh}.wrap{max-width:760px;margin:auto;padding:0 12px 22px}
+button{border:0;border-radius:12px;font-size:15px;font-weight:750;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+
+.status{font-size:13px;color:#64748b;min-height:18px;margin-top:9px}.status:empty{display:none}
+.appHeader{margin:0 -12px 12px;padding:8px 12px;display:flex;align-items:center;justify-content:flex-end;gap:0;color:#14264a;background:#fff;border-radius:0;box-shadow:none;position:relative;overflow:hidden}
+.appHeader:after{display:none}
+.brandIcon{width:54px;height:54px;flex:none}.brandText{min-width:0;flex:1}.brandText h1{font-size:clamp(22px,5vw,32px);line-height:1.1;margin:0;font-weight:850;letter-spacing:-.5px}.brandText p{font-size:15px;margin:5px 0 0;color:#e5efff}.logoutIcon{width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;background:#e11d36;color:white;box-shadow:0 4px 10px #8b102a55;border-radius:15px;z-index:1}.logoutIcon svg{width:27px;height:27px}
+.mainCard{background:#fff;border:1px solid #d7dce5;border-radius:26px;padding:14px 14px 16px;box-shadow:none}
+.sectionBox{border:2px solid #245a9b;border-radius:23px;padding:12px 10px;margin:4px 0 17px;background:#fff;box-shadow:none;overflow:hidden}
+.sectionRibbon{margin:0 -10px 12px;padding:10px 16px;color:white;font-size:22px;font-weight:850;display:flex;align-items:center;gap:12px;background:linear-gradient(100deg,#0755b8,#08a9b6);border-radius:0 0 22px 0;width:fit-content;min-width:62%;padding-right:32px}.sectionRibbon svg{width:28px;height:28px}
+.vaRows{display:grid;gap:10px}.vaRow{display:grid;grid-template-columns:74px minmax(0,1fr) 48px;align-items:center;gap:9px;border:2px solid;border-radius:17px;padding:9px;background:#fff;min-width:0}
+.vaRow.blue{border-color:#245a9b;background:#fff}.vaRow.greenBorder{border-color:#237a45;background:#fff}
+.vaTag{font-size:20px;font-weight:850;text-align:center;padding:12px 4px;border-radius:13px;background:#fff;color:#0647b8}.greenBorder .vaTag{background:#fff;color:#087b35}
+.inputWrap{min-width:0;width:100%;position:relative;display:block}.vaInput{width:100%;min-width:0;height:52px;border:2px solid #9aa4b2;border-radius:13px;background:#fff;padding:9px 12px;font:inherit;font-size:17px;color:#14264a;outline:none}.vaInput:focus{border-color:inherit;box-shadow:none!important}
+.syncHint{position:absolute;left:8px;right:7px;top:50%;transform:translateY(-50%);min-height:0;font-size:11px;line-height:1.1;color:#2563eb;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;background:#fff;border-radius:8px;padding:5px 7px;pointer-events:none}.syncHint:empty{display:none}.syncHint.syncDone{justify-content:center;text-align:center}.waveDots{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:16px;flex:none}.waveDots i{display:block;width:6px;height:6px;border-radius:50%;background:currentColor;animation:dotWave .8s ease-in-out infinite}.waveDots i:nth-child(2){animation-delay:.10s}.waveDots i:nth-child(3){animation-delay:.20s}.waveDots i:nth-child(4){animation-delay:.30s}.waveDots i:nth-child(5){animation-delay:.40s}@keyframes dotWave{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}.greenBorder .syncHint{color:#078a39}
+.saveVa{height:42px;width:46px;min-width:46px;padding:0;border-radius:11px;color:#fff;display:flex;align-items:center;justify-content:center}.saveBlue{background:linear-gradient(145deg,#2788ef,#1748bf)}.saveGreen{background:linear-gradient(145deg,#19b95a,#087a35)}.saveVa svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iconCopy{width:48px;height:48px;padding:0;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff}.iconCopy svg{width:26px;height:26px}.blueCopy{background:linear-gradient(145deg,#1479f5,#153fbd)}.greenCopy{background:linear-gradient(145deg,#13bd46,#087a2b)}.copyVa svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.iconCopy:active,.entryCopy:active,.copyVa:active{transform:scale(.96)}.copyVa{height:42px;width:46px;min-width:46px;padding:0;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff}.blueCopy{background:linear-gradient(145deg,#1479f5,#153fbd)}.greenCopy{background:linear-gradient(145deg,#13bd46,#087a2b)}.copyVa svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.historyPanel{border-color:#8a67ef;background:linear-gradient(180deg,#f4f0ff,#fff 35%)}.historyPanel .sectionRibbon{background:linear-gradient(100deg,#25118e,#7845f2);min-width:75%}.historyColumn{padding:0 2px 12px}.historyColumn + .historyColumn{border-top:1px solid #d8d2ef;padding-top:12px}.historyColumn h2{font-size:19px;margin:0 0 8px;padding:8px 12px;border-radius:13px}.historyColumn.blue h2{color:#0645b8;background:#cde8ff}.historyColumn.greenBorder h2{color:#087b35;background:#c9f4d5}
+.history{height:108px;overflow-y:auto;border:2px solid;border-radius:16px;padding:7px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:6px}.historyColumn.blue .history{border-color:#58b9f3}.historyColumn.greenBorder .history{border-color:#64d58a}
+.entry{background:#fff;border:1px solid #d5e1eb;border-radius:13px;padding:7px 8px;min-height:56px;min-width:0;display:flex;gap:9px;align-items:center;justify-content:space-between;box-shadow:0 2px 5px #0f27400c}.entryText{font-size:18px;line-height:1.35;font-weight:750;overflow-wrap:anywhere;white-space:pre-wrap;flex:1;min-width:0;color:#122b58}.entryCopy{width:46px;height:46px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:#1762e8;color:#fff;border:0;border-radius:12px;box-shadow:0 3px 8px #2563eb33}.entryCopy svg{width:25px;height:25px;stroke:currentColor}.entryCopy.greenHistoryCopy{background:#078a39;box-shadow:0 3px 8px #078a3933}.empty{font-size:17px;color:#77849a;text-align:center;padding:16px 5px;display:flex;align-items:center;justify-content:center;gap:8px;flex-direction:column}.empty svg{width:38px;height:38px;color:#7c879a}
+.actions{display:flex;justify-content:center;margin:13px 0 12px}.danger{width:100%;padding:13px 15px;color:white;background:linear-gradient(100deg,#f43f5e,#dc061d);font-size:17px;box-shadow:0 4px 10px #e11d3633}.footerRow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.realtimePill{display:inline-flex;align-items:center;gap:8px;background:#d5f8df;color:#08742e;padding:9px 13px;border-radius:999px;font-size:14px;font-weight:800}.liveDot{width:10px;height:10px;border-radius:50%;background:#12a83c;box-shadow:0 0 0 4px #a7f3bd}
+@media(max-width:480px){.wrap{padding:0 9px 18px}.appHeader{margin:0 -9px 8px;padding:7px 10px;gap:0;justify-content:flex-end;min-height:52px}.logoutIcon{width:40px;height:40px;box-shadow:none!important}.mainCard{padding:10px;border-radius:22px}.sectionBox{padding:0 7px 9px;border-radius:19px;margin-bottom:13px}.sectionRibbon{margin:0 -7px 9px;padding:9px 12px;font-size:19px;min-width:65%}.vaRow{grid-template-columns:64px minmax(0,1fr) 44px;gap:7px;padding:7px;border-radius:15px}.vaTag{font-size:18px;padding:11px 3px}.vaInput{height:48px;font-size:16px;padding:8px}.iconCopy{width:44px;height:44px}.iconCopy svg{width:24px;height:24px}.historyColumn h2{font-size:18px}.history{height:116px}.entryText{font-size:17px}.entryCopy{width:44px;height:44px}.footerRow{justify-content:flex-start}.realtimePill{font-size:13px}}
+
+/* Compact sizing: lebih ringkas untuk layar HP */
+.wrap{max-width:700px;padding-bottom:16px}
+.appHeader{padding:8px 12px;gap:0;margin-bottom:8px;justify-content:flex-end;min-height:56px}
+.logoutIcon{width:42px;height:42px;border-radius:12px}
+.logoutIcon svg{width:23px;height:23px}
+.mainCard{padding:11px 12px 13px;border-radius:22px}
+.sectionBox{border-radius:19px;padding:0 8px 9px;margin:3px 0 12px}
+.sectionRibbon{font-size:18px;gap:9px;padding:8px 13px;margin:0 -8px 9px;min-width:58%;padding-right:25px}
+.sectionRibbon svg{width:23px;height:23px}
+.vaRows{gap:8px}
+.vaRow{grid-template-columns:60px minmax(0,1fr) auto auto;gap:7px;padding:6px;border-radius:14px}
+.vaTag{font-size:16px;padding:9px 3px;border-radius:10px}
+.vaInput{height:44px;font-size:15px;padding:7px 10px;border-radius:11px}
+.saveVa{height:38px;width:42px;min-width:42px;padding:0}.iconCopy{width:42px;height:42px;border-radius:11px}.copyVa{height:38px;width:42px;min-width:42px;padding:0}
+.iconCopy svg{width:22px;height:22px}
+.historyColumn{padding:0 2px 9px}
+.historyColumn + .historyColumn{padding-top:9px}
+.historyColumn h2{font-size:16px;margin-bottom:6px;padding:6px 10px;border-radius:10px}
+.history{height:108px;padding:6px;gap:5px;border-radius:13px}
+.entry{min-height:46px;padding:5px 7px;gap:7px;border-radius:10px}
+.entryText{font-size:15px;line-height:1.25;font-weight:700}
+.entryCopy{width:38px;height:38px;border-radius:10px}
+.entryCopy svg{width:21px;height:21px}
+.empty{font-size:14px;padding:10px 4px;gap:5px}
+.empty svg{width:30px;height:30px}
+.actions{margin:10px 0 8px}
+.danger{font-size:15px;padding:10px 12px;border-radius:11px}
+.footerRow{margin-top:9px}
+.realtimePill{font-size:12px;padding:7px 11px}
+@media(max-width:480px){
+ .wrap{padding:0 8px 14px}
+ .appHeader{margin:0 -8px 9px;padding:12px 11px 13px;gap:8px}
+ .logoutIcon{width:40px;height:40px;box-shadow:none!important}
+ .mainCard{padding:9px;border-radius:19px}
+ .sectionBox{padding:0 6px 8px;border-radius:16px;margin-bottom:10px}
+ .sectionRibbon{font-size:16px;padding:7px 10px;margin:0 -6px 8px;gap:7px}
+ .sectionRibbon svg{width:20px;height:20px}
+ .vaRow{grid-template-columns:54px minmax(0,1fr) auto auto;gap:6px;padding:5px;border-radius:12px}
+ .vaTag{font-size:14px;padding:8px 2px}
+ .vaInput{height:40px;font-size:14px;padding:6px 8px}
+ .saveVa{height:35px;width:39px;min-width:39px;padding:0;border-radius:9px}.iconCopy{width:39px;height:39px}.copyVa{height:35px;width:39px;min-width:39px;padding:0;border-radius:9px}
+ .iconCopy svg{width:20px;height:20px}
+ .historyColumn h2{font-size:15px;padding:5px 8px}
+ .history{height:108px;padding:5px}
+ .entry{min-height:42px;padding:4px 6px}
+ .entryText{font-size:14px}
+ .entryCopy{width:35px;height:35px}
+ .entryCopy svg{width:19px;height:19px}
+ .empty{font-size:13px;padding:8px 3px}
+ .empty svg{width:26px;height:26px}
+ .danger{font-size:14px;padding:9px 10px}
+ .realtimePill{font-size:11px;padding:6px 9px}
+}
+/* Riwayat disempurnakan: dua hasil terlihat penuh, hasil ke-3 hanya muncul saat digulir */
+.history{height:96px !important; min-height:96px; max-height:96px; padding:5px !important; gap:5px !important; overflow-y:auto;}
+.history .entry{height:38px; min-height:38px; max-height:38px; padding:3px 6px; gap:6px; overflow:hidden;}
+.history .entryText{font-size:14px; line-height:1.15; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;}
+.history .entryCopy{width:32px; height:32px; min-width:32px;}
+.history .entryCopy svg{width:18px; height:18px;}
+
+/* Tema putih bersih: hanya garis VA yang memakai warna tegas */
+:root{background:#fff!important}
+html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{background:#fff!important}
+.appHeader{background:#fff!important;box-shadow:none!important}
+.appHeader:after{display:none!important}
+.sectionBox{border-color:#245a9b!important;box-shadow:none!important}
+.vaRow.blue{border-color:#245a9b!important;background:#fff!important}
+.vaRow.greenBorder{border-color:#237a45!important;background:#fff!important}
+.vaTag,.greenBorder .vaTag{background:#fff!important}
+.vaInput{background:#fff!important}
+
+
+/* Layout baris VA mandiri: label berada di kolom warna tersendiri */
+.mainCard{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.sectionBox{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important;overflow:visible!important}
+.vaRows{display:flex;flex-direction:column;gap:12px}
+.vaRow{display:grid;grid-template-columns:66px 44px minmax(0,1fr);align-items:stretch;gap:0;border:2px solid #245a9b;border-radius:16px;padding:0;background:#fff!important;min-width:0;overflow:hidden}
+.vaRow.blue{border-color:#245fca!important;background:#fff!important}
+.vaRow.greenBorder{border-color:#168447!important;background:#fff!important}
+.vaTag{display:flex;align-items:center;justify-content:center;min-height:60px;padding:6px 2px;border-radius:0!important;background:#2463df!important;color:#fff!important;font-size:17px;font-weight:850;text-align:center}
+.greenBorder .vaTag{background:#168f4b!important;color:#fff!important}
+.inputWrap{display:flex;align-items:center;min-width:0;width:100%;padding:6px 8px;position:relative;background:#fff}
+.vaInput{-webkit-user-select:text;user-select:text;touch-action:manipulation;height:48px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff!important;padding:0 12px;font-size:16px}
+.saveVa,.copyVa{align-self:center;justify-self:center;width:38px;min-width:38px;height:38px;border-radius:10px;transform:none}
+@media(max-width:480px){
+ .vaRow{grid-template-columns:56px 40px minmax(0,1fr)}
+ .vaTag{font-size:15px;min-height:58px;padding:5px 1px}
+ .inputWrap{padding:5px 6px}
+ .vaInput{height:44px;padding:0 9px;font-size:15px}
+ .saveVa,.copyVa{width:34px;min-width:34px;height:34px;border-radius:9px;transform:none}
+}
+
+
+.vaRow.blue:focus-within{border-color:#2463df!important;box-shadow:none!important}
+.vaRow.greenBorder:focus-within{border-color:#168f4b!important;box-shadow:none!important}
+.vaRow.blue:focus-within .vaInput{border-color:#2463df!important;outline:none}
+.vaRow.greenBorder:focus-within .vaInput{border-color:#168f4b!important;outline:none}
+
+.logoutIcon,.logoutIcon:hover,.logoutIcon:focus{box-shadow:none!important;filter:none!important}
+
+/* Final touch-ups */
+.vaTag{font-size:17px!important}
+@media(max-width:480px){.vaTag{font-size:15px!important}}
+.vaRow.blue:focus-within,.vaRow.greenBorder:focus-within{box-shadow:none!important}
+.vaRow.blue:focus-within .vaInput,.vaRow.greenBorder:focus-within .vaInput{box-shadow:none!important}
+.saveVa,.copyVa{transform:none!important}
+
+
+
+.vaRow{display:grid!important;grid-template-columns:66px minmax(0,1fr) 46px!important;align-items:center!important;gap:0!important;overflow:hidden}
+.vaRow .inputWrap{grid-column:2;grid-row:1;min-width:0;width:100%;padding:6px 7px!important}
+.vaRow .vaInput{width:100%;min-width:0}
+.vaRow .copyVa{grid-column:3;grid-row:1;justify-self:center;align-self:center;transform:none!important}
+@media(max-width:480px){
+  .vaRow{grid-template-columns:56px minmax(0,1fr) 40px!important}
+  .vaRow .inputWrap{padding:5px 5px!important}
+}
+
+
+.vaRow .copyVa{
+  transform:translateX(5px)!important;
+  justify-self:end!important;
+  margin-right:2px!important;
+}
+@media(max-width:480px){
+  .vaRow .copyVa{transform:translateX(4px)!important;margin-right:1px!important}
+}
+
+
+.vaRow .copyVa{
+  transform:translateX(10px)!important;
+  margin-right:0!important;
+}
+@media(max-width:480px){
+  .vaRow .copyVa{transform:translateX(8px)!important}
+}
+
+
+.vaRow{
+  grid-template-columns:66px minmax(0,1fr) 58px!important;
+}
+.vaRow .inputWrap{
+  grid-column:2!important;
+  grid-row:1!important;
+  min-width:0!important;
+  padding:6px 7px!important;
+}
+.vaRow .copyVa{
+  grid-column:3!important;
+  grid-row:1!important;
+  justify-self:center!important;
+  align-self:center!important;
+  margin:0!important;
+  transform:none!important;
+  width:42px!important;
+  min-width:42px!important;
+  height:42px!important;
+}
+@media(max-width:480px){
+  .vaRow{grid-template-columns:56px minmax(0,1fr) 54px!important}
+  .vaRow .inputWrap{padding:5px 5px!important}
+  .vaRow .copyVa{
+    width:40px!important;
+    min-width:40px!important;
+    height:40px!important;
+  }
+}
+
+
+.vaRow{
+  grid-template-columns:66px minmax(0,1fr) 52px!important;
+}
+.vaRow .inputWrap{
+  padding:6px 4px 6px 7px!important;
+}
+.vaRow .copyVa{
+  width:40px!important;
+  min-width:40px!important;
+  height:40px!important;
+  justify-self:center!important;
+  margin:0!important;
+  transform:none!important;
+}
+@media(max-width:480px){
+  .vaRow{grid-template-columns:56px minmax(0,1fr) 48px!important}
+  .vaRow .inputWrap{padding:5px 3px 5px 5px!important}
+  .vaRow .copyVa{
+    width:38px!important;
+    min-width:38px!important;
+    height:38px!important;
+  }
+}
+
+
+.vaRow{column-gap:3px!important}
+.vaRow .inputWrap{padding-right:0!important}
+.vaRow .copyVa{margin:0!important}
+
+
+.vaRow{
+  display:grid!important;
+  grid-template-columns:66px minmax(0,1fr) 42px!important;
+  column-gap:3px!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+.vaRow .vaTag{grid-column:1;grid-row:1}
+.vaRow .inputWrap{
+  grid-column:2;grid-row:1;
+  min-width:0!important;width:100%!important;
+  padding:6px 0 6px 7px!important;
+}
+.vaRow .vaInput{width:100%!important;min-width:0!important}
+.vaRow .copyVa{
+  grid-column:3;grid-row:1;
+  justify-self:center!important;align-self:center!important;
+  width:38px!important;min-width:38px!important;height:38px!important;
+  margin:0!important;transform:none!important;
+}
+@media(max-width:480px){
+  .vaRow{grid-template-columns:56px minmax(0,1fr) 42px!important}
+  .vaRow .inputWrap{padding:5px 0 5px 5px!important}
+  .vaRow .copyVa{width:38px!important;min-width:38px!important;height:38px!important}
+}
+
+
+.vaRow{
+  display:grid!important;
+  grid-template-columns:66px minmax(0,1fr) 42px!important;
+  column-gap:3px!important;
+  align-items:center!important;
+  padding:0 5px 0 0!important;
+  overflow:hidden!important;
+}
+.vaRow .vaTag{grid-column:1;grid-row:1}
+.vaRow .inputWrap{
+  grid-column:2;grid-row:1;
+  display:block!important;
+  min-width:0!important;width:100%!important;
+  padding:6px 0 6px 7px!important;
+}
+.vaRow .vaInput{display:block;width:100%!important;min-width:0!important}
+.vaRow .copyVa{
+  grid-column:3;grid-row:1;
+  justify-self:center!important;align-self:center!important;
+  width:38px!important;min-width:38px!important;height:38px!important;
+  margin:0!important;transform:none!important;
+}
+@media(max-width:480px){
+  .vaRow{grid-template-columns:100px minmax(0,1fr) 46px!important;padding-right:5px!important}
+  .vaRow .inputWrap{padding:5px 0 5px 7px!important}
+  .vaRow .copyVa{width:40px!important;min-width:40px!important;height:40px!important}
+}
+
+
+.vaRow{
+  grid-template-columns:58px minmax(0,1fr) 42px!important;
+}
+@media(max-width:480px){
+  .vaRow{grid-template-columns:52px minmax(0,1fr) 46px!important}
+}
+
+/* Toolbar dan halaman Withdraw */
+.appHeader{justify-content:flex-start!important;gap:8px!important}
+.toolbarLeft{display:flex;align-items:center;gap:8px}
+.toolbarBtn{height:42px;min-width:42px;padding:0 12px;border-radius:11px;background:#eef4ff;color:#1748a0;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
+.toolbarBtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.withdrawPage{padding:8px 0 18px}
+.withdrawHistoryBtn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(110deg,#4f46e5,#7c3aed);color:#fff;padding:9px 13px;border-radius:10px;font-size:14px}
+.withdrawHistoryBtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+.withdrawHistoryPanel{border:2px solid #7651d8;border-radius:12px;padding:9px;background:#f7f4ff;margin:0 0 12px}
+.withdrawHistoryPanel h3{margin:0 0 8px;color:#4c2b9b;font-size:16px}
+.withdrawHistoryList{display:grid;gap:6px;max-height:220px;overflow:auto}
+.withdrawTaskText{font-size:18px!important;font-weight:750;line-height:1.4!important}
+.withdrawTaskMain{flex:1;min-width:0}
+.withdrawHistoryEntry{background:#fff;border:1px solid #d8cafa;border-radius:9px;padding:8px;color:#32245c;overflow-wrap:anywhere}
+.withdrawHistoryEntry small{display:block;color:#7c6a9f;margin-top:4px}
+/* Daftar tugas dan riwayat memakai satu kolom kartu yang seragam */
+.withdrawTasks,.withdrawHistoryList{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.withdrawTask{border:1px solid #b8d8c5;border-radius:9px;padding:8px;background:#fff;min-height:46px}
+.withdrawHistoryEntry{display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0}
+.withdrawHistoryEntry strong{flex:1;min-width:0;overflow-wrap:anywhere}
+.withdrawHistoryEntry small{flex-shrink:0;margin:0;font-size:11px}
+.withdrawRestore{width:30px;height:30px;padding:5px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #16834b;border-radius:7px;background:#eafaf0;color:#087b35;flex-shrink:0}
+.withdrawRestore svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.withdrawTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 14px}
+.withdrawTop h2{font-size:21px;margin:0;flex:1;color:#14264a}
+.withdrawPanel{border:2px solid #245bd6;border-radius:13px;padding:9px;background:#fff;margin-bottom:11px}
+.withdrawLabel{display:block;font-weight:700;color:#173d91;margin-bottom:5px}
+.withdrawInput{width:100%;min-height:66px;height:66px;resize:vertical;border:2px solid #245bd6;border-radius:9px;padding:8px;font:inherit;font-size:14px;color:#14264a;box-sizing:border-box}
+.withdrawStatus{font-size:12px;margin-top:6px;color:#64748b}
+.withdrawTasks{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+/* Kartu Tugas Withdraw mengikuti susunan satu baris seperti Riwayat Hapus */
+.withdrawTask{display:flex;align-items:center;gap:10px;border:1px solid #d8cafa;border-radius:12px;padding:10px 12px;background:#fff;min-width:0;min-height:66px;color:#32245c;box-shadow:0 1px 2px #32245c0a}
+.withdrawTaskText{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#32245c;font-size:20px;font-weight:800;line-height:1.35}
+.withdrawCopy,.withdrawDelete{width:42px;height:42px;padding:7px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;flex-shrink:0}
+.withdrawCopy{border:1px solid #2862bd;background:#edf4ff;color:#2456a6}
+.withdrawDelete{border:1px solid #d52c3a;background:#fff0f1;color:#c51f32}
+.withdrawCopy svg,.withdrawDelete svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.empty{border:1px dashed #cbd5e1;border-radius:12px;padding:18px;text-align:center;color:#8792a5;font-size:14px}
+.hidden{display:none!important}
+@media(max-width:480px){.toolbarBtn{height:39px;min-width:39px;padding:0 9px}.withdrawTop h2{font-size:19px}}
+/* Penyempurnaan ukuran kartu tugas dan warna lembut kolom input */
+.withdrawPanel{background:#f0f5ff;border-color:#315fae}
+.withdrawInput{background:#fff;border-color:#315fae}
+.withdrawTask{min-height:52px;padding:6px 9px;border:2px solid #25845b;border-radius:10px;gap:8px;box-shadow:none}
+.withdrawTaskText{font-size:18px;line-height:1.25}
+.withdrawCopy,.withdrawDelete{width:36px;height:36px;padding:6px;border-width:1.5px;border-radius:9px}
+.withdrawCopy svg,.withdrawDelete svg{width:19px;height:19px}
+
+/* Penyempurnaan lanjutan: kartu lebih ringkas, garis berwarna, ikon lebih tegas */
+.withdrawTasks{gap:6px}
+.withdrawTask{min-height:43px;padding:4px 7px;gap:7px;border:2px solid #3977bd;border-radius:9px}
+.withdrawTask:nth-child(4n+1){border-color:#287e68}
+.withdrawTask:nth-child(4n+2){border-color:#3977bd}
+.withdrawTask:nth-child(4n+3){border-color:#8a62c7}
+.withdrawTask:nth-child(4n){border-color:#c18a35}
+.withdrawTaskText{font-size:16px!important;line-height:1.2!important}
+.withdrawCopy,.withdrawDelete,.withdrawRestore{width:32px;height:32px;min-width:32px;padding:5px;border-width:2px;border-radius:8px}
+.withdrawCopy{background:#c7dcff;border-color:#2456a6;color:#174782}
+.withdrawDelete{background:#ffd0d5;border-color:#b91f35;color:#94172a}
+.withdrawRestore{background:#bcefd0;border-color:#087b45;color:#075c35}
+.withdrawCopy svg,.withdrawDelete svg,.withdrawRestore svg{width:18px;height:18px;stroke-width:2.4}
+
+
+/* Ikon aksi solid seperti contoh: warna kuat dan simbol putih */
+.withdrawCopy,.withdrawDelete,.withdrawRestore{
+  width:38px;height:38px;min-width:38px;padding:7px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid transparent;border-radius:11px;flex-shrink:0;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);
+}
+.withdrawCopy{background:#1260dc;border-color:#0b4fbd;color:#fff}
+.withdrawDelete{background:#df2638;border-color:#b91c2c;color:#fff}
+.withdrawRestore{background:#08a847;border-color:#07853a;color:#fff}
+.withdrawCopy svg,.withdrawDelete svg,.withdrawRestore svg{
+  width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.5;
+  stroke-linecap:round;stroke-linejoin:round
+}
+
+
+/* Penyesuaian terbaru: warna tombol kalem dan kartu riwayat lebih kecil */
+.withdrawCopy{background:#dceafe!important;border:1.5px solid #8eaddb!important;color:#315f9e!important;box-shadow:none!important}
+.withdrawDelete{background:#fbe1e4!important;border:1.5px solid #d9a0a8!important;color:#a94b57!important;box-shadow:none!important}
+.withdrawRestore{background:#dff2e6!important;border:1.5px solid #91c4a4!important;color:#32784d!important;box-shadow:none!important}
+.withdrawCopy svg,.withdrawDelete svg,.withdrawRestore svg{stroke:currentColor!important;stroke-width:2.3!important}
+.withdrawHistoryList{gap:5px!important}
+.withdrawHistoryEntry{padding:5px 7px!important;min-height:34px!important;border-width:1.5px!important;border-radius:8px!important;gap:6px!important}
+.withdrawHistoryEntry strong{font-size:14px!important;line-height:1.2!important}
+.withdrawHistoryEntry small{font-size:10px!important;white-space:nowrap!important}
+.withdrawHistoryEntry .withdrawRestore{width:29px!important;height:29px!important;min-width:29px!important;padding:4px!important;border-radius:7px!important}
+.withdrawHistoryEntry .withdrawRestore svg{width:16px!important;height:16px!important}
+
+
+/* Informasi jumlah tugas aktif */
+.withdrawRemaining{
+  display:inline-flex;
+  align-items:center;
+  margin:2px 0 8px;
+  padding:6px 11px;
+  border:1.5px solid #8bb8a0;
+  border-radius:8px;
+  background:#edf7f0;
+  color:#286347;
+  font-size:13px;
+  font-weight:700;
+}
+
+
+/* Revisi: info sisa tugas lebih kecil dan tidak tebal; ikon warna tua cerah */
+.withdrawRemaining{
+  display:inline-flex!important;
+  width:auto!important;
+  min-height:0!important;
+  margin:1px 0 6px!important;
+  padding:3px 7px!important;
+  border:1px solid #9bb5cf!important;
+  border-radius:6px!important;
+  background:#e8f0f8!important;
+  color:#40566f!important;
+  font-size:11px!important;
+  line-height:1.25!important;
+  font-weight:400!important;
+}
+.withdrawCopy{
+  background:#2468d8!important;
+  border:1.5px solid #174fae!important;
+  color:#fff!important;
+}
+.withdrawDelete{
+  background:#d94355!important;
+  border:1.5px solid #ad2638!important;
+  color:#fff!important;
+}
+.withdrawRestore{
+  background:#219b5c!important;
+  border:1.5px solid #147742!important;
+  color:#fff!important;
+}
+.withdrawCopy svg,.withdrawDelete svg,.withdrawRestore svg{
+  stroke:#fff!important;
+  stroke-width:2.4!important;
+}
+
+
+/* Warna tombol aksi cerah seperti tombol Riwayat Hapus */
+.withdrawCopy,
+.withdrawDelete,
+.withdrawRestore{
+  border:1.5px solid transparent!important;
+  color:#fff!important;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.13)!important;
+}
+.withdrawCopy{
+  background:linear-gradient(135deg,#2785f5 0%,#1455d9 100%)!important;
+  border-color:#1249bd!important;
+}
+.withdrawDelete{
+  background:linear-gradient(135deg,#ff5968 0%,#d91f3d 100%)!important;
+  border-color:#b81731!important;
+}
+.withdrawRestore{
+  background:linear-gradient(135deg,#20c56b 0%,#078b45 100%)!important;
+  border-color:#08743d!important;
+}
+.withdrawCopy svg,
+.withdrawDelete svg,
+.withdrawRestore svg{
+  stroke:#fff!important;
+  stroke-width:2.5!important;
+}
+
+
+/* Tombol aksi tanpa garis tepi */
+.withdrawCopy,
+.withdrawDelete,
+.withdrawRestore{
+  border:0!important;
+  outline:0;
+}
+
+
+/* Ketebalan garis simbol ikon dibuat normal, bukan tebal */
+.withdrawCopy svg,
+.withdrawDelete svg,
+.withdrawRestore svg{
+  stroke-width:1.7!important;
+}
+
+
+/* Tombol navigasi VA dan WD tanpa logo, dengan garis kolom berwarna */
+.toolbarBtn.navVa{
+  border:2px solid #2878d0!important;
+  background:#eaf3ff!important;
+  color:#174f91!important;
+  font-weight:800;
+}
+.toolbarBtn.navWd{
+  border:2px solid #8054c7!important;
+  background:#f3edff!important;
+  color:#57349a!important;
+}
+.toolbarBtn.navVa svg,.toolbarBtn.navWd svg{display:none!important}
+
+
+/* Samakan ukuran tombol navigasi VA dan WD */
+.toolbarBtn.navVa,.toolbarBtn.navWd{
+  width:64px!important;
+  min-width:64px!important;
+  height:42px!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  justify-content:center!important;
+}
+@media(max-width:480px){
+  .toolbarBtn.navVa,.toolbarBtn.navWd{
+    width:58px!important;
+    min-width:58px!important;
+    height:39px!important;
+  }
+}
+
+
+/* Sedikit turunkan posisi kolom VA 1 dan VA 2 */
+.vaRows{margin-top:10px!important}
+
+
+/* Notifikasi penghapusan berada tepat di tengah kolom VA */
+.vaInput.deletedNotice::placeholder{
+  text-align:center;
+  color:#64748b;
+  opacity:1;
+  font-weight:600;
+}
+
+
+/* Tombol hapus permanen pada setiap item Riwayat Hapus WD */
+.withdrawHistoryDelete{
+  width:29px!important;height:29px!important;min-width:29px!important;
+  padding:4px!important;display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;border:0!important;border-radius:7px!important;
+  background:linear-gradient(135deg,#ff5968 0%,#d91f3d 100%)!important;
+  color:#fff!important;
+}
+.withdrawHistoryDelete svg{
+  width:16px!important;height:16px!important;stroke:#fff!important;
+  fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+
+
+/* Tombol navigasi LINK terpisah dengan warna berbeda */
+.toolbarBtn.navLink{
+  width:64px!important;min-width:64px!important;height:42px!important;
+  padding:0!important;box-sizing:border-box!important;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:2px solid #c58a24!important;border-radius:11px;
+  background:#fff3d6!important;color:#81520d!important;
+  font-size:14px;font-weight:800;text-decoration:none!important;
+}
+.toolbarLeft{gap:8px!important}
+.vaRows{margin-top:48px!important}
+@media(max-width:480px){
+  .toolbarBtn.navLink{width:58px!important;min-width:58px!important;height:39px!important}
+  .vaRows{margin-top:42px!important}
+}
+.toolbarBtn{text-decoration:none}

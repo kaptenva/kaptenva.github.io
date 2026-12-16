@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VA Copy Manager - Withdraw</title>
+<link rel="stylesheet" href="./style.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="./firebase.js"></script>
+<script src="./wd.js"></script>
+</head>
+<body>
+<div class="wrap">
+<main id="app">
+<header class="appHeader">
+      <div class="toolbarLeft">
+        <a class="toolbarBtn navVa" href="./index.html" aria-label="VA" title="VA">VA</a>
+        <a class="toolbarBtn navWd" href="./wd.html" aria-label="WD" title="WD">WD</a>
+        <a class="toolbarBtn navLink" href="./link.html" aria-label="LINK" title="LINK">LINK</a>
+      </div>
+    </header>
+<section id="notesPage" class="withdrawPage">
+    <div class="withdrawTop">
+      <h2>Withdraw</h2>
+      <button class="withdrawHistoryBtn" id="toggleWithdrawHistory" type="button" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5M12 7v5l3 2"/></svg>Riwayat Hapus</button>
+    </div>
+    <section class="withdrawHistoryPanel hidden" id="withdrawHistoryPanel"><h3>Riwayat Hapus</h3><div class="withdrawHistoryList" id="withdrawHistoryList"></div></section>
+    <div class="withdrawPanel">
+      <label class="withdrawLabel" for="withdrawWA">Kolom Withdraw</label>
+      <textarea class="withdrawInput" id="withdrawWA" placeholder="Masukan teks"></textarea>
+    </div>
+    <div class="withdrawLabel">Tugas Withdraw</div>
+    <div class="withdrawRemaining" id="withdrawRemaining" role="status">Sisa tugas Withdraw: 0</div>
+    <div class="withdrawTasks" id="withdrawTasks"></div>
+  </section>
+</main>
+</div>
+</body>
+</html>
