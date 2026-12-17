@@ -548,3 +548,33 @@ html,body,.wrap,.mainCard,.sectionBox,.vaRow,.vaTag,.vaInput,.inputWrap{backgrou
   .vaRows{margin-top:42px!important}
 }
 .toolbarBtn{text-decoration:none}
+
+
+/* Revisi akhir WD: seragamkan garis kartu dan lembutkan tombol aksi */
+.withdrawTask,
+.withdrawTask:nth-child(4n+1),
+.withdrawTask:nth-child(4n+2),
+.withdrawTask:nth-child(4n+3),
+.withdrawTask:nth-child(4n){
+  border:2px solid #3977bd!important;
+}
+
+.withdrawCopy{
+  background:#dceafe!important;
+  border:1.5px solid #8eaddb!important;
+  color:#315f9e!important;
+  box-shadow:none!important;
+}
+
+.withdrawDelete{
+  background:#fbe1e4!important;
+  border:1.5px solid #d9a0a8!important;
+  color:#a94b57!important;
+  box-shadow:none!important;
+}
+
+.withdrawCopy svg,
+.withdrawDelete svg{
+  stroke:currentColor!important;
+  stroke-width:1.8!important;
+}
