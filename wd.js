@@ -39,8 +39,10 @@
       });
       await withdrawRef.update(updates);
       message(lines.length + " tugas berhasil ditambahkan dan disinkronkan.");
+      return true;
     } catch (err) {
       message("Gagal menambahkan tugas: " + err.message, true);
+      return false;
     }
   }
 
@@ -53,8 +55,8 @@
       const value = withdrawInput.value;
       if (!value.trim() || value === lastQueuedText) return;
       lastQueuedText = value;
-      await addWithdrawLines(value);
-      withdrawInput.value = "";
+      const added = await addWithdrawLines(value);
+      if (added && withdrawInput.value === value) withdrawInput.value = "";
       lastQueuedText = "";
     }, 900);
   });
@@ -70,9 +72,12 @@
       list.innerHTML = '<div class="empty">Belum ada tugas Withdraw.</div>';
       return;
     }
-    tasks.forEach(task => {
+    tasks.forEach((task, index) => {
       const row = document.createElement("article");
       row.className = "withdrawTask";
+      const number = document.createElement("span");
+      number.className = "withdrawTaskNumber";
+      number.textContent = String(index + 1);
       const text = document.createElement("div");
       text.className = "withdrawTaskText";
       text.textContent = task.text || "";
@@ -106,7 +111,7 @@
           message("Gagal memindahkan tugas: " + err.message, true);
         }
       });
-      row.append(text, copy, del);
+      row.append(number, text, copy, del);
       list.appendChild(row);
     });
   }
@@ -164,7 +169,7 @@
           message("Gagal menghapus riwayat: " + err.message, true);
         }
       });
-      item.append(date, restore, deleteHistory);
+      item.append(title, date, restore, deleteHistory);
       list.appendChild(item);
     });
   }
