@@ -50,6 +50,19 @@
     .navVa { color: #174d83; background: #eaf4ff; border-color: #3286c6; }
     .navWd { color: #54248d; background: #f5edff; border-color: #8751c4; }
     .navLink { color: #75520b; background: #fff7d9; border-color: #bd922b; }
+    /* Animasi sentuh untuk seluruh tombol dan tautan navigasi */
+    button, .toolbarBtn {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: transform 120ms ease, filter 120ms ease, box-shadow 120ms ease;
+    }
+    button:active, .toolbarBtn:active {
+      transform: scale(.94);
+      filter: brightness(.94);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button, .toolbarBtn { transition: none; }
+    }
     .withdrawPage { display: block; }
     .withdrawTop { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0 0 9px; }
     .withdrawTop h2 {
@@ -63,6 +76,29 @@
       background: #ffe8f0; color: #a51f55; border: 2px solid #df6b98; font-size: 14px; font-weight: 800;
     }
     .withdrawHistoryBtn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .withdrawTaskHeader {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin: 0 0 7px;
+    }
+    .withdrawTaskHeader .withdrawLabel { margin: 0; }
+    .withdrawTaskHeader .withdrawHistoryBtn {
+      width: 86px; min-width: 86px; max-width: 86px;
+      height: 32px; min-height: 32px; padding: 2px 4px;
+      gap: 4px; border-radius: 9px; font-size: 12px;
+    }
+    .withdrawRemainingRow {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin: 0 0 7px;
+    }
+    .withdrawRemainingRow .withdrawRemaining { margin: 0; }
+    .withdrawRemainingRow .withdrawHistoryBtn {
+      width: 86px; min-width: 86px; max-width: 86px;
+      height: 32px; min-height: 32px; padding: 2px 4px;
+      gap: 4px; border-radius: 9px; font-size: 12px;
+    }
+    .withdrawRemainingRow .withdrawHistoryBtn svg {
+      width: 15px; height: 15px; flex: 0 0 15px;
+    }
     .withdrawHistoryPanel { margin: 0 0 14px; padding: 10px; border: 2px solid var(--wd-blue); border-radius: 15px; background: var(--wd-blue-soft); }
     .withdrawHistoryPanel.hidden { display: none; }
     .withdrawHistoryPanel h3 { margin: 0 0 10px; color: var(--wd-navy); }
@@ -281,15 +317,7 @@
       <section id="notesPage" class="withdrawPage">
         <div class="withdrawTop">
           <h2>Withdraw</h2>
-          <button class="withdrawHistoryBtn" id="toggleWithdrawHistory" type="button" aria-expanded="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5M12 7v5l3 2"/></svg>
-            Riwayat
-          </button>
         </div>
-        <section class="withdrawHistoryPanel hidden" id="withdrawHistoryPanel">
-          <h3>Riwayat</h3>
-          <div class="withdrawHistoryList" id="withdrawHistoryList"></div>
-        </section>
         <div class="withdrawPanel">
           <div class="withdrawPanelHeader">
             <label class="withdrawLabel" for="withdrawWA">Input Withdraw</label>
@@ -299,7 +327,17 @@
           <div class="withdrawStatus" id="withdrawStatus" role="status" aria-live="polite"></div>
         </div>
         <div class="withdrawLabel">Tugas Withdraw</div>
-        <div class="withdrawRemaining" id="withdrawRemaining" role="status">Sisa tugas Withdraw: 0</div>
+        <div class="withdrawRemainingRow">
+          <div class="withdrawRemaining" id="withdrawRemaining" role="status">Sisa tugas Withdraw: 0</div>
+          <button class="withdrawHistoryBtn" id="toggleWithdrawHistory" type="button" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5M12 7v5l3 2"/></svg>
+            Riwayat
+          </button>
+        </div>
+        <section class="withdrawHistoryPanel hidden" id="withdrawHistoryPanel">
+          <h3>Riwayat</h3>
+          <div class="withdrawHistoryList" id="withdrawHistoryList"></div>
+        </section>
         <div class="withdrawTasks" id="withdrawTasks"></div>
       </section>
     </main>
