@@ -6,21 +6,8 @@
   <title>VA Copy Manager - Withdraw</title>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-  <script defer>
-    // Konfigurasi Firebase disatukan agar file dapat dibuka tanpa firebase.js terpisah.
-    const firebaseConfig = {
-      apiKey: "AIzaSyCOoI0-por0PN1T-ZSAXK-olhYPMqd9eQ",
-      authDomain: "kaptenva.firebaseapp.com",
-      databaseURL: "https://kaptenva-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "kaptenva",
-      storageBucket: "kaptenva.firebasestorage.app",
-      messagingSenderId: "312532383405",
-      appId: "1:312532383405:web:36cee8afc06572f8487824"
-    };
-
-    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    window.database = firebase.database();
-
+  <script>
+    // Fungsi bantuan tersedia sejak awal; Firebase diinisialisasi setelah SDK defer selesai dimuat.
     window.appMessage = function (id, text, isError = false) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -32,22 +19,45 @@
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(String(text ?? ""));
-        } else {
-          const field = document.createElement("textarea");
-          field.value = String(text ?? "");
-          field.style.position = "fixed";
-          field.style.opacity = "0";
-          document.body.appendChild(field);
-          field.select();
-          const ok = document.execCommand("copy");
-          field.remove();
-          if (!ok) return false;
+          return true;
         }
-        return true;
-      } catch (error) {
-        return false;
-      }
+      } catch (error) {}
+      const field = document.createElement("textarea");
+      field.value = String(text ?? "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      field.style.left = "-9999px";
+      document.body.appendChild(field);
+      field.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (error) {}
+      field.remove();
+      return ok;
     };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      try {
+        if (!window.firebase || typeof window.firebase.database !== "function") {
+          window.appMessage("withdrawStatus", "Firebase SDK gagal dimuat. Periksa koneksi internet lalu muat ulang.", true);
+          return;
+        }
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyCOoI-por0PN1T-ZSAXK-olhYPMqd9eQ",
+          authDomain: "kaptenva.firebaseapp.com",
+          databaseURL: "https://kaptenva-default-rtdb.asia-southeast1.firebasedatabase.app",
+          projectId: "kaptenva",
+          storageBucket: "kaptenva.firebasestorage.app",
+          messagingSenderId: "312532383405",
+          appId: "1:312532383405:web:36cee8afc06572f8487824"
+        };
+
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        window.database = firebase.database();
+      } catch (error) {
+        window.appMessage("withdrawStatus", "Gagal menginisialisasi Firebase: " + error.message, true);
+      }
+    });
   </script>
   <style>
     :root {
