@@ -2,7 +2,6 @@
   const $ = id => document.getElementById(id);
   const sharedBase = "shared";
   const withdrawInput = $("withdrawWA");
-  const saveButton = $("withdrawSave");
   const historyButton = $("toggleWithdrawHistory");
   const historyPanel = $("withdrawHistoryPanel");
 
@@ -13,11 +12,6 @@
   let deletedWithdrawRef = null;
 
   function message(text, isError = false) {
-    const status = $("withdrawStatus");
-    if (status) {
-      status.textContent = text;
-      status.style.color = isError ? "#b42318" : "#55708b";
-    }
     if (typeof window.appMessage === "function") {
       window.appMessage("withdrawStatus", text, isError);
     }
@@ -68,10 +62,6 @@
     } finally {
       isSavingWithdraw = false;
     }
-  }
-
-  if (saveButton) {
-    saveButton.addEventListener("click", saveWithdrawInput);
   }
 
   if (withdrawInput) {
