@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VA Copy Manager - Withdraw</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-  <script src="./firebase.js"></script>
-  <script src="./wd.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="./firebase.js" defer></script>
+  <script src="./wd.js" defer></script>
   <style>
     :root {
       --wd-navy: #173b70;
@@ -77,6 +77,14 @@
       background: #fff; color: #222; font: inherit; font-size: 16px; outline: none;
     }
     .withdrawInput::placeholder { color: #888; opacity: 1; }
+    .withdrawSaveRow { display: flex; justify-content: flex-end; margin: 0 0 5px; }
+    .withdrawSaveBtn {
+      border: 0; padding: 3px 5px; background: transparent; color: #16833b;
+      font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .withdrawSaveBtn:active { opacity: .65; }
+    .withdrawStatus { min-height: 0; margin-top: 4px; color: #55708b; font-size: 11px; }
+    .withdrawStatus:empty { display: none; }
     .withdrawRemaining {
       display: inline-block; margin: 0 0 7px; padding: 4px 8px;
       border: 2px solid #68b5e7; border-radius: 10px; background: #e8f5ff;
@@ -256,7 +264,11 @@
         </section>
         <div class="withdrawPanel">
           <label class="withdrawLabel" for="withdrawWA">Input Withdraw</label>
+          <div class="withdrawSaveRow">
+            <button class="withdrawSaveBtn" id="withdrawSave" type="button">Simpan</button>
+          </div>
           <textarea class="withdrawInput" id="withdrawWA" placeholder="Masukan teks"></textarea>
+          <div class="withdrawStatus" id="withdrawStatus" role="status" aria-live="polite"></div>
         </div>
         <div class="withdrawLabel">Tugas Withdraw</div>
         <div class="withdrawRemaining" id="withdrawRemaining" role="status">Sisa tugas Withdraw: 0</div>
