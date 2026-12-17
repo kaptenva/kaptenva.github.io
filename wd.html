@@ -4,11 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VA Copy Manager - Withdraw</title>
-  <link rel="stylesheet" href="./style.css">
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-  <script src="./firebase.js" defer></script>
-  <script src="./wd.js" defer></script>
+  <script>
+    // Fungsi bantuan tersedia sejak awal; Firebase diinisialisasi setelah SDK defer selesai dimuat.
+    window.appMessage = function (id, text, isError = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text || "";
+      el.style.color = isError ? "#b42318" : "#55708b";
+    };
+
+    window.copyText = async function (text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(String(text ?? ""));
+          return true;
+        }
+      } catch (error) {}
+      const field = document.createElement("textarea");
+      field.value = String(text ?? "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      field.style.left = "-9999px";
+      document.body.appendChild(field);
+      field.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (error) {}
+      field.remove();
+      return ok;
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      try {
+        if (!window.firebase || typeof window.firebase.database !== "function") {
+          window.appMessage("withdrawStatus", "Firebase SDK gagal dimuat. Periksa koneksi internet lalu muat ulang.", true);
+          return;
+        }
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyCOoI-por0PN1T-ZSAXK-olhYPMqd9eQ",
+          authDomain: "kaptenva.firebaseapp.com",
+          databaseURL: "https://kaptenva-default-rtdb.asia-southeast1.firebasedatabase.app",
+          projectId: "kaptenva",
+          storageBucket: "kaptenva.firebasestorage.app",
+          messagingSenderId: "312532383405",
+          appId: "1:312532383405:web:36cee8afc06572f8487824"
+        };
+
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        window.database = firebase.database();
+      } catch (error) {
+        window.appMessage("withdrawStatus", "Gagal menginisialisasi Firebase: " + error.message, true);
+      }
+    });
+  </script>
   <style>
     :root {
       --wd-navy: #173b70;
@@ -25,15 +75,15 @@
     .appHeader { display: block; margin: 0 0 10px; }
     .toolbarLeft { display: flex; align-items: center; gap: 7px; margin-left: 0; }
     .homeToggle {
-      width: 46px; height: 46px; flex: 0 0 46px; padding: 7px;
+      width: 46px; height: 40px; min-height: 40px; flex: 0 0 46px; padding: 4px;
       display: inline-flex; align-items: center; justify-content: center;
       border: 2px solid #777; border-radius: 13px; background: #fff; color: #222;
     }
-    .homeToggle svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .homeToggle svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .navLinks { display: flex; align-items: center; gap: 7px; overflow: visible; }
     .navLinks[hidden] { display: none; }
     .toolbarBtn {
-      width: 46px; height: 46px; min-height: 46px; flex: 0 0 46px; padding: 3px 2px;
+      width: 46px; height: 40px; min-height: 40px; flex: 0 0 46px; padding: 2px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
       border: 2px solid; border-radius: 13px; text-decoration: none;
       font-size: 10px; font-weight: 800; line-height: 1.0;
@@ -58,7 +108,11 @@
     }
     button:active, .toolbarBtn:active {
       transform: scale(.94);
-      filter: brightness(.94);
+      background: #d6d6d6 !important;
+      border-color: #929292 !important;
+      color: #333 !important;
+      filter: none;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,.16);
     }
     @media (prefers-reduced-motion: reduce) {
       button, .toolbarBtn { transition: none; }
@@ -67,8 +121,9 @@
     .withdrawTop { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0 0 9px; }
     .withdrawTop h2 {
       flex: 1; margin: 0; padding: 8px 8px; text-align: center;
-      border: 2px solid #252525; border-radius: 18px; color: #252525;
-      font-size: 20px; line-height: 1.2; font-weight: 800;
+      border: 2px solid #777; border-radius: 18px; color: #444;
+      background: #fff;
+      font-size: 20px; line-height: 1.2; font-weight: 600;
     }
     .withdrawHistoryBtn {
       flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -87,20 +142,35 @@
       gap: 4px; border-radius: 9px; font-size: 12px;
     }
     .withdrawRemainingRow {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: stretch; justify-content: space-between;
       gap: 8px; margin: 0 0 7px;
     }
-    .withdrawRemainingRow .withdrawRemaining { margin: 0; }
+    .withdrawRemainingRow .withdrawRemaining {
+      border: 2px solid #888;
+      display: flex; align-items: center; box-sizing: border-box;
+      min-height: 36px; height: 36px; margin: 0;
+    }
     .withdrawRemainingRow .withdrawHistoryBtn {
+      display: inline-flex; align-items: center; justify-content: center;
       width: 86px; min-width: 86px; max-width: 86px;
-      height: 32px; min-height: 32px; padding: 2px 4px;
-      gap: 4px; border-radius: 9px; font-size: 12px;
+      height: 36px; min-height: 36px; box-sizing: border-box;
+      padding: 2px 4px; gap: 4px; border-radius: 9px; font-size: 12px;
     }
     .withdrawRemainingRow .withdrawHistoryBtn svg {
       width: 15px; height: 15px; flex: 0 0 15px;
     }
     .withdrawHistoryPanel { margin: 0 0 14px; padding: 10px; border: 2px solid var(--wd-blue); border-radius: 15px; background: var(--wd-blue-soft); }
     .withdrawHistoryPanel.hidden { display: none; }
+    .withdrawTasks.hidden { display: none !important; }
+    .withdrawTasksPanel {
+      padding: 8px 9px 9px;
+      border: 2px solid var(--wd-blue);
+      border-radius: 16px;
+      background: var(--wd-blue-soft);
+      margin-bottom: 8px;
+    }
+    .withdrawTasksPanel.hidden { display: none !important; }
+    .withdrawTasksPanel > .withdrawLabel { margin: 0 0 7px; }
     .withdrawHistoryPanel h3 { margin: 0 0 10px; color: var(--wd-navy); }
     .withdrawPanel, .withdrawTasks {
       padding: 8px 9px 9px; border: 2px solid var(--wd-blue);
@@ -124,7 +194,7 @@
       display: inline-block; margin: 0 0 7px; padding: 2px 8px;
       min-height: 0; line-height: 1.15;
       border: 2px solid #b8b8b8; border-radius: 9px; background: #eeeeee;
-      color: var(--wd-navy); font-size: 12px;
+      color: var(--wd-navy); font-size: 14px;
     }
     /* Keep task rows generated by wd.js intact; this styles their containing area only. */
     .withdrawTasks { min-height: 130px; }
@@ -134,9 +204,14 @@
     .withdrawTasks {
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      max-height: 520px;
       padding: 0;
       min-height: 0;
+      background: #fff;
+      scrollbar-width: thin;
+      scrollbar-color: #8aa8bd #fff;
     }
     .withdrawTask {
       display: flex;
@@ -150,6 +225,28 @@
       border-radius: 12px;
     }
     .withdrawTask:last-child { margin-bottom: 0; }
+    /* Pastikan teks panjang tetap berada di area teks dan tidak menimpa tombol. */
+    .withdrawTask {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .withdrawTaskText {
+      flex: 1 1 0%;
+      width: 0;
+      min-width: 0;
+      max-width: 100%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+    .withdrawTask .withdrawCopy,
+    .withdrawTask .withdrawDelete {
+      flex: 0 0 36px;
+      position: relative;
+      z-index: 1;
+    }
+
     .withdrawTaskNumber {
       flex: 0 0 30px;
       min-width: 30px;
@@ -165,7 +262,7 @@
       flex: 1 1 auto;
       min-width: 0;
       color: #172b49;
-      font-size: 14px;
+      font-size: 20px;
       line-height: 1.25;
       overflow-wrap: anywhere;
       white-space: pre-wrap;
@@ -217,63 +314,101 @@
       font-size: 15px;
       text-align: center;
     }
+    /* Tampilan panel Riwayat mengikuti contoh: biru, sederhana, dan baris putih. */
     .withdrawHistoryPanel {
       margin: 0 0 9px;
-      padding: 9px;
-      border: 2px solid #df6b98;
+      padding: 7px;
+      border: 2px solid var(--wd-blue);
       border-radius: 16px;
-      background: #fff0f5;
+      background: var(--wd-blue-soft);
     }
     .withdrawHistoryPanel h3 {
-      margin: 0 0 8px;
-      color: #a51f55;
-      font-size: 16px;
+      margin: 0 0 7px;
+      color: var(--wd-navy);
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 800;
     }
     .withdrawHistoryList {
       max-height: 55vh;
       overflow-y: auto;
       border: 2px solid var(--wd-blue);
-      border-radius: 12px;
+      border-radius: 15px;
       background: #fff;
     }
     .withdrawHistoryEntry {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px;
-      border-bottom: 1px solid #c8d8eb;
+      gap: 8px;
+      min-height: 62px;
+      padding: 7px 9px;
+      border-bottom: 2px solid var(--wd-blue);
       background: #fff;
     }
     .withdrawHistoryEntry:last-child { border-bottom: 0; }
     .withdrawHistoryEntry strong {
       flex: 1 1 auto;
       min-width: 0;
-      font-size: 13px;
-      color: #172b49;
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 400;
+      color: #111827;
       overflow-wrap: anywhere;
       white-space: pre-wrap;
     }
     .withdrawHistoryEntry small {
-      flex: 0 0 auto;
-      font-size: 10px;
-      color: #667085;
+      flex: 0 0 105px;
+      width: 105px;
+      font-size: 15px;
+      line-height: 1.25;
+      text-align: center;
+      white-space: pre-line;
+      color: #202833;
+    }
+    .withdrawHistoryEntry .withdrawRestore,
+    .withdrawHistoryEntry .withdrawHistoryDelete {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 42px;
+      border-radius: 13px;
+    }
+    .withdrawHistoryEntry .withdrawRestore {
+      color: #087b2b;
+      border-color: #19b83e;
+      background: #f0fff3;
+    }
+    .withdrawHistoryEntry .withdrawHistoryDelete {
+      color: #d41435;
+      border-color: #ef6685;
+      background: #fff1f4;
+    }
+    .withdrawHistoryEntry .withdrawRestore svg,
+    .withdrawHistoryEntry .withdrawHistoryDelete svg {
+      width: 27px;
+      height: 27px;
     }
     @media (max-width: 420px) {
       .withdrawTask { min-height: 40px; gap: 6px; padding: 5px 6px; }
-      .withdrawTaskText { font-size: 13px; }
+      .withdrawTaskText { font-size: 20px; }
       .withdrawCopy, .withdrawDelete, .withdrawRestore, .withdrawHistoryDelete {
         flex-basis: 34px; width: 34px; height: 29px;
       }
-      .withdrawHistoryEntry { gap: 5px; padding: 6px; }
-      .withdrawHistoryEntry strong { font-size: 12px; }
-      .withdrawHistoryEntry small { font-size: 9px; }
+      .withdrawHistoryEntry { gap: 5px; padding: 6px; min-height: 58px; }
+      .withdrawHistoryEntry strong { font-size: 18px; }
+      .withdrawHistoryEntry small { flex-basis: 82px; width: 82px; font-size: 12px; }
+      .withdrawHistoryEntry .withdrawRestore,
+      .withdrawHistoryEntry .withdrawHistoryDelete {
+        flex-basis: 40px; width: 40px; height: 38px;
+      }
+      .withdrawHistoryEntry .withdrawRestore svg,
+      .withdrawHistoryEntry .withdrawHistoryDelete svg { width: 23px; height: 23px; }
     }
 
     @media (max-width: 420px) {
       .wrap { padding: 12px 12px 22px; }
       .appHeader { margin-bottom: 10px; }
-      .homeToggle { width: 46px; height: 46px; flex-basis: 46px; }
-      .toolbarBtn { width: 46px; height: 46px; min-height: 46px; flex-basis: 46px; border-radius: 13px; font-size: 10px; }
+      .homeToggle { width: 46px; height: 40px; min-height: 40px; flex-basis: 46px; }
+      .toolbarBtn { width: 46px; height: 40px; min-height: 40px; flex-basis: 46px; border-radius: 12px; font-size: 10px; }
       .toolbarBtn svg { width: 18px; height: 18px; }
       .withdrawTop { align-items: stretch; flex-wrap: nowrap; gap: 8px; margin-bottom: 9px; }
       .withdrawTop h2 { flex-basis: auto; font-size: 20px; }
@@ -282,7 +417,84 @@
       .withdrawPanel, .withdrawTasks { padding: 8px 9px 9px; margin-bottom: 8px; }
       .withdrawInput { min-height: 68px; font-size: 16px; }
     }
-  </style>
+  
+    /* Penyesuaian ringkas khusus baris panel Riwayat */
+    .withdrawHistoryEntry {
+      gap: 4px;
+      min-height: 40px;
+      padding: 3px 5px;
+    }
+    .withdrawHistoryEntry strong {
+      font-size: 17px;
+      line-height: 1.1;
+    }
+    .withdrawHistoryEntry small {
+      flex: 0 0 76px;
+      width: 76px;
+      font-size: 10px;
+      line-height: 1.1;
+    }
+    .withdrawHistoryEntry .withdrawRestore,
+    .withdrawHistoryEntry .withdrawHistoryDelete {
+      flex: 0 0 31px;
+      width: 31px;
+      height: 27px;
+      padding: 2px;
+      border-radius: 8px;
+    }
+    .withdrawHistoryEntry .withdrawRestore svg,
+    .withdrawHistoryEntry .withdrawHistoryDelete svg {
+      width: 17px;
+      height: 17px;
+    }
+
+
+    /* Fix tata letak baris: teks mendapat ruang sendiri dan tidak masuk ke area tombol. */
+    .withdrawTask {
+      display: grid !important;
+      grid-template-columns: 30px minmax(0, 1fr) 34px 34px !important;
+      align-items: center !important;
+      column-gap: 6px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+    }
+    .withdrawTaskNumber {
+      grid-column: 1 !important;
+      width: auto !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .withdrawTaskText {
+      grid-column: 2 !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: clip !important;
+      line-height: 1.2 !important;
+      font-size: 20px;
+    }
+    .withdrawTask .withdrawCopy {
+      grid-column: 3 !important;
+      width: 34px !important;
+      min-width: 34px !important;
+      max-width: 34px !important;
+      flex: none !important;
+      box-sizing: border-box !important;
+    }
+    .withdrawTask .withdrawDelete {
+      grid-column: 4 !important;
+      width: 34px !important;
+      min-width: 34px !important;
+      max-width: 34px !important;
+      flex: none !important;
+      box-sizing: border-box !important;
+    }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -319,7 +531,6 @@
           </div>
           <textarea class="withdrawInput" id="withdrawWA" placeholder="Masukan teks"></textarea>
         </div>
-        <div class="withdrawLabel">Tugas Withdraw</div>
         <div class="withdrawRemainingRow">
           <div class="withdrawRemaining" id="withdrawRemaining" role="status">Sisa tugas Withdraw: 0</div>
           <button class="withdrawHistoryBtn" id="toggleWithdrawHistory" type="button" aria-expanded="false">
@@ -331,7 +542,10 @@
           <h3>Riwayat</h3>
           <div class="withdrawHistoryList" id="withdrawHistoryList"></div>
         </section>
-        <div class="withdrawTasks" id="withdrawTasks"></div>
+        <section class="withdrawTasksPanel" id="withdrawTasksPanel">
+          <div class="withdrawLabel">Tugas Withdraw</div>
+          <div class="withdrawTasks" id="withdrawTasks"></div>
+        </section>
       </section>
     </main>
   </div>
@@ -347,6 +561,294 @@
         toggle.setAttribute('aria-label', isOpen ? 'Buka navigasi' : 'Tutup navigasi');
       });
     })();
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+(() => {
+  const $ = id => document.getElementById(id);
+  const sharedBase = "shared";
+  const withdrawInput = $("withdrawWA");
+  const historyButton = $("toggleWithdrawHistory");
+  const historyPanel = $("withdrawHistoryPanel");
+  const tasksPanel = $("withdrawTasksPanel");
+
+  let withdrawInputTimer = null;
+  let isSavingWithdraw = false;
+  let database = null;
+  let withdrawRef = null;
+  let deletedWithdrawRef = null;
+
+  function message(text, isError = false) {
+    if (typeof window.appMessage === "function") {
+      window.appMessage("withdrawStatus", text, isError);
+    }
+  }
+
+  // Keep the history panel usable independently of Firebase initialization.
+  if (historyButton && historyPanel) {
+    historyButton.addEventListener("click", () => {
+      const opening = historyPanel.classList.contains("hidden");
+      historyPanel.classList.toggle("hidden", !opening);
+
+      // Saat Riwayat dibuka, sembunyikan daftar tugas agar panel tidak bertumpuk.
+      if (tasksPanel) {
+        tasksPanel.classList.toggle("hidden", opening);
+      }
+
+      historyButton.setAttribute("aria-expanded", String(opening));
+    });
+  }
+
+  async function saveWithdrawInput() {
+    if (isSavingWithdraw) return;
+    if (!withdrawInput) {
+      message("Kolom Input Withdraw tidak ditemukan.", true);
+      return;
+    }
+    const value = withdrawInput.value;
+    if (!value.trim()) {
+      message("Masukkan teks terlebih dahulu.", true);
+      return;
+    }
+    if (!withdrawRef) {
+      message("Firebase belum siap. Muat ulang halaman beberapa saat lagi.", true);
+      return;
+    }
+
+    clearTimeout(withdrawInputTimer);
+    isSavingWithdraw = true;
+    try {
+      const lines = value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      const updates = {};
+      lines.forEach(text => {
+        const id = withdrawRef.push().key;
+        updates[id] = {
+          text,
+          createdAt: firebase.database.ServerValue.TIMESTAMP
+        };
+      });
+      await withdrawRef.update(updates);
+      if (withdrawInput.value === value) withdrawInput.value = "";
+      message(`${lines.length} tugas berhasil ditambahkan dan disinkronkan.`);
+    } catch (err) {
+      message("Gagal menambahkan tugas: " + (err && err.message ? err.message : err), true);
+    } finally {
+      isSavingWithdraw = false;
+    }
+  }
+
+  if (withdrawInput) {
+    withdrawInput.addEventListener("input", () => {
+      clearTimeout(withdrawInputTimer);
+      if (!withdrawInput.value.trim()) return;
+      withdrawInputTimer = setTimeout(() => {
+        if (withdrawInput.value.trim()) saveWithdrawInput();
+      }, 900);
+    });
+  }
+
+  function requireFirebase() {
+    if (!window.database || !window.firebase || typeof window.firebase.database !== "function") {
+      message("Firebase belum berhasil dimuat. Periksa koneksi lalu muat ulang halaman.", true);
+      return false;
+    }
+    database = window.database;
+    withdrawRef = database.ref(`${sharedBase}/withdraw/tugas`);
+    deletedWithdrawRef = database.ref(`${sharedBase}/withdraw/riwayatHapus`);
+    return true;
+  }
+
+  async function cleanupOldWithdrawHistory(data) {
+    const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const updates = {};
+    Object.entries(data || {}).forEach(([id, task]) => {
+      const deletedAt = Number(task && task.deletedAt);
+      if (Number.isFinite(deletedAt) && deletedAt > 0 && deletedAt < cutoff) {
+        updates[`${sharedBase}/withdraw/riwayatHapus/${id}`] = null;
+      }
+    });
+    if (!Object.keys(updates).length) return;
+    try {
+      await database.ref().update(updates);
+    } catch (err) {
+      message("Gagal membersihkan riwayat lebih dari 7 hari: " + err.message, true);
+    }
+  }
+
+  function renderWithdrawTasks(data) {
+    const list = $("withdrawTasks");
+    if (!list) return;
+    const tasks = Object.entries(data || {}).map(([id, task]) => ({ id, ...task }));
+    tasks.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+    list.innerHTML = "";
+    const remaining = $("withdrawRemaining");
+    if (remaining) remaining.textContent = `Sisa tugas Withdraw: ${tasks.length}`;
+    if (!tasks.length) {
+      list.classList.add("isEmpty");
+      list.innerHTML = '<div class="empty">Belum ada tugas Withdraw.</div>';
+      return;
+    }
+    list.classList.remove("isEmpty");
+
+    tasks.forEach((task, index) => {
+      const row = document.createElement("article");
+      row.className = "withdrawTask";
+
+      const number = document.createElement("span");
+      number.className = "withdrawTaskNumber";
+      number.textContent = String(index + 1);
+
+      const text = document.createElement("div");
+      text.className = "withdrawTaskText";
+      text.textContent = task.text || "";
+
+      const copy = document.createElement("button");
+      copy.className = "withdrawCopy";
+      copy.type = "button";
+      copy.setAttribute("aria-label", "Salin tugas Withdraw");
+      copy.title = "Salin";
+      copy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg>';
+      copy.addEventListener("click", async () => {
+        if (typeof window.copyText === "function" && await window.copyText(task.text || "")) {
+          message("Tugas berhasil disalin.");
+        } else {
+          message("Tidak dapat menyalin tugas.", true);
+        }
+      });
+
+      const del = document.createElement("button");
+      del.className = "withdrawDelete";
+      del.type = "button";
+      del.setAttribute("aria-label", "Hapus tugas Withdraw");
+      del.title = "Hapus";
+      del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></svg>';
+      del.addEventListener("click", async () => {
+        try {
+          const archived = { ...task, deletedAt: firebase.database.ServerValue.TIMESTAMP };
+          const updates = {};
+          updates[`${sharedBase}/withdraw/riwayatHapus/${task.id}`] = archived;
+          updates[`${sharedBase}/withdraw/tugas/${task.id}`] = null;
+          await database.ref().update(updates);
+          message("Tugas dipindahkan ke Riwayat Hapus.");
+        } catch (err) {
+          message("Gagal memindahkan tugas: " + err.message, true);
+        }
+      });
+
+      row.append(number, text, copy, del);
+      list.appendChild(row);
+
+      // Kecilkan ukuran teks otomatis agar tetap muat di ruang antara nomor dan tombol.
+      const fitTaskText = () => {
+        if (!text.isConnected) return;
+        text.style.whiteSpace = "nowrap";
+        text.style.fontSize = "20px";
+        let size = 20;
+        while (text.scrollWidth > text.clientWidth && size > 12) {
+          size = Math.max(12, size - 0.5);
+          text.style.fontSize = size + "px";
+        }
+        // Jika masih terlalu panjang pada ukuran minimum, bungkus baris tanpa menimpa tombol.
+        if (text.scrollWidth > text.clientWidth) {
+          text.style.whiteSpace = "normal";
+          text.style.overflowWrap = "anywhere";
+          text.style.fontSize = "12px";
+          row.style.minHeight = "42px";
+          row.style.height = "auto";
+        }
+      };
+      requestAnimationFrame(fitTaskText);
+      if (window.ResizeObserver) {
+        const textResizeObserver = new ResizeObserver(fitTaskText);
+        textResizeObserver.observe(text);
+      }
+    });
+  }
+
+  function renderDeletedWithdrawTasks(data) {
+    const list = $("withdrawHistoryList");
+    if (!list) return;
+    const tasks = Object.entries(data || {}).map(([id, task]) => ({ id, ...task }));
+    tasks.sort((a, b) => Number(b.deletedAt || 0) - Number(a.deletedAt || 0));
+    list.innerHTML = "";
+    if (!tasks.length) {
+      list.innerHTML = '<div class="empty">Belum ada riwayat tugas yang dihapus.</div>';
+      return;
+    }
+
+    tasks.forEach(task => {
+      const item = document.createElement("div");
+      item.className = "withdrawHistoryEntry";
+
+      const title = document.createElement("strong");
+      title.textContent = task.text || "";
+
+      const date = document.createElement("small");
+      if (task.deletedAt) {
+        const deletedDate = new Date(task.deletedAt);
+        date.textContent = deletedDate.toLocaleDateString("id-ID") + "\n" +
+          deletedDate.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      } else {
+        date.textContent = "";
+      }
+
+      const restore = document.createElement("button");
+      restore.className = "withdrawRestore";
+      restore.type = "button";
+      restore.setAttribute("aria-label", "Pulihkan tugas Withdraw");
+      restore.title = "Restore tugas";
+      restore.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v6h6"/><path d="M3.05 8A9 9 0 1 1 3 12"/></svg>';
+      restore.addEventListener("click", async () => {
+        try {
+          const restored = { ...task };
+          delete restored.deletedAt;
+          const updates = {};
+          updates[`${sharedBase}/withdraw/tugas/${task.id}`] = restored;
+          updates[`${sharedBase}/withdraw/riwayatHapus/${task.id}`] = null;
+          await database.ref().update(updates);
+          message("Tugas berhasil dipulihkan ke Tugas Withdraw.");
+        } catch (err) {
+          message("Gagal memulihkan tugas: " + err.message, true);
+        }
+      });
+
+      const deleteHistory = document.createElement("button");
+      deleteHistory.className = "withdrawHistoryDelete";
+      deleteHistory.type = "button";
+      deleteHistory.setAttribute("aria-label", "Hapus riwayat tugas");
+      deleteHistory.title = "Hapus dari riwayat";
+      deleteHistory.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>';
+      deleteHistory.addEventListener("click", async () => {
+        try {
+          await database.ref(`${sharedBase}/withdraw/riwayatHapus/${task.id}`).remove();
+          message("Riwayat tugas berhasil dihapus.");
+        } catch (err) {
+          message("Gagal menghapus riwayat: " + err.message, true);
+        }
+      });
+
+      item.append(title, date, restore, deleteHistory);
+      list.appendChild(item);
+    });
+  }
+
+  if (!requireFirebase()) return;
+
+  withdrawRef.on("value", snap => renderWithdrawTasks(snap.val() || {}),
+    err => message("Gagal memuat tugas: " + err.message, true));
+
+  deletedWithdrawRef.on("value", snap => {
+    const history = snap.val() || {};
+    renderDeletedWithdrawTasks(history);
+    cleanupOldWithdrawHistory(history);
+  }, err => message("Gagal memuat riwayat hapus: " + err.message, true));
+
+  database.ref(".info/connected").on("value", snap => {
+    message(snap.val() === true ? "Terhubung ke Firebase dan sinkron." : "Menghubungkan ke Firebase...");
+  });
+})();
+    });
   </script>
 </body>
 </html>
