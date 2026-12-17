@@ -121,9 +121,11 @@
     const remaining = $("withdrawRemaining");
     if (remaining) remaining.textContent = `Sisa tugas Withdraw: ${tasks.length}`;
     if (!tasks.length) {
+      list.classList.add("isEmpty");
       list.innerHTML = '<div class="empty">Belum ada tugas Withdraw.</div>';
       return;
     }
+    list.classList.remove("isEmpty");
 
     tasks.forEach((task, index) => {
       const row = document.createElement("article");
