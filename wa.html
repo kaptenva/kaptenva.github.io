@@ -1,0 +1,3858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
+<title>Daftar No WA</title>
+<style>
+:root {
+  --page-bg: #f7f8fc;
+  --ink: #111111;
+  --muted: #777d86;
+  --line: #b9bdc3;
+  --blue: #1684e8;
+  --yellow: #f2bd00;
+  --green: #159c55;
+  --card-radius: 17px;
+  --title-size: 25px;
+  --title-weight: 800;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+.page {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 18px 20px 40px;
+}
+.cover-home-row { display: flex; align-items: center; margin: 0 0 26px; }
+.cover-home {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  padding: 0; border: 0; border-radius: 0; background: transparent; color: #4a4a4a;
+}
+.cover-home svg { width: 31px; height: 31px; fill: currentColor; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+h1, .detail-title {
+  margin: 0;
+  color: #4a4a4a;
+  font-size: var(--title-size);
+  line-height: 1.2;
+  font-weight: var(--title-weight);
+  letter-spacing: 0;
+}
+h1 { flex: 1; }
+.add-main {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 15px;
+  background: #287fce;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.add-main span { font-size: 24px; line-height: 1; font-weight: 400; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.brand-card {
+  --accent: #1684e8;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  align-items: center;
+  min-height: 82px;
+  padding: 9px 8px 9px 13px;
+  border-radius: 17px;
+  background: var(--accent);
+  color: #fff;
+}
+.brand-card:nth-child(6n+2) { --accent: #219653; }
+.brand-card:nth-child(6n+3) { --accent: #287fce; }
+.brand-card:nth-child(6n+4) { --accent: #8050c7; }
+.brand-card:nth-child(6n+5) { --accent: #168f91; }
+.brand-card:nth-child(6n) { --accent: #d64d79; }
+.brand-open {
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+.brand-open:focus,
+.brand-open:focus-visible,
+.brand-open:active {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+.brand-name { font-size: 17px; line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; }
+.brand-count { margin-top: 5px; font-size: 12px; font-weight: 600; opacity: .98; }
+.brand-actions { display: flex; flex-direction: column; gap: 5px; }
+.brand-action {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid #fff;
+  border-radius: 9px;
+  background: #ffffff35;
+  color: #fff;
+}
+.brand-action svg {
+  width: 19px; height: 19px; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.empty {
+  grid-column: 1 / -1;
+  padding: 22px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--card-radius);
+  background: #fff;
+  color: var(--muted);
+  text-align: center;
+  font-size: 15px;
+}
+
+.back-wrap { margin: 0 0 38px; }
+.back-button {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: 13px;
+  background: #fff;
+  color: var(--ink);
+}
+.back-button svg {
+  width: 27px; height: 27px; fill: none; stroke: currentColor;
+  stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.detail-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  margin: 0 0 13px;
+  padding: 0 8px;
+  border: 2px solid var(--ink);
+  border-radius: 17px;
+  background: #fff;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.detail-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  width: 100%;
+  margin: 0 0 14px;
+}
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 42px;
+  padding: 5px 8px;
+  border: 1.5px solid #111111;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tool-btn svg {
+  width: 18px; height: 18px; flex: 0 0 auto;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+#claimHistoryButton {
+  flex: 0 0 100px;
+  width: 100px;
+  min-height: 35px;
+  border: 1px solid #087b83;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #159b91, #087b83);
+  color: #fff;
+  font-size: 12px;
+}
+#claimHistoryButton svg { display: none; }
+#claimHistoryButton span { color: #fff; font-size: 12px; font-weight: 700; }
+
+.entries { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; width: 100%; }
+.entry-card {
+  --accent: var(--blue);
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 126px;
+  width: 100%;
+  min-height: 82px;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  border-radius: var(--card-radius);
+  background: #fff;
+}
+.entry-card:nth-child(5n+2) { --accent: var(--yellow); }
+.entry-card:nth-child(5n+3) { --accent: var(--green); }
+.entry-card:nth-child(5n+4) { --accent: #e85b9b; } /* merah muda */
+.entry-card:nth-child(5n) { --accent: #8050c7; } /* ungu */
+.entry-copy {
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+}
+.entry-copy svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; }
+.entry-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 7px 9px;
+  background: #fff;
+}
+.entry-number { color: #303744; font-size: 18px; line-height: 1.15; font-weight: 800; }
+.entry-wa { margin-top: 4px; color: #20242a; font-size: 16px; line-height: 1.2; overflow-wrap: anywhere; }
+.entry-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 6px;
+  border-left: 1px solid #d6d9de;
+}
+.entry-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; }
+.entry-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  border: 1.5px solid #111;
+  border-radius: 9px;
+  background: #fff;
+  color: #111;
+}
+.entry-action svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.entry-action.cs { font-size: 12px; font-weight: 700; }
+.entry-action.cs.active { background: #f2bd00; color: #fff; border-color: #f2bd00; }
+
+.claim-page-card {
+  grid-template-columns: minmax(0, 1fr) 96px;
+}
+.claim-page-card .entry-copy { display: none; }
+.claim-page-card .entry-controls { border-left: 0; }
+.claim-page-card .entry-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.claim-page-card .entry-action { width: 100%; height: 38px; }
+
+.claim-history-card {
+  grid-template-columns: 52px minmax(0, 1fr) 64px;
+  min-height: 58px;
+}
+.claim-history-card .entry-copy { display: none; }
+.claim-history-card::before {
+  content: attr(data-history-order);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: 1;
+  grid-row: 1;
+  margin: -1px 0 -1px -1px;
+  border-radius: 14px 0 0 14px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+.claim-history-card .entry-number { display: none; }
+.claim-history-card .entry-wa { margin: 0; font-size: 21px; font-weight: 800; white-space: nowrap; }
+.claim-history-card .entry-main { grid-column: 2; grid-row: 1; padding: 5px 8px; }
+.claim-history-card .entry-controls {
+  grid-column: 3;
+  grid-row: 1;
+  align-items: center;
+  border-left: 0;
+  padding: 4px;
+}
+.claim-history-card .entry-action.restore { width: 48px; height: 36px; }
+.claim-history-datetime { margin-top: 3px; color: #747a82; font-size: 11px; line-height: 1.15; font-weight: 400; white-space: nowrap; }
+.claim-history-empty {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 20px;
+  border: 2px solid #b9bdc3;
+  border-radius: 18px;
+  background: #fff;
+  color: #666;
+  text-align: center;
+}
+.claim-history-empty .entry-empty-message {
+  padding: 0;
+  color: #666;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 300;
+}
+.entry-empty:not(.claim-history-empty) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) minmax(110px, 30%);
+  align-items: stretch;
+  min-height: 90px;
+  overflow: hidden;
+  border: 2px solid #287fce;
+  border-radius: var(--card-radius);
+  background: #fff;
+  color: #77808c;
+}
+.entry-empty-icon { display: grid; place-items: center; background: #287fce; color: #fff; }
+.entry-empty-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+.entry-empty-message { display: flex; align-items: center; padding: 8px 10px; font-size: 14px; }
+.entry-empty-side { display: flex; align-items: center; justify-content: center; padding: 6px; border-left: 1px dashed #c7cbd1; color: #9aa2ad; font-size: 11px; text-align: center; }
+
+.simple-confirm-backdrop, .modal-backdrop {
+  position: fixed; inset: 0; z-index: 50; display: none;
+  align-items: center; justify-content: center; padding: 18px;
+  background: #0007;
+}
+.simple-confirm-backdrop.show, .modal-backdrop.show { display: flex; }
+.simple-confirm, .modal {
+  width: min(100%, 420px);
+  padding: 18px;
+  border-radius: 16px;
+  background: #fff;
+}
+.simple-confirm-title, .modal h2 { margin: 0 0 16px; font-size: 18px; font-weight: 700; }
+.simple-confirm-actions, .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.simple-confirm-actions button, .modal-actions button {
+  min-height: 38px; padding: 7px 13px; border-radius: 9px; font-weight: 700;
+}
+#simpleConfirmCancel, #cancelModal { background: #e8ebef; color: #222; }
+#simpleConfirmOk, #saveButton { background: #287fce; color: #fff; }
+.modal label { display: block; margin: 11px 0 5px; font-size: 13px; font-weight: 700; }
+.modal input { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid #b9bdc3; border-radius: 9px; }
+.simple-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 80;
+  transform: translateX(-50%); padding: 9px 14px;
+  border-radius: 10px; background: #222; color: #fff; font-size: 13px;
+}
+@media (max-width: 560px) {
+  .page { padding: 18px 12px 30px; }
+  .cover-home-row { margin-bottom: 24px; }
+  .heading { margin-bottom: 20px; gap: 8px; }
+  h1, .detail-title { font-size: 25px; }
+  h1 { line-height: 1.15; }
+  .add-main { min-height: 46px; padding: 7px 9px; font-size: 14px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .brand-card { grid-template-columns: minmax(0,1fr) 34px; min-height: 74px; padding: 7px 6px 7px 10px; border-radius: 17px; }
+  .brand-name { font-size: 15px; }
+  .brand-count { font-size: 11px; margin-top: 4px; }
+  .brand-actions { gap: 4px; }
+  .brand-action { width: 30px; height: 30px; border-radius: 8px; }
+  .brand-action svg { width: 17px; height: 17px; }
+  .back-wrap { margin-bottom: 34px; }
+  .back-button { width: 60px; height: 48px; }
+  .detail-title { height: 48px; min-height: 48px; padding: 0 7px; margin-bottom: 12px; }
+  .detail-tools { gap: 5px; margin-bottom: 12px; }
+  .tool-btn { min-height: 40px; font-size: 12px; padding: 4px 5px; }
+  .entries { gap: 9px; }
+  .entry-card { grid-template-columns: 42px minmax(0,1fr) 112px; min-height: 76px; }
+  .claim-page-card { grid-template-columns: minmax(0,1fr) 92px; }
+  .claim-history-card { grid-template-columns: 48px minmax(0,1fr) 60px; min-height: 58px; }
+  .claim-history-card .entry-wa { font-size: 19px; }
+  .claim-history-card .entry-action.restore { width: 44px; height: 34px; }
+  .claim-history-datetime { font-size: 10px; }
+  .brand-card { min-height: 80px; }
+}
+@media (max-width: 380px) {
+  .page { padding-left: 11px; padding-right: 11px; }
+  .entry-card { grid-template-columns: 38px minmax(0,1fr) 98px; }
+  .claim-page-card { grid-template-columns: minmax(0,1fr) 84px; }
+  .claim-history-card { grid-template-columns: 42px minmax(0,1fr) 54px; }
+  .claim-history-card .entry-wa { font-size: 17px; }
+  .claim-history-card .entry-action.restore { width: 40px; height: 32px; }
+}
+/* Ukuran ringkas untuk halaman detail kartu */
+@media (max-width: 560px) {
+  .back-wrap { margin-bottom: 24px; }
+  .back-button { width: 48px; height: 40px; border-radius: 11px; }
+  .back-button svg { width: 22px; height: 22px; }
+  .detail-title { height: 40px; min-height: 40px; padding: 0 6px; margin-bottom: 10px; font-size: 21px; border-radius: 14px; }
+  .detail-tools { gap: 4px; margin-bottom: 10px; }
+  .tool-btn { height: 40px; min-height: 40px; padding: 4px 5px; gap: 5px; font-size: 13px; border-radius: 10px; }
+  .tool-btn svg { width: 23px; height: 23px; }
+  .entries { gap: 7px; }
+  .entry-card { width: 100%; margin-inline: auto; grid-template-columns: 36px minmax(0,1fr) 160px; min-height: 56px; height: 56px; border-radius: 14px; }
+  .entry-copy svg { width: 19px; height: 19px; }
+  .entry-main { padding: 4px 7px; }
+  .entry-number { font-size: 14px; }
+  .entry-wa { margin-top: 2px; font-size: 12px; }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 0; padding: 3px; }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-actions { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; width: 100%; gap: 2px; }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-action { flex: 0 0 28px; width: 28px; height: 30px; padding: 1px; border-radius: 6px; }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-action svg { width: 18px; height: 18px; }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-action.cs { font-size: 10px; }
+  .claim-page-card { grid-template-columns: minmax(0,1fr) 76px; }
+  .claim-page-card .entry-action { height: 31px; }
+  .claim-history-card { grid-template-columns: 42px minmax(0,1fr) 52px; min-height: 50px; }
+  .claim-history-card .entry-wa { font-size: 16px; }
+  .claim-history-card .entry-action.restore { width: 38px; height: 29px; }
+}
+@media (max-width: 380px) {
+  .entry-card { grid-template-columns: 30px minmax(0,1fr) 154px; }
+  .claim-page-card { grid-template-columns: minmax(0,1fr) 70px; }
+  .claim-history-card { grid-template-columns: 38px minmax(0,1fr) 48px; }
+}
+/* Penyempurnaan kartu: ikon 20px, teks lebih terbaca, dan warna salin seragam */
+@media (max-width: 560px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-action svg { width: 20px; height: 20px; }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-number { font-size: 16px; }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-wa { font-size: 15px; }
+}
+.entry-action.cs.active { background: #f2bd00; color: #111; border-color: #f2bd00; }
+.entry-card .entry-copy { background-color: var(--accent); }
+
+/* Penyesuaian terbaru kartu nomor WA */
+.entry-card .entry-copy {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-right: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.entry-card .entry-controls {
+  border-left: 1.5px solid var(--accent) !important;
+}
+.entry-card .entry-copy {
+  border-right: 1.5px solid var(--accent) !important;
+}
+.entry-card .entry-number {
+  display: inline-block;
+  width: fit-content;
+  min-width: 22px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #e5e7eb;
+  color: #303744;
+}
+.entry-card .entry-wa {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  line-height: 1.2;
+}
+.entry-card:not(.claim-page-card):not(.claim-history-card) .entry-action.cs {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+}
+
+/* Garis pembatas kolom dibuat terpisah dari tepi atas dan bawah kartu */
+.entry-card .entry-controls {
+  position: relative;
+  border-left: 0 !important;
+}
+.entry-card .entry-controls::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 1.5px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.entry-card .entry-copy {
+  position: relative;
+  border-right: 0 !important;
+}
+.entry-card .entry-copy::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 1.5px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+/* Jarak antara garis pemisah dan deretan tombol diperlebar */
+@media (max-width: 560px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding-left: 14px !important;
+  }
+}
+@media (max-width: 380px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding-left: 10px !important;
+  }
+}
+
+/* Samakan ukuran tombol CS dengan tombol ikon lainnya dan atur jarak garis */
+@media (max-width: 560px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding: 3px 8px 3px 10px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-actions {
+    justify-content: flex-start !important;
+    gap: 3px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-action.cs {
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    height: 30px !important;
+    min-width: 28px !important;
+    padding: 1px !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+  }
+}
+@media (max-width: 380px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding-left: 10px !important;
+    padding-right: 8px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-actions {
+    gap: 2px !important;
+  }
+}
+
+/* Koreksi: beri ruang cukup agar tombol CS tidak terpotong/menempel tepi kanan */
+@media (max-width: 560px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) {
+    grid-template-columns: 36px minmax(0, 1fr) 176px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding: 3px 10px 3px 10px !important;
+    min-width: 0;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-actions {
+    width: 100%;
+    justify-content: space-between !important;
+    gap: 2px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-action {
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 30px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls::before {
+    left: 0;
+  }
+}
+@media (max-width: 380px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) {
+    grid-template-columns: 30px minmax(0, 1fr) 166px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding-left: 10px !important;
+    padding-right: 8px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-actions {
+    gap: 1px !important;
+  }
+}
+/* Sesuaikan sedikit jarak tombol CS ke bingkai kanan */
+@media (max-width: 560px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding-right: 5px !important;
+  }
+}
+@media (max-width: 380px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding-right: 4px !important;
+  }
+}
+
+/* Jarak tombol CS ke tepi kanan kartu: 2px */
+@media (max-width: 560px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding-right: 5px !important;
+  }
+}
+
+
+/* Final adjustment: CS 5px from the right edge and tighter button spacing */
+@media (max-width: 560px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding-right: 5px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-actions {
+    justify-content: flex-end !important;
+    gap: 1px !important;
+  }
+}
+@media (max-width: 380px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding-right: 5px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-actions {
+    gap: 1px !important;
+  }
+}
+
+
+/* Penyesuaian akhir: CS tetap di posisi semula, jarak tombol 2px,
+   dan garis pemisah berjarak 10px dari tombol Edit. */
+@media (max-width: 560px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding-right: 5px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-actions {
+    justify-content: flex-end !important;
+    gap: 2px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls::before {
+    left: 36px !important;
+  }
+}
+@media (max-width: 380px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding-right: 5px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-actions {
+    justify-content: flex-end !important;
+    gap: 2px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls::before {
+    left: 36px !important;
+  }
+}
+
+
+/* Posisi akhir garis pemisah: 10px di kiri tombol Edit.
+   Posisi deretan tombol dan tombol CS tidak diubah. */
+@media (max-width: 560px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls {
+    padding-right: 5px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-actions {
+    justify-content: flex-end !important;
+    gap: 2px !important;
+  }
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls::before {
+    left: 10px !important;
+  }
+}
+@media (max-width: 380px) {
+  .entry-card:not(.claim-page-card):not(.claim-history-card) .entry-controls::before {
+    left: 10px !important;
+  }
+}
+
+
+
+/* Tampilan ringkas khusus saat menambah atau mengedit KARTU WA.
+   Hanya CSS tampilan; JavaScript dan fungsi asli tidak diubah. */
+.modal:has(#cardFields:not([hidden])) {
+  width: min(100%, 390px);
+  padding: 16px;
+  border-radius: 16px;
+}
+.modal:has(#cardFields:not([hidden])) .modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0 0 12px;
+}
+.modal:has(#cardFields:not([hidden])) .modal-title {
+  display: block;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.modal:has(#cardFields:not([hidden])) .plus-circle,
+.modal:has(#cardFields:not([hidden])) .close {
+  display: none !important;
+}
+.modal:has(#cardFields:not([hidden])) .modal label {
+  margin: 9px 0 4px;
+  font-size: 13px;
+}
+.modal:has(#cardFields:not([hidden])) input {
+  min-height: 38px;
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+.modal:has(#cardFields:not([hidden])) .modal-actions {
+  margin-top: 12px;
+  gap: 7px;
+}
+.modal:has(#cardFields:not([hidden])) .modal-actions button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+
+/* Form tambah/edit: header biru penuh, judul putih di tengah */
+.modal {
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #287fce;
+  border-radius: 20px;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  margin: 0;
+  padding: 10px 14px;
+  background: #287fce;
+}
+.modal-title {
+  display: block;
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 600;
+  text-align: center;
+}
+.modal-title .plus-circle,
+.modal-head .close {
+  display: none !important;
+}
+#cardFields, #entryFields {
+  padding: 12px 16px 0;
+}
+.modal label {
+  margin: 9px 0 5px;
+}
+.modal input {
+  min-height: 40px;
+}
+.modal-actions {
+  margin: 0;
+  padding: 10px 16px 16px;
+  gap: 8px;
+}
+.claim-remaining {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  width: fit-content;
+  min-height: 27px;
+  margin: -2px 0 2px;
+  padding: 3px 9px;
+  border: 1px solid #b9bdc3;
+  border-radius: 999px;
+  background: #e1e3e6;
+  color: #111;
+  font-size: 12px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.claim-remaining strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+.entry-empty.claim-empty {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 150px;
+  padding: 18px;
+  border: 2px solid var(--ink);
+  border-radius: var(--card-radius);
+  background: #fff;
+  color: #777d86;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 300;
+}
+
+
+/* Tombol Riwayat Klaim disembunyikan sesuai permintaan */
+#claimHistoryButton {
+  display: none !important;
+}
+
+
+/* Bingkai luar untuk menampung seluruh kartu tugas Klaim */
+.entries.claim-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  width: 100%;
+  padding: 10px;
+  border: 2px solid var(--ink);
+  border-radius: var(--card-radius);
+  background: #fff;
+}
+
+
+/* Penyelarasan visual panel Klaim yang telah disepakati */
+.entries.claim-list {
+  background: #e5e5e5;
+}
+.entries.claim-list .entry-card.claim-page-card {
+  border-color: #111;
+}
+.entries.claim-list .claim-page-card .entry-controls {
+  border-left-color: #111;
+}
+/* Warna pastel khusus tombol Salin dan Hapus pada kartu Klaim */
+.entries.claim-list .claim-page-card .entry-action.claim-copy {
+  background: #DDF2DF;
+}
+.entries.claim-list .claim-page-card .entry-action.delete-copy {
+  background: #F8DEDE;
+}
+
+
+/* Penyesuaian khusus panel Klaim */
+.entries.claim-list .claim-page-card .entry-controls {
+  border-left: 1px solid #111 !important;
+}
+/* Animasi sentuh tombol: kecil saat ditekan lalu kembali */
+button, .entry-action {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button:active, .entry-action:active {
+  transform: scale(0.94);
+  transition: transform 90ms ease-out;
+}
+button, .entry-action {
+  transition: transform 120ms ease-out;
+}
+
+
+/* Semua garis pembatas vertikal pada kartu Klaim disamakan menjadi hitam */
+.entries.claim-list .claim-page-card .entry-controls,
+.entries.claim-list .claim-page-card .entry-controls::before,
+.entries.claim-list .claim-page-card .entry-divider,
+.entries.claim-list .claim-page-card .entry-separator {
+  border-left-color: #111 !important;
+  background-color: #111 !important;
+}
+.entries.claim-list .claim-page-card .entry-controls {
+  border-left: 1px solid #111 !important;
+}
+
+
+/* Pastikan area tombol Klaim tidak memiliki latar hitam */
+.entries.claim-list .claim-page-card .entry-controls {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.entries.claim-list .claim-page-card .entry-action.claim-copy {
+  background: #DDF2DF !important;
+}
+.entries.claim-list .claim-page-card .entry-action.delete-copy {
+  background: #F8DEDE !important;
+}
+
+
+/* Garis pemisah Klaim: tipis dan melayang di tengah kartu */
+.entries.claim-list .claim-page-card .entry-controls {
+  border-left: 0 !important;
+}
+.entries.claim-list .claim-page-card .entry-controls::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 1px !important;
+  min-width: 1px !important;
+  background: #111 !important;
+  border: 0 !important;
+}
+
+
+/* Pilihan tambah satu atau banyak nomor WA */
+.entry-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  padding: 12px 16px 0;
+}
+.entry-mode-option {
+  min-height: 42px;
+  border: 2px solid #111;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.entry-mode-option.active {
+  border-color: #287fce;
+  background: #dceeff;
+  color: #111;
+}
+#bulkEntryFields {
+  padding: 0 16px;
+}
+#bulkWaInput {
+  display: block;
+  width: 100%;
+  min-height: 112px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #bdbdbd;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+
+
+/* Perapian form Tambah Nomor WA: satu garis kiri-kanan untuk semua elemen */
+#entryFields {
+  padding: 16px 20px 0 !important;
+}
+#entryFields .entry-mode-switch {
+  padding: 0 !important;
+  gap: 8px !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+#entryFields .entry-mode-option {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#entryFields #singleEntryFields,
+#entryFields #bulkEntryFields,
+#entryFields #entryOrderFields {
+  padding: 0 !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+#entryFields label {
+  display: block;
+  margin: 12px 0 6px !important;
+}
+#entryFields input,
+#entryFields textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+#entryFields #bulkWaInput {
+  min-height: 112px;
+}
+#form:has(#entryFields:not([hidden])) .modal-actions {
+  padding: 12px 20px 18px !important;
+  margin: 0 !important;
+  gap: 8px !important;
+}
+#form:has(#entryFields:not([hidden])) .modal-actions button {
+  min-height: 42px;
+  box-sizing: border-box;
+}
+
+
+/* Tampilan khusus panel Arsip: tanpa kolom toolbar dan tanpa blok warna kiri */
+.archive-page-card {
+  grid-template-columns: minmax(0, 1fr) 100px !important;
+  background: #fff !important;
+}
+.archive-page-card .entry-copy { display: none !important; }
+.archive-page-card .entry-main { grid-column: 1; background: #fff; }
+.archive-page-card .entry-controls {
+  grid-column: 2;
+  border-left: 0 !important;
+  padding: 5px 6px;
+  align-items: center;
+  position: relative;
+}
+.archive-page-card .entry-controls::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 2px;
+  background: var(--accent);
+}
+.archive-page-card .entry-actions { flex-wrap: nowrap; gap: 5px; }
+.archive-page-card .entry-action { width: 38px; height: 38px; }
+@media (max-width: 560px) {
+  .archive-page-card { grid-template-columns: minmax(0, 1fr) 104px !important; }
+  .archive-page-card .entry-controls { padding: 3px 4px; }
+  .archive-page-card .entry-actions { gap: 4px; }
+  .archive-page-card .entry-action { flex: 0 0 36px; width: 36px; height: 36px; }
+}
+
+
+/* Perbaikan layout kartu Arsip: isi dan tombol tetap sejajar, tidak terpotong */
+.archive-page-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 112px !important;
+  grid-template-rows: minmax(72px, auto) !important;
+  grid-template-areas: "main controls" !important;
+  align-items: stretch !important;
+  height: auto !important;
+  min-height: 72px !important;
+  overflow: hidden !important;
+}
+.archive-page-card .entry-copy { display: none !important; }
+.archive-page-card .entry-main {
+  grid-area: main !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  padding: 7px 10px !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+.archive-page-card .entry-number { display: block !important; }
+.archive-page-card .entry-wa {
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: 18px !important;
+}
+.archive-page-card .entry-controls {
+  grid-area: controls !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  padding: 5px 6px !important;
+  border-left: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+.archive-page-card .entry-controls::before {
+  left: 0 !important;
+  top: 12% !important;
+  bottom: 12% !important;
+  width: 2px !important;
+  background: var(--accent) !important;
+}
+.archive-page-card .entry-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  width: 100% !important;
+}
+.archive-page-card .entry-action {
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+}
+@media (max-width: 560px) {
+  .archive-page-card {
+    grid-template-columns: minmax(0, 1fr) 104px !important;
+    min-height: 72px !important;
+  }
+  .archive-page-card .entry-main { padding: 6px 8px !important; }
+  .archive-page-card .entry-wa { font-size: 16px !important; }
+  .archive-page-card .entry-controls { padding: 4px !important; }
+  .archive-page-card .entry-actions { gap: 4px !important; }
+  .archive-page-card .entry-action {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
+
+
+/* Final layout Arsip: gunakan flex agar kolom nomor luas dan tombol menempel kanan */
+.archive-page-card {
+  display: flex !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-height: 76px !important;
+  height: auto !important;
+  background: #fff !important;
+  overflow: hidden !important;
+}
+.archive-page-card > .entry-copy { display: none !important; }
+.archive-page-card > .entry-main {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  grid-area: auto !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  padding: 7px 10px !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+.archive-page-card > .entry-main .entry-wa {
+  width: 100% !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+  overflow-wrap: normal !important;
+  font-size: 18px !important;
+}
+.archive-page-card > .entry-controls {
+  position: relative !important;
+  display: flex !important;
+  flex: 0 0 104px !important;
+  width: 104px !important;
+  min-width: 104px !important;
+  box-sizing: border-box !important;
+  grid-area: auto !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 5px 4px !important;
+  border: 0 !important;
+  background: #fff !important;
+}
+.archive-page-card > .entry-controls::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 12% !important;
+  bottom: 12% !important;
+  width: 2px !important;
+  background: var(--accent) !important;
+}
+.archive-page-card .entry-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  width: 100% !important;
+}
+.archive-page-card .entry-action {
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+@media (max-width: 380px) {
+  .archive-page-card > .entry-controls {
+    flex-basis: 94px !important;
+    width: 94px !important;
+    min-width: 94px !important;
+  }
+  .archive-page-card .entry-action {
+    flex-basis: 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+}
+
+
+/* Kartu Arsip lebih pendek dan ringkas */
+.archive-page-card {
+  min-height: 68px !important;
+}
+.archive-page-card > .entry-main {
+  padding: 4px 9px !important;
+}
+.archive-page-card > .entry-main .entry-number {
+  font-size: 16px !important;
+  line-height: 1.05 !important;
+}
+.archive-page-card > .entry-main .entry-wa {
+  margin-top: 2px !important;
+  font-size: 16px !important;
+  line-height: 1.1 !important;
+}
+.archive-page-card > .entry-controls {
+  padding: 3px 4px !important;
+}
+.archive-page-card .entry-action {
+  flex-basis: 32px !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+.archive-page-card .entry-action svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+@media (max-width: 380px) {
+  .archive-page-card {
+    min-height: 64px !important;
+  }
+  .archive-page-card > .entry-main {
+    padding: 3px 8px !important;
+  }
+  .archive-page-card .entry-action {
+    flex-basis: 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
+
+
+/* Arsip: kartu lebih pendek, proporsinya mendekati kartu panel Klaim */
+.archive-page-card {
+  min-height: 82px !important;
+  height: 82px !important;
+  max-height: 82px !important;
+  align-items: stretch !important;
+}
+.archive-page-card > .entry-main {
+  padding: 5px 9px !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+.archive-page-card .entry-number {
+  font-size: 16px !important;
+  line-height: 1.05 !important;
+}
+.archive-page-card .entry-wa {
+  margin-top: 3px !important;
+  font-size: 16px !important;
+  line-height: 1.1 !important;
+}
+.archive-page-card > .entry-controls {
+  padding: 3px 4px !important;
+}
+.archive-page-card .entry-action {
+  width: 32px !important;
+  height: 32px !important;
+  flex-basis: 32px !important;
+}
+.archive-page-card .entry-actions { gap: 4px !important; }
+
+
+/* Panel Arsip: kartu pendek mengikuti sketsa terbaru */
+.archive-page-card {
+  display: flex !important;
+  align-items: stretch !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  max-height: 56px !important;
+  overflow: hidden !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-sizing: border-box !important;
+}
+.archive-page-card > .entry-copy {
+  display: none !important;
+}
+.archive-page-card > .entry-main {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 4px 10px !important;
+  overflow: hidden !important;
+  background: #fff !important;
+}
+.archive-page-card .entry-number {
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  margin: 0 !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  text-align: center !important;
+}
+.archive-page-card .entry-wa {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  font-size: 16px !important;
+  line-height: 1.1 !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  overflow-wrap: normal !important;
+}
+.archive-page-card > .entry-controls {
+  position: relative !important;
+  display: flex !important;
+  flex: 0 0 150px !important;
+  width: 150px !important;
+  min-width: 150px !important;
+  max-width: 150px !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  padding: 4px 8px 4px 10px !important;
+  border: 0 !important;
+  background: #fff !important;
+  box-sizing: border-box !important;
+}
+.archive-page-card > .entry-controls::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 10% !important;
+  bottom: 10% !important;
+  width: 2px !important;
+  background: var(--accent) !important;
+}
+.archive-page-card .entry-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 5px !important;
+  width: auto !important;
+}
+.archive-page-card .entry-action {
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 3px !important;
+  border-radius: 8px !important;
+}
+.archive-page-card .entry-action svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+@media (max-width: 380px) {
+  .archive-page-card > .entry-controls {
+    flex-basis: 126px !important;
+    width: 126px !important;
+    min-width: 126px !important;
+    max-width: 126px !important;
+    padding-right: 6px !important;
+  }
+  .archive-page-card > .entry-main {
+    gap: 7px !important;
+    padding-left: 8px !important;
+  }
+}
+
+
+/* Samakan tinggi kartu Arsip dengan kartu tugas pada panel Klaim */
+.archive-page-card {
+  height: 76px !important;
+  min-height: 76px !important;
+  max-height: 76px !important;
+}
+@media (max-width: 560px) {
+  .archive-page-card {
+    height: 76px !important;
+    min-height: 76px !important;
+    max-height: 76px !important;
+  }
+}
+@media (max-width: 380px) {
+  .archive-page-card {
+    height: 76px !important;
+    min-height: 76px !important;
+    max-height: 76px !important;
+  }
+}
+
+
+/* Koreksi akhir: tinggi kartu Arsip disamakan dengan kartu Klaim versi ringkas */
+.archive-page-card {
+  height: 56px !important;
+  min-height: 56px !important;
+  max-height: 56px !important;
+}
+@media (max-width: 560px) {
+  .archive-page-card {
+    height: 56px !important;
+    min-height: 56px !important;
+    max-height: 56px !important;
+  }
+}
+@media (max-width: 380px) {
+  .archive-page-card {
+    height: 56px !important;
+    min-height: 56px !important;
+    max-height: 56px !important;
+  }
+}
+
+
+
+/* Garis pemisah Arsip didekatkan ke tombol Pulihkan */
+.archive-page-card > .entry-controls::before {
+  left: 105px !important;
+}
+@media (max-width: 380px) {
+  .archive-page-card > .entry-controls::before {
+    left: 80px !important;
+  }
+}
+
+
+/* Posisi akhir garis pemisah: dekat dengan tombol Pulihkan */
+.archive-page-card > .entry-controls::before {
+  left: calc(100% - 92px) !important;
+}
+@media (max-width: 380px) {
+  .archive-page-card > .entry-controls::before {
+    left: calc(100% - 92px) !important;
+  }
+}
+
+
+
+/* Garis pemisah Arsip berada di sisi kiri tombol Pulihkan */
+.archive-page-card {
+  position: relative !important;
+}
+.archive-page-card > .entry-controls {
+  position: static !important;
+}
+.archive-page-card > .entry-controls::before {
+  left: auto !important;
+  right: 124px !important;
+  top: 10% !important;
+  bottom: 10% !important;
+  width: 2px !important;
+}
+
+
+/* Perbaikan sumber garis Arsip:
+   matikan garis lama dan gambar garis baru langsung pada kartu,
+   10px di sebelah kiri tombol Pulihkan. */
+.archive-page-card > .entry-copy::after,
+.archive-page-card > .entry-controls::before {
+  display: none !important;
+  content: none !important;
+}
+.archive-page-card {
+  position: relative !important;
+}
+.archive-page-card::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  right: 124px !important;
+  top: 10% !important;
+  bottom: 10% !important;
+  width: 2px !important;
+  background: var(--accent) !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+}
+
+
+
+/* Tampilan final halaman Arsip: bingkai abu-abu, scroll, dan 10 kartu terlihat */
+.entries.archive-list {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-auto-rows: 56px !important;
+  gap: 5px !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 616px !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  padding: 8px !important;
+  border: 2px solid #111 !important;
+  border-radius: 24px !important;
+  background: #e4e4e4 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #888 #ededed;
+}
+.entries.archive-list::-webkit-scrollbar { width: 6px; }
+.entries.archive-list::-webkit-scrollbar-track { background: #ededed; border-radius: 8px; }
+.entries.archive-list::-webkit-scrollbar-thumb { background: #888; border-radius: 8px; }
+.entries.archive-list .archive-page-card {
+  height: 56px !important;
+  min-height: 56px !important;
+  max-height: 56px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+.entries.archive-list .archive-page-card > .entry-main {
+  min-height: 0 !important;
+  height: 100% !important;
+}
+.entries.archive-list .archive-page-card > .entry-controls {
+  min-height: 0 !important;
+  height: 100% !important;
+}
+.entries.archive-list .archive-page-card .entry-actions {
+  gap: 2px !important;
+}
+.entries.archive-list .archive-page-card .entry-action {
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border: 2px solid #111 !important;
+  border-radius: 11px !important;
+  color: #111 !important;
+}
+.entries.archive-list .archive-page-card .entry-action.restore {
+  background: #bdf0c5 !important;
+}
+.entries.archive-list .archive-page-card .entry-action.archive-delete {
+  background: #f5c4c4 !important;
+}
+/* Garis berada 3px di kiri tombol Pulihkan; jarak tombol Pulihkan-Hapus 2px. */
+.entries.archive-list .archive-page-card::after {
+  right: 116px !important;
+  top: 10% !important;
+  bottom: 10% !important;
+}
+@media (max-width: 380px) {
+  .entries.archive-list {
+    max-height: 616px !important;
+    padding: 8px !important;
+    gap: 5px !important;
+  }
+  .entries.archive-list .archive-page-card .entry-actions { gap: 2px !important; }
+}
+
+
+/* Koreksi final Arsip: nonaktifkan seluruh garis lama pada kolom kontrol.
+   Garis baru berada 3px di kiri tombol Pulihkan. */
+.archive-page-card > .entry-controls::before {
+  content: none !important;
+  display: none !important;
+}
+.archive-page-card::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  right: 145px !important;
+  left: auto !important;
+  top: 10% !important;
+  bottom: 10% !important;
+  width: 2px !important;
+  background: var(--accent) !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+}
+
+
+/* Posisi final garis Arsip: garis berada 3px sebelum tombol Pulihkan.
+   Tombol Pulihkan dan Hapus tetap berjarak 2px. */
+.entries.archive-list .archive-page-card::after {
+  content: none !important;
+  display: none !important;
+}
+.entries.archive-list .archive-page-card > .entry-controls {
+  position: relative !important;
+  padding: 4px !important;
+}
+.entries.archive-list .archive-page-card > .entry-controls::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: auto !important;
+  right: 81px !important;
+  top: 10% !important;
+  bottom: 10% !important;
+  width: 2px !important;
+  background: var(--accent) !important;
+  pointer-events: none !important;
+}
+.entries.archive-list .archive-page-card .entry-actions {
+  width: 100% !important;
+  justify-content: flex-end !important;
+  gap: 2px !important;
+}
+
+
+/* Arsip kosong: bingkai luar abu-abu dan bingkai dalam putih,
+   mengikuti tampilan kosong halaman Klaim. Hanya berlaku saat tidak ada kartu. */
+.entries.archive-list.archive-empty {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 10px !important;
+  border: 2px solid #111 !important;
+  border-radius: 24px !important;
+  background: #e5e5e5 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+.entries.archive-list.archive-empty .archive-empty-state {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 150px !important;
+  margin: 0 !important;
+  padding: 18px !important;
+  border: 2px solid #111 !important;
+  border-radius: 22px !important;
+  background: #fff !important;
+  color: #858585 !important;
+  text-align: center !important;
+  font-size: 17px !important;
+  line-height: 1.35 !important;
+  font-weight: 300 !important;
+  box-sizing: border-box !important;
+}
+
+
+/* Arsip diseragamkan dengan bingkai dan bentuk kartu halaman Klaim.
+   Perbedaan yang dipertahankan hanya tombol Pulihkan dan Hapus. */
+.entries.archive-list:not(.archive-empty) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-auto-rows: auto !important;
+  gap: 5px !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 616px !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  padding: 10px !important;
+  border: 2px solid #111 !important;
+  border-radius: 24px !important;
+  background: #e5e5e5 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #888 #ededed;
+}
+.entries.archive-list:not(.archive-empty)::-webkit-scrollbar { width: 6px; }
+.entries.archive-list:not(.archive-empty)::-webkit-scrollbar-track { background: #ededed; border-radius: 8px; }
+.entries.archive-list:not(.archive-empty)::-webkit-scrollbar-thumb { background: #888; border-radius: 8px; }
+
+.entries.archive-list .archive-page-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 126px !important;
+  grid-template-rows: minmax(96px, auto) !important;
+  grid-template-areas: "main controls" !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 96px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  border: 2px solid #111 !important;
+  border-radius: 22px !important;
+  background: #fff !important;
+}
+.entries.archive-list .archive-page-card .entry-copy { display: none !important; }
+.entries.archive-list .archive-page-card > .entry-main {
+  grid-area: main !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 7px 10px !important;
+  background: #fff !important;
+  overflow: hidden !important;
+}
+.entries.archive-list .archive-page-card .entry-number {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 34px !important;
+  width: auto !important;
+  height: 24px !important;
+  margin: 0 0 3px 0 !important;
+  padding: 1px 7px !important;
+  border-radius: 8px !important;
+  background: #e5e7eb !important;
+  color: #303744 !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+}
+.entries.archive-list .archive-page-card .entry-wa {
+  display: block !important;
+  margin: 0 !important;
+  color: #20242a !important;
+  font-size: 18px !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  overflow-wrap: anywhere !important;
+}
+.entries.archive-list .archive-page-card > .entry-controls {
+  grid-area: controls !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 6px 7px 6px 9px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.entries.archive-list .archive-page-card > .entry-controls::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: auto !important;
+  top: 12px !important;
+  bottom: 12px !important;
+  width: 1px !important;
+  background: #111 !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+.entries.archive-list .archive-page-card .entry-actions {
+  display: grid !important;
+  grid-template-columns: 48px 48px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: 2px !important;
+  width: auto !important;
+}
+.entries.archive-list .archive-page-card .entry-action {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  border: 2px solid #111 !important;
+  border-radius: 14px !important;
+  color: #111 !important;
+}
+.entries.archive-list .archive-page-card .entry-action.restore {
+  background: #DDF2DF !important;
+}
+.entries.archive-list .archive-page-card .entry-action.archive-delete {
+  background: #F8DEDE !important;
+}
+.entries.archive-list .archive-page-card .entry-action svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* Pada layar sempit, pertahankan susunan tombol dan ruang nomor. */
+@media (max-width: 380px) {
+  .entries.archive-list .archive-page-card {
+    grid-template-columns: minmax(0, 1fr) 112px !important;
+  }
+  .entries.archive-list .archive-page-card .entry-actions {
+    grid-template-columns: 43px 43px !important;
+    gap: 2px !important;
+  }
+  .entries.archive-list .archive-page-card .entry-action {
+    flex-basis: 43px !important;
+    width: 43px !important;
+    min-width: 43px !important;
+    height: 43px !important;
+    min-height: 43px !important;
+  }
+}
+
+
+/* Koreksi ukuran Arsip: samakan ukuran kartu, nomor, teks dan tombol
+   dengan kartu Klaim pada tampilan ponsel. */
+.entries.archive-list:not(.archive-empty) {
+  gap: 5px !important;
+  padding: 10px !important;
+}
+.entries.archive-list .archive-page-card {
+  grid-template-columns: minmax(0, 1fr) 76px !important;
+  grid-template-rows: 56px !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  max-height: 56px !important;
+  border-radius: 18px !important;
+}
+.entries.archive-list .archive-page-card > .entry-main {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  padding: 5px 8px !important;
+}
+.entries.archive-list .archive-page-card .entry-number {
+  display: inline-flex !important;
+  flex: 0 0 22px !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  padding: 0 3px !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+}
+.entries.archive-list .archive-page-card .entry-wa {
+  display: block !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.entries.archive-list .archive-page-card > .entry-controls {
+  padding: 3px 4px !important;
+}
+.entries.archive-list .archive-page-card > .entry-controls::before {
+  top: 12px !important;
+  bottom: 12px !important;
+  width: 1px !important;
+}
+.entries.archive-list .archive-page-card .entry-actions {
+  grid-template-columns: 31px 31px !important;
+  gap: 2px !important;
+}
+.entries.archive-list .archive-page-card .entry-action {
+  flex: 0 0 31px !important;
+  width: 31px !important;
+  min-width: 31px !important;
+  height: 31px !important;
+  min-height: 31px !important;
+  border-radius: 9px !important;
+  padding: 1px !important;
+}
+.entries.archive-list .archive-page-card .entry-action svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Pada ponsel sangat sempit, ikuti lebar kontrol Klaim versi ringkas. */
+@media (max-width: 380px) {
+  .entries.archive-list .archive-page-card {
+    grid-template-columns: minmax(0, 1fr) 70px !important;
+  }
+  .entries.archive-list .archive-page-card .entry-actions {
+    grid-template-columns: 28px 28px !important;
+    gap: 2px !important;
+  }
+  .entries.archive-list .archive-page-card .entry-action {
+    flex-basis: 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+  }
+}
+
+
+/* Struktur isi kartu Arsip disamakan dengan kartu Klaim:
+   nomor urut di atas, nomor WA di bawah, dengan ukuran huruf yang sama. */
+.entries.archive-list .archive-page-card > .entry-main {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  padding: 4px 8px !important;
+}
+.entries.archive-list .archive-page-card .entry-number {
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  width: fit-content !important;
+  min-width: 22px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 1px 5px !important;
+  border-radius: 5px !important;
+  background: #e5e7eb !important;
+  color: #303744 !important;
+  font-size: 14px !important;
+  line-height: 1.15 !important;
+  font-weight: 800 !important;
+}
+.entries.archive-list .archive-page-card .entry-wa {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 2px 0 0 !important;
+  color: #20242a !important;
+  font-size: 17px !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+
+/* Kolom jumlah Arsip memakai bentuk dan ukuran badge Sisa Tugas Klaim. */
+.archive-count-badge {
+  display: inline-flex;
+  margin: -2px 0 2px;
+  border-radius: 999px;
+}
+.archive-count-badge[hidden] {
+  display: none !important;
+}
+
+/* Radius bingkai Arsip disamakan dengan bingkai luar Klaim. */
+.entries.archive-list:not(.archive-empty),
+.entries.archive-list.archive-empty {
+  border-radius: 24px !important;
+}
+
+
+/* Tampilan halaman Withdraw mengikuti panel Klaim; khusus halaman Withdraw. */
+.withdraw-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;width:100%}
+.withdraw-toolbar[hidden]{display:none!important}
+.withdraw-toolbar .claim-remaining{margin:0;background:#e1e3e6}
+#withdrawHistoryButton{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:fit-content;min-width:0;min-height:27px;padding:3px 9px;border:2px solid #111;border-radius:999px;background:#F8DEDE;color:#111;font-size:12px;line-height:1.15;font-weight:700}
+.entries.withdraw-list{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;width:100%;padding:10px;border:2px solid #111;border-radius:24px;background:#e5e5e5}
+.entries.withdraw-list .withdraw-page-card{display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:stretch;min-height:64px;height:64px;border:2px solid #111;border-radius:15px;background:#fff;overflow:hidden}
+.entries.withdraw-list .withdraw-page-card .entry-copy{display:none}
+.entries.withdraw-list .withdraw-page-card .entry-main{display:flex;flex-direction:row;align-items:center;gap:9px;min-width:0;padding:5px 9px;background:#fff}
+.entries.withdraw-list .withdraw-page-card .entry-number{flex:0 0 32px;width:32px;margin:0;text-align:center;font-size:16px}
+.entries.withdraw-list .withdraw-page-card .entry-wa{flex:1;min-width:0;margin:0;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entries.withdraw-list .withdraw-page-card .entry-controls{position:relative;display:flex;align-items:center;justify-content:center;padding:4px;border:0;background:#fff}
+.entries.withdraw-list .withdraw-page-card .entry-controls::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:1px;background:#111}
+.entries.withdraw-list .withdraw-page-card .entry-actions{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;flex-wrap:nowrap}
+.entries.withdraw-list .withdraw-page-card .entry-action{flex:0 0 36px;width:36px;height:36px;border:1.5px solid #111;border-radius:9px}
+.entries.withdraw-list .withdraw-page-card .withdraw-copy{background:#DDF2DF}
+.entries.withdraw-list .withdraw-page-card .withdraw-delete{background:#F8DEDE}
+.entries.withdraw-list .withdraw-history-card{grid-template-columns:minmax(0,1fr);min-height:58px;height:58px;border-color:#111;background:#fff}
+.entries.withdraw-list .withdraw-history-card .entry-copy,.entries.withdraw-list .withdraw-history-card .entry-controls{display:none}
+.entries.withdraw-list .withdraw-history-card .entry-main{display:flex;flex-direction:row;align-items:center;gap:10px;padding:5px 10px}
+.entries.withdraw-list .withdraw-history-card .entry-wa{margin:0;font-size:16px;font-weight:700}
+.entry-empty.withdraw-empty-state{display:flex;grid-column:1/-1;align-items:center;justify-content:center;min-height:130px;padding:18px;border:2px solid #111;border-radius:16px;background:#fff;color:#777d86;text-align:center;font-size:15px}
+@media(max-width:560px){.withdraw-toolbar{margin-bottom:10px}#withdrawHistoryButton{min-width:0;min-height:27px;padding:3px 9px}.entries.withdraw-list{padding:9px;gap:8px}.entries.withdraw-list .withdraw-page-card{grid-template-columns:minmax(0,1fr) 104px;height:64px;min-height:64px}.entries.withdraw-list .withdraw-page-card .entry-number{flex-basis:32px;width:32px}.entries.withdraw-list .withdraw-page-card .entry-wa{font-size:16px}.entries.withdraw-list .withdraw-page-card .entry-action{flex-basis:34px;width:34px;height:34px}}
+@media(max-width:380px){.entries.withdraw-list .withdraw-page-card{grid-template-columns:minmax(0,1fr) 94px}.entries.withdraw-list .withdraw-page-card .entry-actions{gap:4px}.entries.withdraw-list .withdraw-page-card .entry-action{flex-basis:32px;width:32px;height:32px}}
+
+
+/* Withdraw: garis pemisah didekatkan ke tombol Salin dan Hapus. */
+.entries.withdraw-list .withdraw-page-card .entry-controls{
+  justify-content:flex-start;
+  padding:4px 3px 4px 7px;
+}
+.entries.withdraw-list .withdraw-page-card .entry-actions{
+  justify-content:flex-start;
+  width:auto;
+  gap:6px;
+}
+@media(max-width:560px){
+  .entries.withdraw-list .withdraw-page-card .entry-controls{padding:4px 2px 4px 6px}
+  .entries.withdraw-list .withdraw-page-card .entry-actions{gap:4px}
+}
+
+
+/* Patokan final Withdraw: susunan teks dan tombol mengikuti halaman Klaim. */
+.entries.withdraw-list {
+  background: #e5e5e5 !important;
+  border-color: #111 !important;
+  border-radius: var(--card-radius) !important;
+}
+.entries.withdraw-list .withdraw-page-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 120px !important;
+  align-items: stretch !important;
+  min-height: 76px !important;
+  height: auto !important;
+  border: 2px solid #111 !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  overflow: hidden !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-copy { display: none !important; }
+.entries.withdraw-list .withdraw-page-card .entry-main {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  min-width: 0 !important;
+  padding: 7px 9px !important;
+  background: #fff !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-number {
+  display: inline-block !important;
+  flex: initial !important;
+  width: fit-content !important;
+  min-width: 22px !important;
+  margin: 0 !important;
+  padding: 1px 5px !important;
+  text-align: center !important;
+  font-size: 18px !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-wa {
+  display: block !important;
+  flex: initial !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-top: 4px !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-controls {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  padding: 6px !important;
+  border: 0 !important;
+  border-left: 1px solid #111 !important;
+  background: #fff !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-controls::before { display: none !important; }
+.entries.withdraw-list .withdraw-page-card .entry-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  width: 100% !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-action {
+  width: 100% !important;
+  height: 38px !important;
+  min-width: 0 !important;
+  flex: initial !important;
+  border: 1.5px solid #111 !important;
+  border-radius: 9px !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-action.withdraw-copy { background: #DDF2DF !important; }
+.entries.withdraw-list .withdraw-page-card .entry-action.withdraw-delete { background: #F8DEDE !important; }
+@media (max-width: 560px) {
+  .entries.withdraw-list { gap: 7px !important; padding: 9px !important; }
+  .entries.withdraw-list .withdraw-page-card {
+    grid-template-columns: minmax(0, 1fr) 76px !important;
+    min-height: 76px !important;
+    height: auto !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-main { padding: 6px 8px !important; }
+  .entries.withdraw-list .withdraw-page-card .entry-number { font-size: 16px !important; }
+  .entries.withdraw-list .withdraw-page-card .entry-wa { font-size: 15px !important; }
+  .entries.withdraw-list .withdraw-page-card .entry-controls { padding: 5px !important; }
+  .entries.withdraw-list .withdraw-page-card .entry-actions { gap: 5px !important; }
+  .entries.withdraw-list .withdraw-page-card .entry-action { height: 34px !important; }
+}
+@media (max-width: 380px) {
+  .entries.withdraw-list .withdraw-page-card { grid-template-columns: minmax(0, 1fr) 70px !important; }
+  .entries.withdraw-list .withdraw-page-card .entry-actions { gap: 4px !important; }
+  .entries.withdraw-list .withdraw-page-card .entry-action { height: 32px !important; }
+}
+
+
+/* Revisi Withdraw mengikuti sketsa yang telah disetujui. */
+.withdraw-toolbar {
+  margin-bottom: 2px !important;
+}
+.entries.withdraw-list {
+  margin-top: 0 !important;
+}
+.entries.withdraw-list .withdraw-page-card {
+  grid-template-columns: minmax(0, 1fr) 120px !important;
+  align-items: stretch !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-main {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  padding: 6px 10px !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-number {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 5px !important;
+  font-size: 19px !important;
+  line-height: 1 !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-wa {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  overflow-wrap: normal !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-controls {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  padding: 6px 7px 6px 9px !important;
+  border: 0 !important;
+  border-left: 1px solid #111 !important;
+  background: #fff !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-controls::before {
+  display: none !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  justify-content: start !important;
+  gap: 7px !important;
+  width: 100% !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-action {
+  width: 100% !important;
+  height: 48px !important;
+  min-width: 0 !important;
+  flex: initial !important;
+  border: 1.5px solid #111 !important;
+  border-radius: 12px !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-action.withdraw-copy {
+  background: #DDF2DF !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-action.withdraw-delete {
+  background: #F8DEDE !important;
+}
+@media (max-width: 560px) {
+  .withdraw-toolbar { margin-bottom: 2px !important; }
+  .entries.withdraw-list .withdraw-page-card {
+    grid-template-columns: minmax(0, 1fr) 112px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-main {
+    gap: 9px !important;
+    padding: 6px 8px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-number {
+    flex-basis: 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    min-height: 34px !important;
+    font-size: 18px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-wa {
+    font-size: 18px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-controls {
+    padding: 5px 5px 5px 7px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-actions {
+    gap: 5px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-action {
+    height: 42px !important;
+    border-radius: 10px !important;
+  }
+}
+@media (max-width: 380px) {
+  .entries.withdraw-list .withdraw-page-card {
+    grid-template-columns: minmax(0, 1fr) 104px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-main {
+    gap: 7px !important;
+    padding-left: 6px !important;
+    padding-right: 5px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-number {
+    flex-basis: 30px !important;
+    width: 30px !important;
+    min-width: 30px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-wa {
+    font-size: 16px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-controls {
+    padding-left: 5px !important;
+    padding-right: 4px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-actions {
+    gap: 4px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-action {
+    height: 38px !important;
+  }
+}
+
+
+
+/* Tinggi kartu Withdraw dipadatkan agar seimbang dengan kartu Klaim. */
+.entries.withdraw-list .withdraw-page-card {
+  height: 58px !important;
+  min-height: 58px !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-main {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 9px !important;
+  padding: 5px 8px !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-number {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  font-size: 17px !important;
+  line-height: 1 !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-wa {
+  margin: 0 !important;
+  font-size: 17px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-controls {
+  padding: 4px 6px !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-actions {
+  gap: 5px !important;
+}
+.entries.withdraw-list .withdraw-page-card .entry-action {
+  height: 34px !important;
+  border-radius: 9px !important;
+}
+@media (max-width: 560px) {
+  .entries.withdraw-list .withdraw-page-card {
+    height: 58px !important;
+    min-height: 58px !important;
+    grid-template-columns: minmax(0, 1fr) 104px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-number {
+    flex-basis: 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-wa { font-size: 16px !important; }
+  .entries.withdraw-list .withdraw-page-card .entry-action {
+    height: 34px !important;
+    border-radius: 9px !important;
+  }
+}
+@media (max-width: 380px) {
+  .entries.withdraw-list .withdraw-page-card { grid-template-columns: minmax(0, 1fr) 96px !important; }
+  .entries.withdraw-list .withdraw-page-card .entry-main { gap: 6px !important; padding-inline: 5px !important; }
+  .entries.withdraw-list .withdraw-page-card .entry-number { flex-basis: 29px !important; width: 29px !important; min-width: 29px !important; }
+  .entries.withdraw-list .withdraw-page-card .entry-wa { font-size: 15px !important; }
+  .entries.withdraw-list .withdraw-page-card .entry-action { height: 32px !important; }
+}
+
+
+
+/* Tombol Riwayat Withdraw: lebih pendek dengan sudut seperti bingkai kartu. */
+#withdrawHistoryButton {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 2px 12px !important;
+  border: 2px solid #111 !important;
+  border-radius: 14px !important;
+  font-size: 14px !important;
+  line-height: 1.1 !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 560px) {
+  #withdrawHistoryButton {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 2px 12px !important;
+    border-radius: 14px !important;
+  }
+}
+
+/* Panel Riwayat Withdraw: nomor, tanggal/jam, pulihkan, dan hapus. */
+.withdraw-history-card{
+  display:grid !important;
+  grid-template-columns:48px minmax(0,1fr) 112px !important;
+  align-items:stretch !important;
+  min-height:78px !important;
+  height:auto !important;
+  border:2px solid #111 !important;
+  border-radius:16px !important;
+  background:#fff !important;
+  overflow:hidden !important;
+}
+.withdraw-history-card .entry-copy{display:none !important}
+.withdraw-history-card::before{
+  content:attr(data-history-order);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  grid-column:1;
+  grid-row:1;
+  margin:0;
+  color:#303744;
+  font-size:18px;
+  line-height:1;
+  font-weight:800;
+}
+.withdraw-history-card .entry-number{display:none !important}
+.withdraw-history-card .entry-main{
+  grid-column:2;
+  grid-row:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+  padding:7px 5px !important;
+  background:#fff;
+}
+.withdraw-history-card .entry-wa{
+  margin:0 !important;
+  color:#20242a;
+  font-size:19px !important;
+  line-height:1.15;
+  font-weight:800 !important;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.withdraw-history-datetime{
+  margin-top:5px;
+  color:#333;
+  font-size:12px;
+  line-height:1.1;
+  font-weight:400;
+  white-space:nowrap;
+}
+.withdraw-history-card .entry-controls{
+  grid-column:3;
+  grid-row:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  padding:5px !important;
+  border-left:1px solid #111 !important;
+  background:#fff;
+}
+.withdraw-history-card .entry-actions{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  gap:5px !important;
+}
+.withdraw-history-card .entry-action{
+  width:100% !important;
+  height:36px !important;
+  padding:3px !important;
+  border:2px solid #111 !important;
+  border-radius:10px !important;
+}
+.withdraw-history-card .withdraw-history-restore{background:#dff4e5 !important}
+.withdraw-history-card .withdraw-history-delete{background:#f8e0e2 !important}
+@media(max-width:560px){
+ .withdraw-history-card{grid-template-columns:42px minmax(0,1fr) 104px !important;min-height:72px !important}
+ .withdraw-history-card .entry-wa{font-size:17px !important}
+ .withdraw-history-datetime{font-size:11px}
+ .withdraw-history-card .entry-actions{gap:4px !important}
+ .withdraw-history-card .entry-action{height:34px !important}
+}
+
+
+/* FINAL: Panel Riwayat Hapus Withdraw disamakan dengan sketsa yang disetujui.
+   Selector dibuat lebih spesifik agar aturan lama yang menyembunyikan tombol
+   tidak menimpa tata letak kartu riwayat. */
+.entries.withdraw-list .withdraw-history-card {
+  display: grid !important;
+  grid-template-columns: 48px minmax(0,1fr) 112px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  height: 78px !important;
+  min-height: 78px !important;
+  max-height: 78px !important;
+  border: 2px solid #111 !important;
+  border-radius: 17px !important;
+  background: #fff !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+.entries.withdraw-list .withdraw-history-card > .entry-copy { display: none !important; }
+.entries.withdraw-list .withdraw-history-card::before {
+  content: attr(data-history-order) !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: center !important;
+  justify-self: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  background: #e5e7eb !important;
+  color: #303744 !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+}
+.entries.withdraw-list .withdraw-history-card .entry-number { display: none !important; }
+.entries.withdraw-list .withdraw-history-card > .entry-main {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 5px 5px !important;
+  overflow: hidden !important;
+  background: #fff !important;
+}
+.entries.withdraw-list .withdraw-history-card .entry-wa {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #20242a !important;
+  font-size: 19px !important;
+  line-height: 1.15 !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.entries.withdraw-list .withdraw-history-card .withdraw-history-datetime {
+  display: block !important;
+  margin: 5px 0 0 !important;
+  color: #333 !important;
+  font-size: 12px !important;
+  line-height: 1.1 !important;
+  font-weight: 400 !important;
+  white-space: nowrap !important;
+}
+.entries.withdraw-list .withdraw-history-card > .entry-controls {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 5px 6px !important;
+  border: 0 !important;
+  background: #fff !important;
+}
+.entries.withdraw-list .withdraw-history-card > .entry-controls::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 15% !important;
+  bottom: 15% !important;
+  width: 2px !important;
+  background: #111 !important;
+}
+.entries.withdraw-list .withdraw-history-card .entry-actions {
+  display: grid !important;
+  grid-template-columns: 36px 36px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  gap: 6px !important;
+}
+.entries.withdraw-list .withdraw-history-card .entry-action {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 3px !important;
+  border: 2px solid #111 !important;
+  border-radius: 10px !important;
+  color: #111 !important;
+  box-shadow: none !important;
+}
+.entries.withdraw-list .withdraw-history-card .withdraw-history-restore { background: #dff4e5 !important; }
+.entries.withdraw-list .withdraw-history-card .withdraw-history-delete { background: #f8e0e2 !important; }
+.entries.withdraw-list .withdraw-history-card .entry-action svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+@media (max-width: 560px) {
+  .entries.withdraw-list .withdraw-history-card {
+    grid-template-columns: 42px minmax(0,1fr) 104px !important;
+    height: 76px !important;
+    min-height: 76px !important;
+    max-height: 76px !important;
+  }
+  .entries.withdraw-list .withdraw-history-card::before {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 17px !important;
+  }
+  .entries.withdraw-list .withdraw-history-card .entry-wa { font-size: 17px !important; }
+  .entries.withdraw-list .withdraw-history-card .withdraw-history-datetime { font-size: 11px !important; }
+  .entries.withdraw-list .withdraw-history-card > .entry-controls { padding: 4px 5px !important; }
+  .entries.withdraw-list .withdraw-history-card .entry-actions { grid-template-columns: 34px 34px !important; gap: 4px !important; }
+  .entries.withdraw-list .withdraw-history-card .entry-action {
+    flex-basis: 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+}
+@media (max-width: 380px) {
+  .entries.withdraw-list .withdraw-history-card { grid-template-columns: 38px minmax(0,1fr) 98px !important; }
+  .entries.withdraw-list .withdraw-history-card::before { width: 33px !important; height: 33px !important; }
+  .entries.withdraw-list .withdraw-history-card .entry-wa { font-size: 16px !important; }
+  .entries.withdraw-list .withdraw-history-card .entry-actions { grid-template-columns: 32px 32px !important; gap: 4px !important; }
+  .entries.withdraw-list .withdraw-history-card .entry-action { flex-basis: 32px !important; width: 32px !important; min-width: 32px !important; height: 32px !important; min-height: 32px !important; }
+}
+
+
+
+/* FINAL REVISI PANEL RIWAYAT WITHDRAW:
+   tanpa badge nomor urut; hanya nomor withdraw dan tanggal/jam.
+   Tinggi kartu disamakan dengan kartu ringkas Klaim/Arsip. */
+.entries.withdraw-list .withdraw-history-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 98px !important;
+  width: 100% !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  max-height: 56px !important;
+  align-items: stretch !important;
+  border: 2px solid #111 !important;
+  border-radius: 17px !important;
+  background: #fff !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+.entries.withdraw-list .withdraw-history-card::before {
+  display: none !important;
+  content: none !important;
+}
+.entries.withdraw-list .withdraw-history-card > .entry-main {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  min-width: 0 !important;
+  padding: 3px 10px !important;
+  overflow: hidden !important;
+  background: #fff !important;
+}
+.entries.withdraw-list .withdraw-history-card .entry-wa {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #20242a !important;
+  font-size: 16px !important;
+  line-height: 1.05 !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.entries.withdraw-list .withdraw-history-card .withdraw-history-datetime {
+  display: block !important;
+  margin: 2px 0 0 !important;
+  color: #333 !important;
+  font-size: 10px !important;
+  line-height: 1.05 !important;
+  font-weight: 400 !important;
+  white-space: nowrap !important;
+}
+.entries.withdraw-list .withdraw-history-card > .entry-controls {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 3px 4px !important;
+  border: 0 !important;
+  background: #fff !important;
+}
+.entries.withdraw-list .withdraw-history-card > .entry-controls::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 13% !important;
+  bottom: 13% !important;
+  width: 2px !important;
+  background: #111 !important;
+}
+.entries.withdraw-list .withdraw-history-card .entry-actions {
+  display: grid !important;
+  grid-template-columns: 30px 30px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  gap: 4px !important;
+}
+.entries.withdraw-list .withdraw-history-card .entry-action {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 2px !important;
+  border: 2px solid #111 !important;
+  border-radius: 9px !important;
+  color: #111 !important;
+  box-shadow: none !important;
+}
+.entries.withdraw-list .withdraw-history-card .withdraw-history-restore { background: #dff4e5 !important; }
+.entries.withdraw-list .withdraw-history-card .withdraw-history-delete { background: #f8e0e2 !important; }
+.entries.withdraw-list .withdraw-history-card .entry-action svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+@media (max-width: 380px) {
+  .entries.withdraw-list .withdraw-history-card {
+    grid-template-columns: minmax(0, 1fr) 94px !important;
+  }
+  .entries.withdraw-list .withdraw-history-card > .entry-main {
+    padding-left: 8px !important;
+    padding-right: 4px !important;
+  }
+  .entries.withdraw-list .withdraw-history-card .entry-actions {
+    grid-template-columns: 29px 29px !important;
+    gap: 3px !important;
+  }
+  .entries.withdraw-list .withdraw-history-card .entry-action {
+    flex-basis: 29px !important;
+    width: 29px !important;
+    min-width: 29px !important;
+    height: 29px !important;
+    min-height: 29px !important;
+  }
+}
+
+
+
+/* Halaman awal: ukuran teks judul kartu dan jumlah catatan */
+.brand-name {
+  font-size: 20px !important;
+}
+.brand-count {
+  font-size: 15px !important;
+}
+
+
+/* Form Tambah/Edit Kartu: susunan sederhana dengan label di atas kolom */
+.modal:has(#cardFields:not([hidden])) {
+  width: min(100%, 420px);
+  padding: 0;
+  border: 2px solid #287fce;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.modal:has(#cardFields:not([hidden])) .modal-head {
+  min-height: 52px;
+  padding: 10px 16px;
+  justify-content: center;
+}
+.modal:has(#cardFields:not([hidden])) .modal-title {
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+}
+.modal:has(#cardFields:not([hidden])) #cardFields {
+  padding: 14px 18px 2px !important;
+}
+.modal:has(#cardFields:not([hidden])) #cardFields label {
+  display: block;
+  margin: 9px 0 5px !important;
+  font-size: 14px;
+  font-weight: 700;
+}
+.modal:has(#cardFields:not([hidden])) #cardFields input {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border: 1px solid #b9bdc3;
+  border-radius: 9px;
+  font-size: 16px;
+}
+.modal:has(#cardFields:not([hidden])) .modal-actions {
+  padding: 10px 18px 16px !important;
+  gap: 8px;
+}
+.modal:has(#cardFields:not([hidden])) .modal-actions button {
+  min-height: 40px;
+  padding: 7px 16px;
+  border-radius: 9px;
+}
+
+/* Konfirmasi hapus kartu: dialog ringkas tanpa dialog bawaan browser */
+.simple-confirm {
+  width: min(100%, 390px);
+  padding: 24px 20px 18px;
+  border-radius: 20px;
+  text-align: center;
+}
+.simple-confirm-delete-icon {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 12px;
+  color: #e62929;
+}
+.simple-confirm-delete-icon[hidden] { display: none !important; }
+.simple-confirm-delete-icon svg {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.simple-confirm-title {
+  margin: 0 0 22px;
+  color: #111;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.simple-confirm-actions {
+  justify-content: center;
+  gap: 10px;
+}
+.simple-confirm-actions button {
+  min-width: 104px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+#simpleConfirmCancel { background: #e5e5e5; color: #111; }
+#simpleConfirmOk { background: #287fce; color: #fff; }
+.simple-confirm.danger #simpleConfirmOk { background: #e62929; color: #fff; }
+\n
+/* Menu navigasi halaman dari tombol Home */
+.cover-home-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+}
+.cover-home {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 40px;
+  color: #4a4a4a;
+}
+.cover-home svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.home-page-menu {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.home-page-menu[hidden] { display: none !important; }
+.home-page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 40px;
+  border: 1.5px solid #287fce;
+  border-radius: 10px;
+  background: #fff;
+  color: #287fce;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 0;
+  transform: translateX(-12px) scale(.96);
+  animation: homeMenuEnter 220ms ease-out forwards;
+}
+.home-page-link:nth-child(1) { animation-delay: 40ms; }
+.home-page-link:nth-child(2) { animation-delay: 100ms; }
+.home-page-link:nth-child(3) { animation-delay: 160ms; }
+.home-page-link:nth-child(4) { animation-delay: 220ms; }
+.home-page-link[aria-current="page"] {
+  background: #287fce;
+  color: #fff;
+}
+@keyframes homeMenuEnter {
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page-link { animation: none; opacity: 1; transform: none; }
+}
+
+
+/* Navigasi tetap: ikon di atas label, tombol pendek seperti sketsa Gambar 2 */
+.cover-home-row {
+  display: block;
+  margin: 0 0 22px;
+  min-height: 0;
+}
+.home-page-menu {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+}
+.home-page-link {
+  display: flex;
+  min-width: 0;
+  height: 58px;
+  padding: 5px 2px 4px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1.5px solid currentColor;
+  border-radius: 13px;
+  text-decoration: none;
+  font-size: 12px;
+  line-height: 1.05;
+  font-weight: 800;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+.home-page-link svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.home-link { color: #555; background: #fff; }
+.va-link { color: #1684d8; background: #e8f5ff; }
+.wd-link { color: #8650b5; background: #f5edff; }
+.link-link { color: #a68a00; background: #fffbe0; }
+.wa-link { color: #159b53; background: #e9fff1; }
+.home-page-link[aria-current="page"] { box-shadow: inset 0 0 0 1px currentColor; }
+@media (max-width: 360px) {
+  .home-page-menu { gap: 4px; }
+  .home-page-link { height: 55px; font-size: 11px; }
+  .home-page-link svg { width: 23px; height: 23px; }
+}
+
+
+/* Navigasi Home/VA/WD/LINK/WA: lebih pendek, rapat, dengan animasi masuk */
+.home-page-menu {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px !important;
+  width: 100%;
+}
+.home-page-link {
+  height: 50px !important;
+  padding: 3px 2px !important;
+  gap: 1px !important;
+  border-radius: 12px !important;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: navButtonAppear 320ms cubic-bezier(.2,.75,.25,1) forwards;
+}
+.home-page-link:nth-child(1) { animation-delay: 0ms; }
+.home-page-link:nth-child(2) { animation-delay: 65ms; }
+.home-page-link:nth-child(3) { animation-delay: 130ms; }
+.home-page-link:nth-child(4) { animation-delay: 195ms; }
+.home-page-link:nth-child(5) { animation-delay: 260ms; }
+.home-page-link svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+@keyframes navButtonAppear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page-link {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+@media (max-width: 360px) {
+  .home-page-menu { gap: 3px !important; }
+  .home-page-link { height: 48px !important; }
+  .home-page-link svg { width: 21px !important; height: 21px !important; }
+}
+
+
+/* Rapatkan tombol navigasi; jangan menyebar memenuhi seluruh lebar baris */
+.home-page-menu {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center;
+  gap: 8px !important;
+  width: 100%;
+}
+.home-page-link {
+  flex: 0 0 64px;
+  width: 64px;
+  min-width: 64px;
+}
+@media (max-width: 380px) {
+  .home-page-menu { gap: 6px !important; }
+  .home-page-link {
+    flex-basis: 60px;
+    width: 60px;
+    min-width: 60px;
+  }
+}
+
+
+/* Lebar tombol navigasi diperkecil; Home tetap terlihat saat menu tertutup */
+.home-page-menu {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center;
+  gap: 5px !important;
+  width: 100%;
+}
+.home-page-link {
+  flex: 0 0 52px !important;
+  width: 52px !important;
+  min-width: 52px !important;
+}
+.home-page-link[hidden] { display: none !important; }
+.home-link { cursor: pointer; }
+@media (max-width: 380px) {
+  .home-page-menu { gap: 4px !important; }
+  .home-page-link {
+    flex-basis: 50px !important;
+    width: 50px !important;
+    min-width: 50px !important;
+  }
+}
+
+
+/* Koreksi akhir: semua tombol navigasi benar-benar sama 45 x 45 px */
+#homePageMenu > .home-page-link {
+  box-sizing: border-box !important;
+  flex: 0 0 45px !important;
+  width: 45px !important;
+  min-width: 45px !important;
+  max-width: 45px !important;
+  height: 45px !important;
+  min-height: 45px !important;
+  max-height: 45px !important;
+  padding: 2px 1px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#homePageMenu > .home-page-link.wa-link,
+#homePageMenu > .home-page-link.wa-link[aria-current="page"] {
+  background: #e9fff1 !important;
+  color: #159b53 !important;
+  border: 1.5px solid #159b53 !important;
+  box-shadow: none !important;
+}
+#homePageMenu > .home-page-link.wa-link svg {
+  width: 22px !important;
+  height: 22px !important;
+  stroke: currentColor !important;
+}
+#homePageMenu > .home-page-link[hidden] {
+  display: none !important;
+}
+#homePageMenu {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+
+/* Animasi sentuh: mengecil sebentar dan berubah abu-abu, lalu pulih saat dilepas */
+.home-page-link,
+.brand-action,
+.add-main,
+.back-button,
+.tool-btn,
+.modal-actions button,
+.simple-confirm-actions button {
+  transition: transform 110ms ease, background-color 110ms ease, filter 110ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.home-page-link:active,
+.brand-action:active,
+.add-main:active,
+.back-button:active,
+.tool-btn:active,
+.modal-actions button:active,
+.simple-confirm-actions button:active {
+  transform: scale(.93);
+  filter: none;
+}
+.home-page-link:active,
+.brand-action:active,
+.back-button:active,
+.tool-btn:active,
+.modal-actions button:active,
+.simple-confirm-actions button:active {
+  background-color: #d9dde2 !important;
+  color: #333 !important;
+}
+.add-main:active {
+  background: #d9dde2 !important;
+  color: #333 !important;
+}
+
+/* Dialog hapus selalu tampil di atas form tambah/edit */
+#simpleConfirmBackdrop {
+  z-index: 120 !important;
+}
+#modalBackdrop {
+  z-index: 50 !important;
+}
+#simpleConfirmBackdrop.show {
+  pointer-events: auto;
+}
+.brand-actions,
+.brand-action {
+  position: relative;
+  z-index: 2;
+}
+.brand-action {
+  pointer-events: auto;
+}
+
+
+/* Animasi sentuh khusus tombol WA: tetap terlihat sebelum pindah halaman */
+#homePageMenu > .home-page-link.wa-link {
+  transition: transform 120ms ease, background-color 120ms ease, color 120ms ease !important;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#homePageMenu > .home-page-link.wa-link.touch-pressed {
+  transform: scale(.90) !important;
+  background: #d9dde2 !important;
+  color: #333 !important;
+  border-color: #9aa0a6 !important;
+}
+
+
+/* Bingkai kosong halaman kartu WA mengikuti bingkai kosong halaman Klaim */
+.entries:not(.claim-list) .entry-empty.wa-empty-frame {
+  grid-column: 1 / -1;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 180px;
+  padding: 10px !important;
+  border: 2px solid #111 !important;
+  border-radius: var(--card-radius);
+  background: #e5e5e5 !important;
+  color: #777d86;
+  overflow: hidden;
+}
+.entries:not(.claim-list) .entry-empty.wa-empty-frame .wa-empty-frame-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 150px;
+  padding: 18px;
+  border: 2px solid #111;
+  border-radius: calc(var(--card-radius) - 8px);
+  background: #fff;
+  color: #777d86;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 300;
+}
+
+
+/* Animasi sentuh seragam untuk Home, VA, WD, LINK, dan WA */
+#homePageMenu > .home-page-link {
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation !important;
+  transition:
+    transform 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease !important;
+}
+#homePageMenu > .home-page-link.touch-pressed,
+#homePageMenu > .home-page-link:active {
+  transform: scale(.90) !important;
+  background: #d9dde2 !important;
+  color: #333 !important;
+  border-color: #9aa0a6 !important;
+  box-shadow: none !important;
+}
+#homePageMenu > .home-page-link.touch-pressed svg,
+#homePageMenu > .home-page-link:active svg {
+  color: #333 !important;
+  stroke: currentColor !important;
+}
+
+</style>
+</head>
+<body>
+<main class="page">
+ <section id="listPage">
+  <div class="cover-home-row">
+   <nav class="home-page-menu" id="homePageMenu" aria-label="Navigasi halaman">
+    <a class="home-page-link home-link" href="#" id="homeToggleButton" aria-label="Home" aria-expanded="false">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5v11h13v-11M9.5 20.5v-7h5v7"/></svg><span>Home</span>
+    </a>
+    <a class="home-page-link va-link" hidden href="va.html" aria-label="VA">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a2 2 0 0 1 2 2v11H5.5A2.5 2.5 0 0 1 3 15.5z"/><path d="M3 8h15a2 2 0 0 1 2 2v2h-5a2 2 0 0 0 0 4h5M16 14h.01"/></svg><span>VA</span>
+    </a>
+    <a class="home-page-link wd-link" hidden href="wd.html" aria-label="WD">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M5.5 8h1m11 8h1"/></svg><span>WD</span>
+    </a>
+    <a class="home-page-link link-link" hidden href="link.html" aria-label="LINK">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 14.5-1 1a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0M14.5 9.5l1-1a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0M8 16l8-8"/></svg><span>LINK</span>
+    </a>
+    <a class="home-page-link wa-link" hidden href="wa.html" aria-label="WA" aria-current="page">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.8a8.2 8.2 0 1 1 16-3.5Z"/><path d="M8.5 8.3c.3-.6.6-.6 1-.6h.4c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.5.9 1.3 1.6 2.2 2 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2.1-3.1-.3-.9-.1-1.9.3-2.7Z"/></svg><span>WA</span>
+    </a>
+   </nav>
+  </div>
+  <div class="heading"><h1>DAFTAR NO WA</h1><button class="add-main" id="addCardButton"><span>＋</span> Tambah</button></div>
+  <section class="cards" id="cards" aria-label="Daftar kartu WA"></section>
+ </section>
+
+ <section id="detailPage" hidden>
+  <div class="back-wrap"><button class="back-button" id="backButton" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button></div>
+  <div class="detail-title" id="detailTitle">Nasik</div>
+  <div class="claim-remaining" id="claimRemainingBadge" hidden><span>Sisa Tugas Klaim :</span><strong id="claimRemainingCount">0</strong></div>
+  <div class="claim-remaining archive-count-badge" id="archiveCountBadge" hidden><span>Jumlah Arsip :</span><strong id="archiveCount">0</strong></div>
+  <div class="withdraw-toolbar" id="withdrawToolbar" hidden><div class="claim-remaining" id="withdrawRemainingBadge"><span>Sisa tugas withdraw :</span><strong id="withdrawRemainingCount">0</strong></div><button class="tool-btn" id="withdrawHistoryButton" type="button">Riwayat</button></div>
+  <div class="detail-tools">
+   <button class="tool-btn" id="addEntryButton" aria-label="Tambah"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12a1.5 1.5 0 0 1-1.5 1.5H6A2 2 0 0 1 4 19.5v-14a2 2 0 0 1 2-2Z"/><path d="M14 3.5V8h4.5M12 11v7m-3.5-3.5h7"/></svg><span>Tambah</span></button>
+   <button class="tool-btn" id="claimButton" aria-label="Klaim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4Z"/><path d="m8.8 9.5 2.2 2.2 4.4-4.5M8.1 15.1 5.7 21l4.1-1.2 2.2 2.1 1.4-5.1M15.9 15.1l2.4 5.9-4.1-1.2-2.2 2.1"/></svg><span>Klaim</span></button>
+   <button class="tool-btn" id="claimHistoryButton" aria-label="Riwayat Klaim"><span>Riwayat Klaim</span></button>
+<button class="tool-btn" id="archiveButton" aria-label="Arsip"><svg viewBox="0 0 24 24"><path d="M3 7.5V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.5Z"/><path d="M12 10v7m-3-3 3 3 3-3"/></svg><span>Arsip</span></button>
+<button class="tool-btn" id="withdrawButton" aria-label="Withdraw">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.8-1.7-1.2-3-1.2-1.6 0-2.7.8-2.7 2s1.1 1.8 2.7 2.2 2.7 1 2.7 2.2-1.1 2-2.8 2c-1.2 0-2.4-.5-3.2-1.4M12.5 5.5v13"/></svg><span>Withdraw</span></button>
+
+  </div>
+  <section class="entries" id="entries" aria-label="Daftar nomor WA"></section>
+ </section>
+</main>
+
+
+<div class="simple-confirm-backdrop" id="simpleConfirmBackdrop" aria-hidden="true">
+ <div class="simple-confirm" id="simpleConfirmDialog" role="dialog" aria-modal="true" aria-labelledby="simpleConfirmTitle">
+  <div class="simple-confirm-delete-icon" id="simpleConfirmDeleteIcon" hidden>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6"/></svg>
+  </div>
+  <p class="simple-confirm-title" id="simpleConfirmTitle">Pindahkan?</p>
+  <div class="simple-confirm-actions">
+   <button type="button" class="simple-confirm-cancel" id="simpleConfirmCancel">Batal</button>
+   <button type="button" class="simple-confirm-ok" id="simpleConfirmOk">Oke</button>
+  </div>
+ </div>
+</div>
+<div class="simple-toast" id="simpleToast" role="status"></div>
+<div class="modal-backdrop" id="modalBackdrop">
+ <form class="modal" id="form">
+  <div class="modal-head"><div class="modal-title"><span class="plus-circle">＋</span><span id="modalHeading">Tambah Kartu WA</span></div><button type="button" class="close" id="closeModal">×</button></div>
+  <div id="cardFields">
+   <label for="titleInput">Judul</label><input id="titleInput" maxlength="50" placeholder="">
+   <label for="orderInput">No Urut</label><input id="orderInput" type="number" min="1" step="1" placeholder="Contoh: 1">
+  </div>
+  <div id="entryFields" hidden>
+   <div class="entry-mode-switch" id="entryModeSwitch">
+    <button type="button" class="entry-mode-option active" id="singleEntryMode" aria-pressed="true">Tambah Satu</button>
+    <button type="button" class="entry-mode-option" id="bulkEntryMode" aria-pressed="false">Tambah Banyak</button>
+   </div>
+   <div id="singleEntryFields">
+    <label for="waInput">Nomor</label><input id="waInput" type="tel" inputmode="tel" placeholder="">
+   </div>
+   <div id="bulkEntryFields" hidden>
+    <label for="bulkWaInput">Daftar Nomor</label>
+    <textarea id="bulkWaInput" rows="4" placeholder="Masukkan satu nomor setiap baris"></textarea>
+   </div>
+   <div id="entryOrderFields">
+    <label for="entryOrderInput">No Urut</label><input id="entryOrderInput" type="number" min="1" step="1" placeholder="Contoh: 1">
+   </div>
+  </div>
+  <div class="modal-actions"><button type="button" class="cancel" id="cancelModal">Batal</button><button type="submit" class="save" id="saveButton">Tambah</button></div>
+ </form>
+</div>
+<script>
+const $=id=>document.getElementById(id),STORE_KEY='daftarNoWa_v3';
+function simpleConfirm(message, options={}){
+ return new Promise(resolve=>{
+  const backdrop=$('simpleConfirmBackdrop');
+  const dialog=$('simpleConfirmDialog');
+  const danger=!!options.danger;
+  $('simpleConfirmTitle').textContent=message;
+  $('simpleConfirmDeleteIcon').hidden=!danger;
+  dialog.classList.toggle('danger',danger);
+  $('simpleConfirmOk').textContent=danger?'Hapus':'Oke';
+  backdrop.classList.add('show');
+  backdrop.setAttribute('aria-hidden','false');
+  let finished=false;
+  const finish=value=>{
+   if(finished)return;
+   finished=true;
+   backdrop.classList.remove('show');
+   backdrop.setAttribute('aria-hidden','true');
+   $('simpleConfirmCancel').onclick=null;
+   $('simpleConfirmOk').onclick=null;
+   dialog.classList.remove('danger');
+   $('simpleConfirmDeleteIcon').hidden=true;
+   $('simpleConfirmOk').textContent='Oke';
+   resolve(value);
+  };
+  $('simpleConfirmCancel').onclick=()=>finish(false);
+  $('simpleConfirmOk').onclick=()=>finish(true);
+  backdrop.onclick=e=>{if(e.target===backdrop)finish(false)};
+ });
+}
+function showSimpleToast(message){
+ const toast=$('simpleToast');toast.textContent=message;toast.classList.add('show');
+ clearTimeout(window.__simpleToastTimer);
+ window.__simpleToastTimer=setTimeout(()=>toast.classList.remove('show'),1800);
+}
+
+let cards=loadData(),activeCardId=null,editingCardId=null,editingEntryId=null,formMode='card',pageMode='detail';
+let entryAddMode='single';
+function setEntryAddMode(mode){
+ entryAddMode=mode;
+ $('singleEntryFields').hidden=mode!=='single';
+ $('bulkEntryFields').hidden=mode!=='bulk';
+ $('entryOrderFields').hidden=mode==='bulk';
+ $('entryOrderInput').required=mode==='single' && !editingEntryId;
+ $('waInput').required=mode==='single' && !editingEntryId;
+ $('bulkWaInput').required=mode==='bulk';
+ $('singleEntryMode').classList.toggle('active',mode==='single');
+ $('bulkEntryMode').classList.toggle('active',mode==='bulk');
+ $('singleEntryMode').setAttribute('aria-pressed',String(mode==='single'));
+ $('bulkEntryMode').setAttribute('aria-pressed',String(mode==='bulk'));
+}
+
+function loadData(){try{const d=JSON.parse(localStorage.getItem(STORE_KEY));return Array.isArray(d)?d:[]}catch(e){return []}}
+function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(cards));return true}catch(e){alert('Penyimpanan browser tidak tersedia.');return false}}
+function sorted(items){return [...(items||[])].sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0))}
+// Nomor dibandingkan berdasarkan angka saja agar format spasi/tanda baca tidak membuat duplikat.
+function normalizePhoneNumber(value){return String(value||'').replace(/\D/g,'')}
+function hasWithdrawDuplicate(card,number,excludeId=null){
+ const key=normalizePhoneNumber(number);
+ if(!key)return false;
+ return (card.withdrawEntries||[]).some(item=>item.id!==excludeId&&normalizePhoneNumber(item.number)===key);
+}
+function uid(){return window.crypto&&typeof crypto.randomUUID==='function'?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2)}
+function icon(name){const paths={
+ edit:'<path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4zM14.8 5.7l3.5 3.5"/>',
+ archive:'<path d="M3 5h18v4H3zM5 9v11h14V9M10 13h4"/>',
+ copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/>',
+ move:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
+ restore:'<path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/>'
+ };return `<svg viewBox="0 0 24 24">${paths[name]||''}</svg>`}
+function showPage(page){$('listPage').hidden=page!=='list';$('detailPage').hidden=page==='list'}
+function renderCards(){
+ const root=$('cards');root.replaceChildren();
+ if(!cards.length){const e=document.createElement('div');e.className='empty';e.textContent='Belum ada kartu WA. Tekan Tambah untuk membuat kartu.';root.append(e);return}
+ sorted(cards).forEach(card=>{
+  const el=document.createElement('article');el.className='brand-card';
+  const open=document.createElement('button');open.className='brand-open';open.innerHTML='<div class="brand-name"></div><div class="brand-count"></div>';
+  open.querySelector('.brand-name').textContent=card.title;
+  open.querySelector('.brand-count').textContent=(card.entries||[]).length+' catatan';
+  open.addEventListener('click',()=>openCard(card.id));
+  const actions=document.createElement('div');actions.className='brand-actions';
+  const edit=document.createElement('button');edit.className='brand-action';edit.type='button';edit.title='Edit';edit.innerHTML=icon('edit');edit.addEventListener('click',()=>openForm('card',card));
+  const del=document.createElement('button');del.className='brand-action';del.type='button';del.title='Hapus';del.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6"/></svg>';del.type='button';del.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();del.disabled=true;try{if(await simpleConfirm(`Hapus kartu "${card.title}" beserta semua datanya?`,{danger:true})){cards=cards.filter(x=>x.id!==card.id);persist();renderCards();showSimpleToast('Kartu dihapus')}}finally{del.disabled=false}});
+  actions.append(edit,del);el.append(open,actions);root.append(el);
+ });
+}
+function renderEntries(){
+ const root=$('entries');root.replaceChildren();
+ root.classList.toggle('claim-list',pageMode==='claim');
+ root.classList.toggle('archive-list',pageMode==='archive');
+ root.classList.toggle('withdraw-list',pageMode==='withdraw'||pageMode==='withdrawHistory');
+ const card=cards.find(x=>x.id===activeCardId);if(!card){showPage('list');return}
+ $('detailTitle').textContent=pageMode==='claim'?'Klaim · '+card.title:pageMode==='claimHistory'?'Riwayat Klaim - '+card.title:pageMode==='archive'?'Arsip · '+card.title:(pageMode==='withdraw'||pageMode==='withdrawHistory')?(pageMode==='withdraw'?'Withdraw · ':'Riwayat Hapus Withdraw · ')+card.title:card.title;
+ $('claimRemainingBadge').hidden=pageMode!=='claim';
+ $('claimRemainingCount').textContent=String((card.claimEntries||[]).length);
+ $('archiveCountBadge').hidden=pageMode!=='archive';
+ $('archiveCount').textContent=String((card.archivedEntries||[]).length);
+ $('withdrawToolbar').hidden=!(pageMode==='withdraw');
+ $('withdrawRemainingCount').textContent=String((card.withdrawEntries||[]).length);
+ // Halaman utama menampilkan semua tombol; halaman khusus hanya menampilkan tombol halamannya.
+ const toolbarButtons={detail:['addEntryButton','claimButton','archiveButton','withdrawButton'],claim:['claimHistoryButton'],claimHistory:[],archive:[],withdraw:[],withdrawHistory:[]};
+ ['addEntryButton','claimButton','claimHistoryButton','archiveButton','withdrawButton'].forEach(id=>{
+  const visible=(toolbarButtons[pageMode]||[]).includes(id);
+  $(id).hidden=!visible;
+  $(id).setAttribute('aria-hidden',String(!visible));
+ });
+ const property=pageMode==='claim'?'claimEntries':pageMode==='claimHistory'?'claimHistoryEntries':pageMode==='archive'?'archivedEntries':pageMode==='withdraw'?'withdrawEntries':pageMode==='withdrawHistory'?'withdrawHistoryEntries':'entries';
+ if(pageMode==='archive'){
+  card.archivedEntries=card.archivedEntries||[];
+  const seenArchiveNumbers=new Set();
+  const uniqueArchiveEntries=card.archivedEntries.filter(item=>{
+   const key=String(item.number||'').replace(/\\D/g,'');
+   if(!key || seenArchiveNumbers.has(key)) return false;
+   seenArchiveNumbers.add(key);
+   return true;
+  });
+  if(uniqueArchiveEntries.length!==card.archivedEntries.length){
+   card.archivedEntries=uniqueArchiveEntries;
+   persist();
+  }
+ }
+ const list=sorted(card[property]||[]);
+ if(!list.length){
+  const e=document.createElement('div');e.className='entry-empty';
+  const msg=pageMode==='claim'?'Belum ada nomor di Klaim.':pageMode==='claimHistory'?'Tidak ada riwayat klaim':pageMode==='archive'?'Belum ada nomor di Arsip.':pageMode==='withdraw'?'Belum ada tugas Withdraw.':pageMode==='withdrawHistory'?'Tidak ada riwayat Withdraw.':'Belum ada nomor WA. Tekan Tambah untuk menambahkan.';
+  if(pageMode==='claimHistory'){
+   e.classList.add('claim-history-empty');
+   e.innerHTML='<div class="entry-empty-message"></div>';
+   e.querySelector('.entry-empty-message').textContent=msg;
+  }else if(pageMode==='claim'){
+   e.classList.add('claim-empty');
+   e.textContent=msg;
+  }else if(pageMode==='withdraw'||pageMode==='withdrawHistory'){
+   e.classList.add('withdraw-empty-state');
+   e.textContent=msg;
+  }else if(pageMode==='archive'){
+   e.classList.add('archive-empty-state');
+   e.textContent=msg;
+   root.classList.add('archive-empty');
+  }else{
+   e.classList.add('wa-empty-frame');
+   e.innerHTML='<div class="wa-empty-frame-inner"></div>';
+   e.querySelector('.wa-empty-frame-inner').textContent='Belum ada nomor WA.';
+  }
+  root.append(e);return
+ }
+ list.forEach(entry=>{
+  const el=document.createElement('article');el.className='entry-card';
+  const isMain=pageMode==='detail';
+  if(pageMode==='claim') el.classList.add('claim-page-card'); if(pageMode==='claimHistory') el.classList.add('claim-history-card'); if(pageMode==='archive') el.classList.add('archive-page-card'); if(pageMode==='withdraw') el.classList.add('withdraw-page-card'); if(pageMode==='withdrawHistory') el.classList.add('withdraw-history-card');
+  el.innerHTML=`<button class="entry-copy" type="button" title="Salin nomor WA">${icon('copy')}</button><div class="entry-main"><div class="entry-number"></div><div class="entry-wa"></div></div><div class="entry-controls"><div class="entry-actions">${isMain?`<button type="button" class="entry-action edit" title="Edit">${icon('edit')}</button><button type="button" class="entry-action move" title="Salin ke Klaim"><svg viewBox="0 0 24 24"><path d="M12 2.2a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4Z"/><path d="m8.8 9.5 2.2 2.2 4.4-4.5M8.1 15.1 5.7 21l4.1-1.2 2.2 2.1 1.4-5.1M15.9 15.1l2.4 5.9-4.1-1.2-2.2 2.1"/></svg></button><button type="button" class="entry-action archive" title="Arsipkan"><svg viewBox="0 0 24 24"><path d="M3 7.5V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.5Z"/><path d="M12 10v7m-3-3 3 3 3-3"/></svg></button><button type="button" class="entry-action withdraw" title="Withdraw"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.8-1.7-1.2-3-1.2-1.6 0-2.7.8-2.7 2s1.1 1.8 2.7 2.2 2.7 1 2.7 2.2-1.1 2-2.8 2c-1.2 0-2.4-.5-3.2-1.4M12.5 5.5v13"/></svg></button><button type="button" class="entry-action cs" title="CS">CS</button>`:`${pageMode==='claim'?`<button type="button" class="entry-action claim-copy" title="Salin nomor WA">${icon('copy')}</button><button type="button" class="entry-action delete-copy" title="Hapus dari Klaim"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6"/></svg></button>`:pageMode==='withdraw'?`<button type="button" class="entry-action withdraw-copy" title="Salin nomor WA">${icon('copy')}</button><button type="button" class="entry-action withdraw-delete" title="Hapus dari Withdraw"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6"/></svg></button>`:pageMode==='withdrawHistory'?`<button type="button" class="entry-action withdraw-history-restore" title="Pulihkan ke Withdraw">${icon('restore')}</button><button type="button" class="entry-action withdraw-history-delete" title="Hapus permanen"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6"/></svg></button>`:`${pageMode==='archive'?`<button type="button" class="entry-action restore" title="Kembalikan ke daftar utama">${icon('restore')}</button><button type="button" class="entry-action archive-delete" title="Hapus permanen"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6"/></svg></button>`:`<button type="button" class="entry-action restore" title="Kembalikan ke Klaim">${icon('restore')}</button>`}`}`}</div></div>`;
+  el.querySelector('.entry-number').textContent=entry.order; if(pageMode==='claimHistory'||pageMode==='withdrawHistory') el.setAttribute('data-history-order', entry.order);
+  el.querySelector('.entry-wa').textContent=entry.number;
+  if(pageMode==='claimHistory'){
+   const meta=document.createElement('div');
+   meta.className='claim-history-datetime';
+   const dateNode=document.createElement('span');
+   const stamp=entry.claimDeletedAt?new Date(entry.claimDeletedAt):null;
+   if(stamp && !Number.isNaN(stamp.getTime())){
+    const dateText=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric'}).format(stamp);
+    const timeText=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(stamp).replace(/:/g,'.');
+    dateNode.textContent=dateText+' / '+timeText;
+   }else{
+    dateNode.textContent='— / —';
+   }
+   meta.append(dateNode);
+   el.querySelector('.entry-main').append(meta);
+   el.classList.add('claim-history-card');
+  }
+  if(pageMode==='withdrawHistory'){
+   const meta=document.createElement('div');
+   meta.className='withdraw-history-datetime';
+   const stamp=entry.withdrawDeletedAt?new Date(entry.withdrawDeletedAt):null;
+   if(stamp && !Number.isNaN(stamp.getTime())){
+    const dateText=new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'2-digit',year:'numeric'}).format(stamp).replace(/\//g,'-');
+    const timeText=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',hour12:false}).format(stamp);
+    meta.textContent=dateText+'  |  '+timeText;
+   }else meta.textContent='—  |  —';
+   el.querySelector('.entry-main').append(meta);
+   el.classList.add('withdraw-history-card');
+  }
+  el.querySelector('.entry-copy').addEventListener('click',()=>copyText(entry.number));
+  if(isMain){
+   el.querySelector('.edit').addEventListener('click',()=>openForm('entry',entry));
+   el.querySelector('.archive').addEventListener('click',async()=>{
+    card.archivedEntries=card.archivedEntries||[];
+    const normalizedNumber=String(entry.number||'').replace(/\\D/g,'');
+    const alreadyArchived=card.archivedEntries.some(item=>String(item.number||'').replace(/\\D/g,'')===normalizedNumber);
+    if(alreadyArchived){
+     showSimpleToast('Nomor sudah ada di Arsip');
+     return;
+    }
+    if(!await simpleConfirm('Pindahkan ke Arsip?'))return;
+    card.entries=card.entries.filter(x=>x.id!==entry.id);
+    card.archivedEntries.push(entry);
+    persist();renderEntries();renderCards();showSimpleToast('Dipindahkan ke Arsip');
+   });
+   const csButton=el.querySelector('.cs');
+   csButton.classList.toggle('active',!!entry.csActive);
+   csButton.addEventListener('click',()=>{
+    entry.csActive=!entry.csActive;
+    csButton.classList.toggle('active',entry.csActive);
+    persist();
+   });
+   el.querySelector('.withdraw').addEventListener('click',async()=>{
+    if(!await simpleConfirm('Salin kartu ini ke Withdraw?'))return;
+    card.withdrawEntries=card.withdrawEntries||[];
+    if(hasWithdrawDuplicate(card,entry.number)){
+     showSimpleToast('Nomor sudah ada di Withdraw');
+     return;
+    }
+    const copiedEntry={...entry,id:'wd_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)};
+    card.withdrawEntries.push(copiedEntry);
+    persist();
+    showSimpleToast('Kartu disalin ke Withdraw');
+   });
+   el.querySelector('.move').addEventListener('click',async()=>{
+    card.claimEntries=card.claimEntries||[];
+    const normalizedNumber=String(entry.number||'').replace(/\\D/g,'');
+    const duplicate=card.claimEntries.some(item=>String(item.number||'').replace(/\\D/g,'')===normalizedNumber);
+    if(duplicate){
+     showSimpleToast('Kartu sudah ada di Klaim');
+     return;
+    }
+    if(!await simpleConfirm('Salin kartu ini ke Klaim?'))return;
+    const copied=await copyQuiet(entry.number);
+    const claimedEntry={...entry,id:'claim_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)};
+    card.claimEntries.push(claimedEntry);
+    persist();
+    showSimpleToast(copied?'Kartu disalin ke Klaim dan nomor disalin':'Kartu disalin ke Klaim');
+   });
+  }else if(pageMode==='withdraw'){
+   el.querySelector('.withdraw-copy').addEventListener('click',()=>copyText(entry.number));
+   el.querySelector('.withdraw-delete').addEventListener('click',async()=>{
+    if(!await simpleConfirm('Hapus tugas Withdraw ini?'))return;
+    card.withdrawHistoryEntries=card.withdrawHistoryEntries||[];
+    card.withdrawEntries=(card.withdrawEntries||[]).filter(x=>x.id!==entry.id);
+    card.withdrawHistoryEntries.push({...entry,withdrawDeletedAt:new Date().toISOString(),historyId:'withdraw_history_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)});
+    persist();renderEntries();showSimpleToast('Dipindahkan ke Riwayat Withdraw');
+   });
+  }else if(pageMode==='withdrawHistory'){
+   el.querySelector('.withdraw-history-restore').addEventListener('click',async()=>{
+    if(!await simpleConfirm('Pulihkan tugas ini ke Withdraw?'))return;
+    card.withdrawEntries=card.withdrawEntries||[];
+    if(hasWithdrawDuplicate(card,entry.number)){
+     showSimpleToast('Nomor sudah ada di Withdraw');
+     return;
+    }
+    card.withdrawHistoryEntries=(card.withdrawHistoryEntries||[]).filter(x=>(x.historyId||x.id)!==(entry.historyId||entry.id));
+    const restored={...entry};delete restored.historyId;delete restored.withdrawDeletedAt;
+    card.withdrawEntries.push(restored);
+    persist();renderEntries();showSimpleToast('Tugas dipulihkan ke Withdraw');
+   });
+   el.querySelector('.withdraw-history-delete').addEventListener('click',async()=>{
+    if(!await simpleConfirm('Hapus riwayat ini secara permanen?'))return;
+    card.withdrawHistoryEntries=(card.withdrawHistoryEntries||[]).filter(x=>(x.historyId||x.id)!==(entry.historyId||entry.id));
+    persist();renderEntries();showSimpleToast('Riwayat Withdraw dihapus');
+   });
+  }else if(pageMode==='claim'){
+   el.querySelector('.claim-copy').addEventListener('click',()=>copyText(entry.number));
+   el.querySelector('.delete-copy').addEventListener('click',async()=>{
+    if(!await simpleConfirm('Hapus kartu ini dari Klaim?'))return;
+    card.claimHistoryEntries=card.claimHistoryEntries||[];
+    card.claimEntries=(card.claimEntries||[]).filter(x=>x.id!==entry.id);
+    card.claimHistoryEntries.push({...entry,claimDeletedAt:new Date().toISOString(),historyId:'claim_history_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)});
+    persist();
+    renderEntries();
+    showSimpleToast('Kartu dipindahkan ke Riwayat Klaim');
+   });
+  }else{
+   el.querySelector('.restore').addEventListener('click',()=>{
+    if(pageMode==='claimHistory'){
+     card.claimEntries=card.claimEntries||[];
+     card.claimHistoryEntries=(card.claimHistoryEntries||[]).filter(x=>(x.historyId||x.id)!==(entry.historyId||entry.id));
+     const restored={...entry};delete restored.historyId;
+     card.claimEntries.push(restored);
+     persist();renderEntries();showSimpleToast('Kartu dikembalikan ke Klaim');
+    }else{
+     card.entries=card.entries||[];card[property]=card[property].filter(x=>x.id!==entry.id);card.entries.push(entry);persist();renderEntries();renderCards();
+    }
+   });
+   if(pageMode==='archive'){
+    el.querySelector('.archive-delete').addEventListener('click',async()=>{
+     if(!await simpleConfirm('Hapus nomor ini dari Arsip?'))return;
+     card.archivedEntries=(card.archivedEntries||[]).filter(x=>x.id!==entry.id);
+     persist();renderEntries();showSimpleToast('Nomor dihapus dari Arsip');
+    });
+   }
+  }
+  root.append(el);
+ });
+}
+function openCard(id){activeCardId=id;pageMode='detail';showPage('detail');renderEntries();window.scrollTo(0,0)}
+function openSubPage(mode){pageMode=mode;renderEntries();window.scrollTo(0,0)}
+function openForm(mode,item=null){
+ formMode=mode;editingCardId=mode==='card'&&item?item.id:null;editingEntryId=mode==='entry'&&item?item.id:null;
+ $('cardFields').hidden=mode!=='card';$('entryFields').hidden=mode!=='entry';
+ $('entryModeSwitch').hidden=!!item || mode!=='entry';
+ $('singleEntryFields').hidden=false;$('bulkEntryFields').hidden=true;
+ $('bulkWaInput').required=false;
+ $('titleInput').required=mode==='card';$('orderInput').required=mode==='card';
+ $('waInput').required=mode==='entry';$('entryOrderInput').required=mode==='entry';
+ setEntryAddMode('single');
+ $('modalHeading').textContent=mode==='card'?(item?'Edit Kartu WA':'Tambah Kartu WA'):(item?'Edit Nomor WA':'Tambah Nomor WA');
+ $('saveButton').textContent=item?'Simpan':'Tambah';
+ if(mode==='card'){$('titleInput').value=item?.title||'';$('orderInput').value=item?.order??(cards.length?Math.max(...cards.map(x=>Number(x.order)||0))+1:1)}
+ else{const card=cards.find(x=>x.id===activeCardId),entries=card?.entries||[];$('waInput').value=item?.number||'';$('entryOrderInput').value=item?.order??(entries.length?Math.max(...entries.map(x=>Number(x.order)||0))+1:1)}
+ $('modalBackdrop').classList.add('show');
+}
+function closeForm(){$('modalBackdrop').classList.remove('show');$('form').reset();editingCardId=null;editingEntryId=null}
+
+$('addCardButton').addEventListener('click',()=>openForm('card'));
+$('addEntryButton').addEventListener('click',()=>openForm('entry'));
+$('singleEntryMode').addEventListener('click',()=>setEntryAddMode('single'));
+$('bulkEntryMode').addEventListener('click',()=>setEntryAddMode('bulk'));
+$('claimButton').addEventListener('click',()=>openSubPage('claim'));
+$('claimHistoryButton').addEventListener('click',()=>openSubPage('claimHistory'));
+$('archiveButton').addEventListener('click',()=>openSubPage('archive'));
+$('withdrawButton').addEventListener('click',()=>openSubPage('withdraw'));
+$('withdrawHistoryButton').addEventListener('click',()=>openSubPage('withdrawHistory'));
+$('backButton').addEventListener('click',()=>{if(pageMode==='claimHistory'){pageMode='claim';renderEntries();window.scrollTo(0,0)}else if(pageMode==='withdrawHistory'){pageMode='withdraw';renderEntries();window.scrollTo(0,0)}else if(pageMode!=='detail'){pageMode='detail';renderEntries();window.scrollTo(0,0)}else{showPage('list');renderCards();window.scrollTo(0,0)}});
+$('closeModal').addEventListener('click',closeForm);$('cancelModal').addEventListener('click',closeForm);
+$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeForm()});
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+
+ if(formMode==='card'){
+  const title=$('titleInput').value.trim();
+  const order=Number($('orderInput').value);
+
+  if(!title){
+   showSimpleToast('Judul kartu wajib diisi');
+   $('titleInput').focus();
+   return;
+  }
+  if(!Number.isInteger(order)||order<1){
+   showSimpleToast('No Urut harus berupa angka minimal 1');
+   $('orderInput').focus();
+   return;
+  }
+
+  if(editingCardId){
+   const card=cards.find(x=>x.id===editingCardId);
+   if(!card){
+    showSimpleToast('Kartu tidak ditemukan');
+    return;
+   }
+   card.title=title;
+   card.order=order;
+  }else{
+   cards.push({
+    id:uid(),
+    title,
+    order,
+    entries:[],
+    claimEntries:[],
+    archivedEntries:[],
+    withdrawEntries:[],
+    withdrawHistoryEntries:[]
+   });
+  }
+
+  if(!persist()){
+   showSimpleToast('Kartu gagal disimpan. Periksa penyimpanan browser.');
+   return;
+  }
+  renderCards();
+  closeForm();
+  showSimpleToast(editingCardId?'Kartu berhasil diperbarui':'Kartu berhasil ditambahkan');
+  return;
+ }
+
+ const card=cards.find(x=>x.id===activeCardId);
+ if(!card){
+  showSimpleToast('Kartu WA tidak ditemukan');
+  return;
+ }
+ card.entries=card.entries||[];
+
+ if(editingEntryId){
+  const number=$('waInput').value.trim(),order=Number($('entryOrderInput').value);
+  if(!number||!Number.isInteger(order)||order<1){
+   showSimpleToast('Nomor dan No Urut wajib diisi');
+   return;
+  }
+  const entry=card.entries.find(x=>x.id===editingEntryId);
+  if(entry){entry.number=number;entry.order=order}
+ }else if(entryAddMode==='bulk'){
+  const numbers=$('bulkWaInput').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!numbers.length){
+   showSimpleToast('Masukkan minimal satu nomor');
+   $('bulkWaInput').focus();
+   return;
+  }
+  const firstOrder=card.entries.reduce((max,item)=>Math.max(max,Number(item.order)||0),0)+1;
+  numbers.forEach((number,index)=>card.entries.push({id:uid(),number,order:firstOrder+index,choice:''}));
+  if(!persist()){
+   showSimpleToast('Nomor gagal disimpan. Periksa penyimpanan browser.');
+   return;
+  }
+  renderEntries();renderCards();closeForm();
+  showSimpleToast(numbers.length+' nomor berhasil ditambahkan');
+  return;
+ }else{
+  const number=$('waInput').value.trim(),order=Number($('entryOrderInput').value);
+  if(!number||!Number.isInteger(order)||order<1){
+   showSimpleToast('Nomor dan No Urut wajib diisi');
+   return;
+  }
+  card.entries.push({id:uid(),number,order,choice:''});
+ }
+
+ if(!persist()){
+  showSimpleToast('Data gagal disimpan. Periksa penyimpanan browser.');
+  return;
+ }
+ renderEntries();renderCards();closeForm();
+ showSimpleToast(editingEntryId?'Nomor berhasil diperbarui':'Nomor berhasil ditambahkan');
+});
+async function copyQuiet(value){
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return true}
+ const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return !!ok}catch(e){return false}
+}
+async function copyText(value){const ok=await copyQuiet(value);alert(ok?'Nomor WA berhasil disalin':'Tidak dapat menyalin nomor. Silakan salin secara manual.')}
+renderCards();showPage('list');
+
+// Home hanya membuka/menyembunyikan menu VA, WD, LINK, dan WA.
+const homeToggleButton = document.getElementById('homeToggleButton');
+if (homeToggleButton) {
+  homeToggleButton.addEventListener('click', event => {
+    event.preventDefault();
+    const menuButtons = document.querySelectorAll(
+      '#homePageMenu .home-page-link:not(.home-link)'
+    );
+    const shouldShow = Array.from(menuButtons).some(button => button.hidden);
+    menuButtons.forEach(button => {
+      button.hidden = !shouldShow;
+      if (shouldShow) {
+        button.style.animation = 'none';
+        void button.offsetWidth;
+        button.style.animation = '';
+      }
+    });
+    homeToggleButton.setAttribute('aria-expanded', String(shouldShow));
+  });
+}
+
+
+
+// Jalur simpan langsung untuk kartu WA.
+// Menangani klik tombol secara langsung agar tidak bergantung pada submit form
+// atau validasi native browser yang dapat menghentikan event submit.
+$('saveButton').addEventListener('click', function(event){
+ if(formMode!=='card') return;
+
+ event.preventDefault();
+ event.stopImmediatePropagation();
+
+ const title=$('titleInput').value.trim();
+ const order=Number($('orderInput').value);
+
+ if(!title){
+  showSimpleToast('Judul kartu wajib diisi');
+  $('titleInput').focus();
+  return;
+ }
+ if(!Number.isInteger(order)||order<1){
+  showSimpleToast('No Urut harus berupa angka minimal 1');
+  $('orderInput').focus();
+  return;
+ }
+
+ const wasEditing=!!editingCardId;
+ let targetCard=null;
+
+ if(wasEditing){
+  targetCard=cards.find(item=>item.id===editingCardId);
+  if(!targetCard){
+   showSimpleToast('Kartu tidak ditemukan');
+   return;
+  }
+  const oldTitle=targetCard.title;
+  const oldOrder=targetCard.order;
+  targetCard.title=title;
+  targetCard.order=order;
+
+  if(!persist()){
+   targetCard.title=oldTitle;
+   targetCard.order=oldOrder;
+   return;
+  }
+ }else{
+  targetCard={
+   id:uid(),
+   title:title,
+   order:order,
+   entries:[],
+   claimEntries:[],
+   claimHistoryEntries:[],
+   archivedEntries:[],
+   withdrawEntries:[],
+   withdrawHistoryEntries:[]
+  };
+  cards.push(targetCard);
+
+  if(!persist()){
+   cards=cards.filter(item=>item.id!==targetCard.id);
+   return;
+  }
+ }
+
+ renderCards();
+ closeForm();
+ showSimpleToast(wasEditing?'Kartu berhasil diperbarui':'Kartu WA berhasil ditambahkan');
+}, true);
+
+
+
+// Animasi sentuh yang sama untuk Home, VA, WD, LINK, dan WA.
+// Navigasi VA/WD/LINK/WA ditunda sebentar agar animasi sempat terlihat.
+(() => {
+ const menu=document.getElementById('homePageMenu');
+ if(!menu) return;
+ const buttons=Array.from(menu.querySelectorAll('.home-page-link'));
+ const home=menu.querySelector('.home-link');
+ const timers=new WeakMap();
+
+ buttons.forEach(button=>{
+  button.addEventListener('pointerdown',()=>{
+   if(button.hidden) return;
+   const old=timers.get(button);
+   if(old) clearTimeout(old);
+   button.classList.add('touch-pressed');
+  },{passive:true});
+
+  button.addEventListener('pointercancel',()=>{
+   button.classList.remove('touch-pressed');
+  });
+
+  button.addEventListener('pointerleave',()=>{
+   if(!timers.has(button)) button.classList.remove('touch-pressed');
+  });
+
+  if(button===home) {
+   button.addEventListener('click',()=>{
+    const old=timers.get(button);
+    if(old) clearTimeout(old);
+    const timer=setTimeout(()=>button.classList.remove('touch-pressed'),150);
+    timers.set(button,timer);
+   });
+   return;
+  }
+
+  button.addEventListener('click',event=>{
+   if(button.hidden) return;
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   const old=timers.get(button);
+   if(old) clearTimeout(old);
+   const timer=setTimeout(()=>{
+    button.classList.remove('touch-pressed');
+    window.location.href=button.href;
+   },150);
+   timers.set(button,timer);
+  },true);
+ });
+})();
+
+</script>
+</body>
+</html>
+
