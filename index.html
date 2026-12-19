@@ -95,7 +95,7 @@
       border: 2px solid #555;
       border-radius: 14px;
       color: #555;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       text-align: center;
     }
@@ -551,6 +551,55 @@
 
     .va-entry-message {
       display: none !important;
+    }
+
+    /* Penghitung klik khusus pilihan VA A/B/C */
+    .va-click-counter-row {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 1px;
+    }
+    .va-click-counter-button,
+    .va-click-counter-reset {
+      width: 34px;
+      height: 33px;
+      flex: 0 0 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.7px solid #d16a78;
+      border-radius: 10px;
+      background: #fff0f2;
+      color: #b8324a;
+      padding: 4px;
+      font: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .va-click-counter-reset {
+      border-color: #d16a78;
+      background: #fff0f2;
+    }
+    .va-click-counter-reset svg {
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    @media (max-width: 380px) {
+      .va-click-counter-button,
+      .va-click-counter-reset {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+      }
     }
 
     .va-general-list {
@@ -1014,6 +1063,12 @@
     <div class="va-entry-row">
       <input class="va-number-input" id="mainVaNumber" type="text" inputmode="numeric" placeholder="Masukkan No VA" aria-label="Nomor Virtual Account">
     </div>
+    <div class="va-click-counter-row" id="vaClickCounterRow">
+      <button class="va-click-counter-button" id="vaClickCounter" type="button" aria-label="Tambah hitungan" title="Tambah hitungan">0</button>
+      <button class="va-click-counter-reset" id="vaClickCounterReset" type="button" aria-label="Reset hitungan" title="Reset hitungan">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"></path><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"></path></svg>
+      </button>
+    </div>
     <div class="va-general-list" id="vaGeneralList" aria-live="polite"></div>
   </section>
 
@@ -1202,6 +1257,7 @@
           mainVaTitle.value = title;
           localStorage.setItem(VA_SELECTED_TITLE_KEY, title);
           loadSelectedVaNumber();
+          renderVaClickCount();
           closeVaPickerDialog();
           renderVaPicker();
         });
@@ -1234,6 +1290,43 @@
 
     const vaGeneralList = document.getElementById('vaGeneralList');
     const vaEntryRow = document.querySelector('.va-entry-row');
+    const vaClickCounterRow = document.getElementById('vaClickCounterRow');
+    const vaClickCounter = document.getElementById('vaClickCounter');
+    const vaClickCounterReset = document.getElementById('vaClickCounterReset');
+    const VA_CLICK_COUNTS_KEY = 'virtualAccountClickCounts';
+    let vaClickCounts = {};
+    try {
+      vaClickCounts = JSON.parse(localStorage.getItem(VA_CLICK_COUNTS_KEY) || '{}') || {};
+    } catch {
+      vaClickCounts = {};
+    }
+    function getCurrentVaClickCount() {
+      const title = String(mainVaTitle.value || '').trim();
+      return title && title.toLowerCase() !== 'umum'
+        ? Math.max(0, Number(vaClickCounts[title]) || 0)
+        : 0;
+    }
+    function renderVaClickCount() {
+      vaClickCounter.textContent = String(getCurrentVaClickCount());
+    }
+    function saveVaClickCounts() {
+      localStorage.setItem(VA_CLICK_COUNTS_KEY, JSON.stringify(vaClickCounts));
+    }
+    vaClickCounter.addEventListener('click', () => {
+      const title = String(mainVaTitle.value || '').trim();
+      if (!title || title.toLowerCase() === 'umum') return;
+      vaClickCounts[title] = getCurrentVaClickCount() + 1;
+      saveVaClickCounts();
+      renderVaClickCount();
+    });
+    vaClickCounterReset.addEventListener('click', () => {
+      const title = String(mainVaTitle.value || '').trim();
+      if (!title || title.toLowerCase() === 'umum') return;
+      vaClickCounts[title] = 0;
+      saveVaClickCounts();
+      renderVaClickCount();
+    });
+    renderVaClickCount();
     const openVaHistory = document.getElementById('openVaHistory');
     const vaHistoryBackdrop = document.getElementById('vaHistoryBackdrop');
     const closeVaHistory = document.getElementById('closeVaHistory');
@@ -1246,6 +1339,7 @@
       // Pilihan A/B/C menampilkan satu kolom input utama saja.
       // Daftar kartu hanya ditampilkan ketika pilihan Umum aktif.
       vaEntryRow.style.display = isGeneral ? 'none' : 'flex';
+      vaClickCounterRow.style.display = isGeneral ? 'none' : 'flex';
       vaGeneralList.classList.toggle('is-visible', isGeneral);
       vaGeneralList.replaceChildren();
       if (!isGeneral) return;
@@ -1460,6 +1554,7 @@
 
     function loadSelectedVaNumber() {
       const title = mainVaTitle.value;
+      renderVaClickCount();
       document.querySelector(".va-title-control-row").classList.toggle("is-general", title.trim().toLowerCase() === "umum");
       renderGeneralVaCards();
       if (currentNumberRef && currentNumberHandler) {
@@ -1506,6 +1601,7 @@
       if (mainVaTitle.value) localStorage.setItem(VA_SELECTED_TITLE_KEY, mainVaTitle.value);
       else localStorage.removeItem(VA_SELECTED_TITLE_KEY);
       loadSelectedVaNumber();
+      renderVaClickCount();
     });
 
     async function saveVaNumberForTitle(title, number) {
