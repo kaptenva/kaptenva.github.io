@@ -3196,6 +3196,90 @@ button, .entry-action {
   stroke: currentColor !important;
 }
 
+
+
+    /* Navigasi Home, VA, WD, LINK, dan WA mengikuti desain wa.html */
+    #homePageMenu {
+      display: flex !important;
+      justify-content: flex-start !important;
+      align-items: center !important;
+      gap: 5px !important;
+      width: 100%;
+      margin: 0 0 14px;
+    }
+    #homePageMenu > .home-page-link[hidden] {
+      display: none !important;
+    }
+    #homePageMenu > .home-page-link {
+      box-sizing: border-box !important;
+      flex: 0 0 45px !important;
+      width: 45px !important;
+      min-width: 45px !important;
+      max-width: 45px !important;
+      height: 45px !important;
+      min-height: 45px !important;
+      max-height: 45px !important;
+      padding: 2px 1px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 1px !important;
+      border: 1.5px solid currentColor !important;
+      border-radius: 12px !important;
+      text-decoration: none !important;
+      font-size: 10px !important;
+      line-height: 1 !important;
+      font-weight: 800 !important;
+      opacity: 1 !important;
+      transform: none;
+      animation: none !important;
+      box-shadow: none !important;
+      -webkit-tap-highlight-color: transparent !important;
+      touch-action: manipulation !important;
+      transition: transform 120ms ease, background-color 120ms ease, color 120ms ease, border-color 120ms ease !important;
+    }
+    #homePageMenu > .home-page-link svg {
+      display: block;
+      width: 22px !important;
+      height: 22px !important;
+      fill: none !important;
+      stroke: currentColor !important;
+      stroke-width: 1.8 !important;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #homePageMenu > .home-link { color: #555 !important; background: #fff !important; }
+    #homePageMenu > .va-link { color: #1684d8 !important; background: #e8f5ff !important; }
+    #homePageMenu > .wd-link { color: #8650b5 !important; background: #f5edff !important; }
+    #homePageMenu > .link-link { color: #a68a00 !important; background: #fffbe0 !important; }
+    #homePageMenu > .wa-link { color: #159b53 !important; background: #e9fff1 !important; }
+    #homePageMenu > .home-page-link.touch-pressed,
+    #homePageMenu > .home-page-link:active {
+      transform: scale(.90) !important;
+      background: #d9dde2 !important;
+      color: #333 !important;
+      border-color: #9aa0a6 !important;
+      box-shadow: none !important;
+    }
+    #homePageMenu > .home-page-link.touch-pressed svg,
+    #homePageMenu > .home-page-link:active svg {
+      color: #333 !important;
+      stroke: currentColor !important;
+    }
+    @media (max-width: 380px) {
+      #homePageMenu { gap: 4px !important; }
+      #homePageMenu > .home-page-link {
+        flex-basis: 45px !important;
+        width: 45px !important;
+        min-width: 45px !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #homePageMenu > .home-page-link { transition: none !important; }
+      #homePageMenu > .home-page-link:active { transform: none !important; }
+    }
+
 </style>
 </head>
 <body>
@@ -3204,21 +3288,26 @@ button, .entry-action {
   <div class="cover-home-row">
    <nav class="home-page-menu" id="homePageMenu" aria-label="Navigasi halaman">
     <a class="home-page-link home-link" href="#" id="homeToggleButton" aria-label="Home" aria-expanded="false">
-     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5v11h13v-11M9.5 20.5v-7h5v7"/></svg><span>Home</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5v11h13v-11M9.5 20.5v-7h5v7"/></svg>
+      <span>Home</span>
     </a>
-    <a class="home-page-link va-link" hidden href="va.html" aria-label="VA">
-     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a2 2 0 0 1 2 2v11H5.5A2.5 2.5 0 0 1 3 15.5z"/><path d="M3 8h15a2 2 0 0 1 2 2v2h-5a2 2 0 0 0 0 4h5M16 14h.01"/></svg><span>VA</span>
+    <a class="home-page-link va-link" href="index.html" aria-label="VA" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a2 2 0 0 1 2 2v11H5.5A2.5 2.5 0 0 1 3 15.5z"/><path d="M3 8h15a2 2 0 0 1 2 2v2h-5a2 2 0 0 0 0 4h5M16 14h.01"/></svg>
+      <span>VA</span>
     </a>
-    <a class="home-page-link wd-link" hidden href="wd.html" aria-label="WD">
-     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M5.5 8h1m11 8h1"/></svg><span>WD</span>
+    <a class="home-page-link wd-link" href="wd.html" aria-label="WD" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M5.5 8h1m11 8h1"/></svg>
+      <span>WD</span>
     </a>
-    <a class="home-page-link link-link" hidden href="link.html" aria-label="LINK">
-     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 14.5-1 1a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0M14.5 9.5l1-1a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0M8 16l8-8"/></svg><span>LINK</span>
+    <a class="home-page-link link-link" href="link.html" aria-label="LINK" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 14.5-1 1a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0M14.5 9.5l1-1a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0M8 16l8-8"/></svg>
+      <span>LINK</span>
     </a>
-    <a class="home-page-link wa-link" hidden href="wa.html" aria-label="WA" aria-current="page">
-     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.8a8.2 8.2 0 1 1 16-3.5Z"/><path d="M8.5 8.3c.3-.6.6-.6 1-.6h.4c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.5.9 1.3 1.6 2.2 2 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2.1-3.1-.3-.9-.1-1.9.3-2.7Z"/></svg><span>WA</span>
+    <a class="home-page-link wa-link" href="wa.html" aria-label="WA" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.8a8.2 8.2 0 1 1 16-3.5Z"/><path d="M8.5 8.3c.3-.6.6-.6 1-.6h.4c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.5.9 1.3 1.6 2.2 2 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2.1-3.1-.3-.9-.1-1.9.3-2.7Z"/></svg>
+      <span>WA</span>
     </a>
-   </nav>
+  </nav>
   </div>
   <div class="heading"><h1>DAFTAR NO WA</h1><button class="add-main" id="addCardButton"><span>＋</span> Tambah</button></div>
   <section class="cards" id="cards" aria-label="Daftar kartu WA"></section>
@@ -3710,27 +3799,56 @@ async function copyQuiet(value){
 async function copyText(value){const ok=await copyQuiet(value);alert(ok?'Nomor WA berhasil disalin':'Tidak dapat menyalin nomor. Silakan salin secara manual.')}
 renderCards();showPage('list');
 
-// Home hanya membuka/menyembunyikan menu VA, WD, LINK, dan WA.
-const homeToggleButton = document.getElementById('homeToggleButton');
-if (homeToggleButton) {
-  homeToggleButton.addEventListener('click', event => {
-    event.preventDefault();
-    const menuButtons = document.querySelectorAll(
-      '#homePageMenu .home-page-link:not(.home-link)'
-    );
-    const shouldShow = Array.from(menuButtons).some(button => button.hidden);
-    menuButtons.forEach(button => {
-      button.hidden = !shouldShow;
-      if (shouldShow) {
-        button.style.animation = 'none';
-        void button.offsetWidth;
-        button.style.animation = '';
-      }
-    });
-    homeToggleButton.setAttribute('aria-expanded', String(shouldShow));
-  });
-}
+    // Home membuka/menyembunyikan tombol. VA, WD, LINK, dan WA menuju file masing-masing.
+    (() => {
+      const menu = document.getElementById('homePageMenu');
+      if (!menu) return;
+      const home = document.getElementById('homeToggleButton');
+      const otherButtons = Array.from(menu.querySelectorAll('.home-page-link:not(.home-link)'));
+      const allButtons = Array.from(menu.querySelectorAll('.home-page-link'));
+      const timers = new WeakMap();
 
+      home.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const shouldShow = otherButtons.some(button => button.hidden);
+        otherButtons.forEach(button => {
+          button.hidden = !shouldShow;
+          button.classList.remove('touch-pressed');
+        });
+        home.setAttribute('aria-expanded', String(shouldShow));
+        const oldTimer = timers.get(home);
+        if (oldTimer) clearTimeout(oldTimer);
+        timers.set(home, setTimeout(() => home.classList.remove('touch-pressed'), 150));
+      }, true);
+
+      allButtons.forEach((button) => {
+        button.addEventListener('pointerdown', () => {
+          if (button.hidden) return;
+          const oldTimer = timers.get(button);
+          if (oldTimer) clearTimeout(oldTimer);
+          button.classList.add('touch-pressed');
+        }, { passive: true });
+
+        button.addEventListener('pointercancel', () => {
+          button.classList.remove('touch-pressed');
+        });
+
+        if (button !== home) {
+          button.addEventListener('click', (event) => {
+            if (button.hidden) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const oldTimer = timers.get(button);
+            if (oldTimer) clearTimeout(oldTimer);
+            timers.set(button, setTimeout(() => {
+              button.classList.remove('touch-pressed');
+              window.location.href = button.href;
+            }, 150));
+          }, true);
+        }
+      });
+    })();
 
 
 // Jalur simpan langsung untuk kartu WA.
@@ -3802,55 +3920,7 @@ $('saveButton').addEventListener('click', function(event){
 
 
 
-// Animasi sentuh yang sama untuk Home, VA, WD, LINK, dan WA.
-// Navigasi VA/WD/LINK/WA ditunda sebentar agar animasi sempat terlihat.
-(() => {
- const menu=document.getElementById('homePageMenu');
- if(!menu) return;
- const buttons=Array.from(menu.querySelectorAll('.home-page-link'));
- const home=menu.querySelector('.home-link');
- const timers=new WeakMap();
 
- buttons.forEach(button=>{
-  button.addEventListener('pointerdown',()=>{
-   if(button.hidden) return;
-   const old=timers.get(button);
-   if(old) clearTimeout(old);
-   button.classList.add('touch-pressed');
-  },{passive:true});
-
-  button.addEventListener('pointercancel',()=>{
-   button.classList.remove('touch-pressed');
-  });
-
-  button.addEventListener('pointerleave',()=>{
-   if(!timers.has(button)) button.classList.remove('touch-pressed');
-  });
-
-  if(button===home) {
-   button.addEventListener('click',()=>{
-    const old=timers.get(button);
-    if(old) clearTimeout(old);
-    const timer=setTimeout(()=>button.classList.remove('touch-pressed'),150);
-    timers.set(button,timer);
-   });
-   return;
-  }
-
-  button.addEventListener('click',event=>{
-   if(button.hidden) return;
-   event.preventDefault();
-   event.stopImmediatePropagation();
-   const old=timers.get(button);
-   if(old) clearTimeout(old);
-   const timer=setTimeout(()=>{
-    button.classList.remove('touch-pressed');
-    window.location.href=button.href;
-   },150);
-   timers.set(button,timer);
-  },true);
- });
-})();
 
 </script>
 </body>
