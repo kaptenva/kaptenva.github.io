@@ -3372,6 +3372,8 @@ button, .entry-action {
   <div class="modal-actions"><button type="button" class="cancel" id="cancelModal">Batal</button><button type="submit" class="save" id="saveButton">Tambah</button></div>
  </form>
 </div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 const $=id=>document.getElementById(id),STORE_KEY='daftarNoWa_v3';
 function simpleConfirm(message, options={}){
@@ -3426,7 +3428,94 @@ function setEntryAddMode(mode){
 }
 
 function loadData(){try{const d=JSON.parse(localStorage.getItem(STORE_KEY));return Array.isArray(d)?d:[]}catch(e){return []}}
-function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(cards));return true}catch(e){alert('Penyimpanan browser tidak tersedia.');return false}}
+
+// Semua perangkat memakai satu jalur Firebase bersama untuk seluruh kartu WA.
+const WA_FIREBASE_CONFIG = {
+ apiKey: 'AIzaSyCOoI-por0PN1T-ZSAXK-olhYPMqd9eQ',
+ authDomain: 'kaptenva.firebaseapp.com',
+ databaseURL: 'https://kaptenva-default-rtdb.asia-southeast1.firebasedatabase.app',
+ projectId: 'kaptenva',
+ storageBucket: 'kaptenva.firebasestorage.app',
+ messagingSenderId: '312532383405',
+ appId: '1:312532383405:web:36cee8afc06572f8487824'
+};
+const WA_SHARED_PATH = 'shared/wa/cards';
+let waDatabase = null;
+let waCardsRef = null;
+let waRemoteReady = false;
+let waWriteQueue = Promise.resolve();
+
+try {
+ if (window.firebase && typeof window.firebase.database === 'function') {
+  if (!firebase.apps.length) firebase.initializeApp(WA_FIREBASE_CONFIG);
+  waDatabase = firebase.database();
+  waCardsRef = waDatabase.ref(WA_SHARED_PATH);
+ } else {
+  console.error('Firebase SDK WA tidak tersedia.');
+ }
+} catch (error) {
+ console.error('Firebase WA gagal diinisialisasi:', error);
+}
+
+function persist(){
+ try {
+  localStorage.setItem(STORE_KEY,JSON.stringify(cards));
+ } catch(e) {
+  alert('Penyimpanan browser tidak tersedia.');
+  return false;
+ }
+ if (waCardsRef && waRemoteReady) {
+  const snapshot = JSON.parse(JSON.stringify(cards));
+  waWriteQueue = waWriteQueue.then(() => waCardsRef.set(snapshot)).catch(error => {
+   console.error('Gagal menyinkronkan kartu WA:', error);
+   showSimpleToast('Sinkronisasi gagal. Periksa koneksi internet.');
+  });
+ }
+ return true;
+}
+
+if (waCardsRef) {
+ // Pindahkan data lokal lama ke Firebase hanya jika database bersama masih kosong.
+ const localCardsAtStart = JSON.parse(JSON.stringify(cards));
+ waCardsRef.transaction(current => {
+  if (current === null && localCardsAtStart.length) return localCardsAtStart;
+  return current;
+ }, (error, committed) => {
+  if (error) console.error('Migrasi data kartu WA gagal:', error);
+  if (!committed && error) showSimpleToast('Gagal menghubungkan sinkronisasi WA.');
+ });
+
+ waCardsRef.on('value', snapshot => {
+  const sharedCards = snapshot.val();
+  if (Array.isArray(sharedCards)) {
+   cards = sharedCards;
+   try { localStorage.setItem(STORE_KEY, JSON.stringify(cards)); } catch(e) {}
+   waRemoteReady = true;
+   renderCards();
+   if (activeCardId && cards.some(card => card.id === activeCardId)) renderEntries();
+   else if (activeCardId) { activeCardId = null; showPage('list'); }
+  } else if (sharedCards && typeof sharedCards === 'object') {
+   // Kompatibilitas jika data tersimpan sebagai object Firebase.
+   cards = Object.values(sharedCards);
+   try { localStorage.setItem(STORE_KEY, JSON.stringify(cards)); } catch(e) {}
+   waRemoteReady = true;
+   renderCards();
+   if (activeCardId && cards.some(card => card.id === activeCardId)) renderEntries();
+  } else {
+   // Jangan menimpa data lokal saat transaksi migrasi awal sedang berlangsung.
+   if (!localCardsAtStart.length) {
+    cards = [];
+    waRemoteReady = true;
+    renderCards();
+   }
+  }
+ }, error => {
+  console.error('Gagal membaca data kartu WA dari Firebase:', error);
+  showSimpleToast('Gagal memuat data bersama. Periksa koneksi.');
+ });
+} else {
+ console.warn('Data WA sementara hanya tersimpan di perangkat ini karena Firebase tidak aktif.');
+}
 function sorted(items){return [...(items||[])].sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0))}
 // Nomor dibandingkan berdasarkan angka saja agar format spasi/tanda baca tidak membuat duplikat.
 function normalizePhoneNumber(value){return String(value||'').replace(/\D/g,'')}
