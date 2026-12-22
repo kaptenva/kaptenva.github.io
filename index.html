@@ -426,6 +426,15 @@ try {
        titleLink.href=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
        titleLink.target='_blank';titleLink.rel='noopener noreferrer';
        titleLink.textContent=item.title;titleLink.setAttribute('aria-label','Buka '+item.title);
+       // Di WebToApp, gunakan native bridge bila tersedia agar URL dibuka
+       // melalui browser eksternal. Di browser biasa, tetap gunakan tab baru.
+       titleLink.addEventListener('click',event=>{
+         const bridge=window.NativeBridge;
+         if(bridge && typeof bridge.openUrl==='function'){
+           event.preventDefault();
+           bridge.openUrl(titleLink.href);
+         }
+       });
        heading.appendChild(titleLink);
      }else{
        heading.textContent=item.title;
