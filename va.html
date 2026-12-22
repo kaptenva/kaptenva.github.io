@@ -1106,6 +1106,47 @@ input[type="submit"]:active,
 @media(max-width:380px){#homePageMenu.home-page-menu,nav#homePageMenu{gap:5px!important;height:45px!important;min-height:45px!important;}#homePageMenu>.home-page-link{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}#homePageMenu>.home-page-link svg{width:25px!important;height:25px!important;}}
 </style>
 
+<style id="unified-nav-position">
+body { padding: 18px 14px !important; }
+
+/* Penyamaan posisi dan ukuran navigasi — patokan va.html */
+#homePageMenu {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: 100% !important;
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+}
+#homePageMenu > .home-page-link {
+  box-sizing: border-box !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 2px 1px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+#homePageMenu > .home-page-link span { display: none !important; }
+#homePageMenu > .home-page-link svg {
+  display: block !important;
+  width: 25px !important;
+  height: 25px !important;
+  flex: 0 0 25px !important;
+}
+#homePageMenu > .home-page-link[hidden] { display: none !important; }
+
+</style>
 </head>
 <body>
   <nav class="home-page-menu" id="homePageMenu" aria-label="Navigasi halaman"><a class="home-page-link home-link" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5v11h13v-11M9.5 20.5v-7h5v7"/></svg><span>Home</span></a><a class="home-page-link va-link" href="va.html" aria-label="VA" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a2 2 0 0 1 2 2v11H5.5A2.5 2.5 0 0 1 3 15.5z"/><path d="M3 8h15a2 2 0 0 1 2 2v2h-5a2 2 0 0 0 0 4h5M16 14h.01"/></svg><span>VA</span></a><a class="home-page-link wd-link" href="wd.html" aria-label="WD"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M5.5 8h1m11 8h1"/></svg><span>WD</span></a><a class="home-page-link link-link" href="link.html" aria-label="LINK"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 14.5-1 1a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0 M14.5 9.5l1-1a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0 M8 16l8-8"/></svg><span>LINK</span></a><a class="home-page-link wa-link" href="wa.html" aria-label="WA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20l1.1-4.7a8.5 8.5 0 1 1 16.4-3.7Z"/><path d="M8.4 7.9c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.3 1.6 2.2 2 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.3.3.5 0 .4-.2 1-.6 1.3-.4.4-1 .7-1.7.7-.5 0-1.2-.2-2-.5-1.4-.6-2.7-1.8-3.6-3.1-.7-1-1.1-2-1.1-2.8 0-.6.2-1.1.6-1.5Z"/></svg><span>WA</span></a></nav>

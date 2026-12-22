@@ -638,6 +638,47 @@ input[type="submit"]:active,
 @media(max-width:380px){#homePageMenu.home-page-menu,nav#homePageMenu{gap:5px!important;height:45px!important;min-height:45px!important;}#homePageMenu>.home-page-link{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}#homePageMenu>.home-page-link svg{width:25px!important;height:25px!important;}}
 </style>
 
+<style id="unified-nav-position">
+.wrap { padding: 18px 14px 24px !important; }
+
+/* Penyamaan posisi dan ukuran navigasi — patokan va.html */
+#homePageMenu {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: 100% !important;
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+}
+#homePageMenu > .home-page-link {
+  box-sizing: border-box !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 2px 1px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+#homePageMenu > .home-page-link span { display: none !important; }
+#homePageMenu > .home-page-link svg {
+  display: block !important;
+  width: 25px !important;
+  height: 25px !important;
+  flex: 0 0 25px !important;
+}
+#homePageMenu > .home-page-link[hidden] { display: none !important; }
+
+</style>
 </head>
 <body>
   <div class="wrap">
