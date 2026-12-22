@@ -238,6 +238,21 @@ h1 { flex: 1; }
   color: #fff;
 }
 .entry-copy svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; }
+/* Tombol Salin WA: cegah kilatan/garis putih bawaan browser saat disentuh. */
+.entry-copy,
+.entry-copy:active,
+.entry-copy:focus,
+.entry-copy:focus-visible {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  background: var(--accent) !important;
+}
+.entry-copy { padding: 0; transition: transform 120ms ease-out; }
+.entry-copy:active { transform: scale(.94); }
 .entry-main {
   display: flex;
   flex-direction: column;
@@ -372,10 +387,12 @@ h1 { flex: 1; }
 .modal label { display: block; margin: 11px 0 5px; font-size: 13px; font-weight: 700; }
 .modal input { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid #b9bdc3; border-radius: 9px; }
 .simple-toast {
+  display: none;
   position: fixed; left: 50%; bottom: 24px; z-index: 80;
   transform: translateX(-50%); padding: 9px 14px;
   border-radius: 10px; background: #222; color: #fff; font-size: 13px;
 }
+.simple-toast.show { display: block; }
 @media (max-width: 560px) {
   .page { padding: 18px 12px 30px; }
   .cover-home-row { margin-bottom: 24px; }
@@ -3869,7 +3886,7 @@ async function copyQuiet(value){
  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return true}
  const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return !!ok}catch(e){return false}
 }
-async function copyText(value){const ok=await copyQuiet(value);alert(ok?'Nomor WA berhasil disalin':'Tidak dapat menyalin nomor. Silakan salin secara manual.')}
+async function copyText(value){const ok=await copyQuiet(value);if(!ok)showSimpleToast('Tidak dapat menyalin nomor. Silakan salin secara manual.')}
 renderCards();showPage('list');
 
 

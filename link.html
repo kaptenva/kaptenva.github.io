@@ -1296,7 +1296,37 @@ const titleRow=document.createElement("div");titleRow.className="card-title-row"
 const title=document.createElement("div");title.className="title";title.textContent=item.title||"(Tanpa judul)";
 const flags=document.createElement("div");flags.className="card-flags";
 const check=document.createElement("button");check.type="button";check.className="flag-action"+(item.checked?" active":"");check.title="Centang";check.setAttribute("aria-label","Centang");check.setAttribute("aria-pressed",String(!!item.checked));check.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 12.2 6.1 8.9 9.2 12 18.1 3.1 21.4 6.4 9.2 18.6Z" fill="#ffffff" stroke="#171c22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';check.onclick=async e=>{e.stopPropagation();const next=!item.checked;try{await ref.child(id).update({checked:next});item.checked=next;check.classList.toggle("active",next);check.setAttribute("aria-pressed",String(next))}catch(err){msg("Gagal")}};
-flags.append(check);titleRow.append(title,flags);main.append(titleRow);if(String(item.noWa||"").trim()){const noWa=document.createElement("div");noWa.className="card-no-wa";noWa.textContent=String(item.noWa).trim();main.append(noWa)}if(String(item.note||"").trim()){const note=document.createElement("div");note.className="card-note";note.textContent=item.note;main.append(note)}const open=()=>{let u=String(item.url||"").trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;if(u)window.open(u,"_blank","noopener,noreferrer")};main.onclick=open;main.onkeydown=e=>{if(e.key==="Enter")open()};
+flags.append(check);titleRow.append(title,flags);main.append(titleRow);if(String(item.noWa||"").trim()){const noWa=document.createElement("div");noWa.className="card-no-wa";noWa.textContent=String(item.noWa).trim();main.append(noWa)}if(String(item.note||"").trim()){const note=document.createElement("div");note.className="card-note";note.textContent=item.note;main.append(note)}const open=()=>{
+  let u=String(item.url||"").trim();
+  if(!u)return;
+
+  // Shopee app deep link: ambil URL web dari parameter navigate_url.
+  if(/^shopeeid:\/\//i.test(u)){
+    try{
+      const deepLink=new URL(u);
+      let target=deepLink.searchParams.get("navigate_url")||deepLink.searchParams.get("url")||"";
+      // Beberapa deep link membungkus URL lebih dari sekali.
+      for(let n=0;n<2 && target && !/^https?:\/\//i.test(target);n++){
+        try{target=decodeURIComponent(target)}catch(_){break}
+      }
+      u=target.trim();
+    }catch(_){
+      u="";
+    }
+  }
+
+  // URL biasa tanpa protokol dianggap sebagai alamat HTTPS.
+  if(u && !/^https?:\/\//i.test(u))u="https://"+u;
+
+  // Hanya buka alamat web yang valid; External Links WebToApp akan
+  // mengarahkan tautan tersebut ke browser luar aplikasi.
+  if(/^https?:\/\//i.test(u)){
+    window.open(u,"_blank","noopener,noreferrer");
+  }else{
+    msg("Link tidak valid");
+  }
+};
+main.onclick=open;main.onkeydown=e=>{if(e.key==="Enter")open()};
 const acts=document.createElement("div");acts.className="actions";
 const edit=document.createElement("button");edit.className="action";edit.type="button";edit.title="Edit";edit.innerHTML=svg.edit;edit.onclick=()=>{$("editId").value=id;$("editOrder").value=String(i+1);$("editOrderField").style.display="block";$("editTitle").value=item.title||"";$("editUser").value=item.userName||"";$("editUrl").value=item.url||"";$("editNoWa").value=item.noWa||"";$("editNote").value=item.note||"";updateEditSaveColor();modal("editOverlay",true)};acts.append(edit);
 const del=document.createElement("button");del.className="action";del.type="button";del.title="Hapus";del.innerHTML=svg.trash;del.onclick=()=>{pendingDeleteCard=id;$("cardDeleteName").textContent=(item.title||"Kartu");modal("cardDeleteOverlay",true)};acts.append(del);
