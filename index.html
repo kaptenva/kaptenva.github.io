@@ -572,6 +572,33 @@ try {
        heading.textContent=item.title;
      }
      main.appendChild(heading);
+     // Seluruh area isi kartu dapat membuka link tersimpan.
+     // Klik pada tombol/tautan yang sudah ada tetap menjalankan fungsi masing-masing.
+     if(item.link){
+       main.style.cursor='pointer';
+       main.setAttribute('role','link');
+       main.setAttribute('tabindex','0');
+       main.setAttribute('aria-label','Buka link '+(item.title||'kartu'));
+       const openSavedLink=()=>{
+         const savedUrl=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
+         const bridge=window.NativeBridge;
+         if(bridge && typeof bridge.openUrl==='function'){
+           bridge.openUrl(savedUrl);
+         }else{
+           window.open(savedUrl,'_blank','noopener,noreferrer');
+         }
+       };
+       main.addEventListener('click',event=>{
+         if(event.target.closest('a,button')) return;
+         openSavedLink();
+       });
+       main.addEventListener('keydown',event=>{
+         if((event.key==='Enter'||event.key===' ') && event.target===main){
+           event.preventDefault();
+           openSavedLink();
+         }
+       });
+     }
      if(item.showOrder===true || item.showOrder===undefined){
        const note=document.createElement('div');note.className='saved-card-note';note.textContent='#'+String(item.order);main.appendChild(note);
      }
