@@ -95,6 +95,60 @@ body{margin:0;min-height:100vh;background:#ffffff;color:#555555;font-family:'Seg
   .saved-card-title{font-size:13px}
 }
 </style>
+
+
+
+
+<style id="uniform-touch-button-animation">
+/* Sentuhan tanpa efek mengecil dan tanpa kilatan putih. */
+button,
+input[type="button"],
+input[type="submit"],
+[role="button"],
+.home-page-link {
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation;
+  transform: none !important;
+  transition: none !important;
+}
+button:active:not(:disabled),
+button.touch-pressed,
+input[type="button"]:active,
+input[type="submit"]:active,
+[role="button"]:active,
+[role="button"].touch-pressed,
+.home-page-link:active,
+.home-page-link.touch-pressed {
+  transform: none !important;
+}
+</style>
+
+<style id="copy-success-notice-style">
+#copySuccessNotice {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  transform: translateX(-50%);
+  z-index: 2147483000;
+  display: none;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: rgba(35, 39, 43, .92);
+  color: #fff;
+  font: 12px/1.35 system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#copySuccessNotice.is-visible { display: block; }
+</style>
+
+<style id="card-copy-darken-only">
+
+/* Efek gelap hanya untuk tombol Salin di dalam kartu. */
+.saved-card-copy:active { filter: brightness(.82) !important; }
+
+</style>
 </head>
 <body>
 <div class="container">
@@ -490,3 +544,53 @@ try {
 
 </body>
 </html>
+
+<script id="copy-success-notice-script">
+(() => {
+  if (window.__copySuccessNoticeInstalled) return;
+  window.__copySuccessNoticeInstalled = true;
+
+  let noticeTimer = null;
+  function showCopySuccessNotice() {
+    let notice = document.getElementById('copySuccessNotice');
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'copySuccessNotice';
+      notice.setAttribute('role', 'status');
+      notice.setAttribute('aria-live', 'polite');
+      notice.textContent = 'Berhasil menyalin';
+      document.body.appendChild(notice);
+    }
+    notice.textContent = 'Berhasil menyalin';
+    notice.classList.add('is-visible');
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => notice.classList.remove('is-visible'), 1500);
+  }
+
+  // Clipboard API: tampilkan pesan hanya setelah penyalinan berhasil.
+  try {
+    const clipboard = navigator.clipboard;
+    if (clipboard && typeof clipboard.writeText === 'function') {
+      const originalWriteText = clipboard.writeText.bind(clipboard);
+      clipboard.writeText = async (value) => {
+        const result = await originalWriteText(value);
+        showCopySuccessNotice();
+        return result;
+      };
+    }
+  } catch (error) {}
+
+  // Fallback browser/file lokal: execCommand mengembalikan true jika berhasil.
+  try {
+    const originalExecCommand = document.execCommand.bind(document);
+    document.execCommand = (command, ...args) => {
+      const result = originalExecCommand(command, ...args);
+      if (String(command).toLowerCase() === 'copy' && result) {
+        showCopySuccessNotice();
+      }
+      return result;
+    };
+  } catch (error) {}
+})();
+</script>
+

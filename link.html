@@ -1216,7 +1216,58 @@ html,body{
   .brand-card{font-size:20px!important;}
   .brand-card small{font-size:15px!important;}
 }
-</style></head><body><div class="page">
+</style>
+<style id="uniform-touch-button-animation">
+/* Sentuhan tanpa efek mengecil dan tanpa kilatan putih. */
+button,
+input[type="button"],
+input[type="submit"],
+[role="button"],
+.home-page-link {
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation;
+  transform: none !important;
+  transition: none !important;
+}
+button:active:not(:disabled),
+button.touch-pressed,
+input[type="button"]:active,
+input[type="submit"]:active,
+[role="button"]:active,
+[role="button"].touch-pressed,
+.home-page-link:active,
+.home-page-link.touch-pressed {
+  transform: none !important;
+}
+</style>
+
+<style id="copy-success-notice-style">
+#copySuccessNotice {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  transform: translateX(-50%);
+  z-index: 2147483000;
+  display: none;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: rgba(35, 39, 43, .92);
+  color: #fff;
+  font: 12px/1.35 system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#copySuccessNotice.is-visible { display: block; }
+</style>
+
+<style id="card-copy-darken-only">
+
+/* Efek gelap hanya untuk tombol Salin di dalam kartu LINK. */
+.card .copy:active { filter: brightness(.82) !important; }
+
+</style>
+</head><body><div class="page">
   <nav class="home-page-menu" id="homePageMenu" aria-label="Navigasi halaman">
     <a class="home-page-link home-link" href="index.html" id="homeToggleButton" aria-label="Home" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5v11h13v-11M9.5 20.5v-7h5v7"/></svg>
@@ -1536,4 +1587,54 @@ $("editForm").onsubmit=async e=>{
 };
 try{if(!firebase.apps.length)firebase.initializeApp(cfg);const db=firebase.database();db.ref(".info/connected").on("value",s=>{status.textContent=s.val()?"Terhubung ke Firebase • Sinkronisasi aktif":"Menghubungkan ke Firebase..."});ref=db.ref("shared/link/entries");brandsRef=db.ref("shared/link/brands");brandsRef.on("value",s=>{const saved=s.val();brandKeys={};brandOrders={};if(saved&&typeof saved==="object"){const entries=Object.entries(saved).map(([key,value])=>{const name=typeof value==="string"?value:(value&&value.name)||key;brandKeys[name]=key;brandOrders[name]=Number(value&&value.order)||9999;return {name,order:brandOrders[name]}});brands=[...new Set(entries.map(x=>x.name))];entries.forEach(x=>{if(x.order!==9999)brandOrders[x.name]=x.order})}else{brands=[]}render()});ref.on("value",s=>{data=s.val()||{};render()},e=>{status.textContent="Gagal memuat data: "+e.message})}catch(e){status.textContent="Firebase gagal dijalankan: "+e.message}
 })();
-</script></body></html>
+</script>
+<script id="copy-success-notice-script">
+(() => {
+  if (window.__copySuccessNoticeInstalled) return;
+  window.__copySuccessNoticeInstalled = true;
+
+  let noticeTimer = null;
+  function showCopySuccessNotice() {
+    let notice = document.getElementById('copySuccessNotice');
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'copySuccessNotice';
+      notice.setAttribute('role', 'status');
+      notice.setAttribute('aria-live', 'polite');
+      notice.textContent = 'Berhasil menyalin';
+      document.body.appendChild(notice);
+    }
+    notice.textContent = 'Berhasil menyalin';
+    notice.classList.add('is-visible');
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => notice.classList.remove('is-visible'), 1500);
+  }
+
+  // Clipboard API: tampilkan pesan hanya setelah penyalinan berhasil.
+  try {
+    const clipboard = navigator.clipboard;
+    if (clipboard && typeof clipboard.writeText === 'function') {
+      const originalWriteText = clipboard.writeText.bind(clipboard);
+      clipboard.writeText = async (value) => {
+        const result = await originalWriteText(value);
+        showCopySuccessNotice();
+        return result;
+      };
+    }
+  } catch (error) {}
+
+  // Fallback browser/file lokal: execCommand mengembalikan true jika berhasil.
+  try {
+    const originalExecCommand = document.execCommand.bind(document);
+    document.execCommand = (command, ...args) => {
+      const result = originalExecCommand(command, ...args);
+      if (String(command).toLowerCase() === 'copy' && result) {
+        showCopySuccessNotice();
+      }
+      return result;
+    };
+  } catch (error) {}
+})();
+</script>
+
+</body></html>

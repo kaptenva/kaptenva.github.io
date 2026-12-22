@@ -3298,6 +3298,62 @@ button, .entry-action {
     }
 
 </style>
+
+
+
+
+<style id="uniform-touch-button-animation">
+/* Sentuhan tanpa efek mengecil dan tanpa kilatan putih. */
+button,
+input[type="button"],
+input[type="submit"],
+[role="button"],
+.home-page-link {
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation;
+  transform: none !important;
+  transition: none !important;
+}
+button:active:not(:disabled),
+button.touch-pressed,
+input[type="button"]:active,
+input[type="submit"]:active,
+[role="button"]:active,
+[role="button"].touch-pressed,
+.home-page-link:active,
+.home-page-link.touch-pressed {
+  transform: none !important;
+}
+</style>
+
+<style id="copy-success-notice-style">
+#copySuccessNotice {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  transform: translateX(-50%);
+  z-index: 2147483000;
+  display: none;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: rgba(35, 39, 43, .92);
+  color: #fff;
+  font: 12px/1.35 system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#copySuccessNotice.is-visible { display: block; }
+</style>
+
+<style id="card-copy-darken-only">
+
+/* Efek gelap hanya untuk tombol Salin di dalam kartu WA/Klaim/Withdraw. */
+.entry-card .entry-copy:active,
+.entry-card .entry-action.claim-copy:active,
+.entry-card .entry-action.withdraw-copy:active { filter: brightness(.82) !important; }
+
+</style>
 </head>
 <body>
 <main class="page">
@@ -3962,6 +4018,101 @@ $('saveButton').addEventListener('click', function(event){
 
 
 </script>
+
+<script id="copy-success-notice-script">
+(() => {
+  if (window.__copySuccessNoticeInstalled) return;
+  window.__copySuccessNoticeInstalled = true;
+
+  let noticeTimer = null;
+  function showCopySuccessNotice() {
+    let notice = document.getElementById('copySuccessNotice');
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'copySuccessNotice';
+      notice.setAttribute('role', 'status');
+      notice.setAttribute('aria-live', 'polite');
+      notice.textContent = 'Berhasil menyalin';
+      document.body.appendChild(notice);
+    }
+    notice.textContent = 'Berhasil menyalin';
+    notice.classList.add('is-visible');
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => notice.classList.remove('is-visible'), 1500);
+  }
+
+  // Clipboard API: tampilkan pesan hanya setelah penyalinan berhasil.
+  try {
+    const clipboard = navigator.clipboard;
+    if (clipboard && typeof clipboard.writeText === 'function') {
+      const originalWriteText = clipboard.writeText.bind(clipboard);
+      clipboard.writeText = async (value) => {
+        const result = await originalWriteText(value);
+        showCopySuccessNotice();
+        return result;
+      };
+    }
+  } catch (error) {}
+
+  // Fallback browser/file lokal: execCommand mengembalikan true jika berhasil.
+  try {
+    const originalExecCommand = document.execCommand.bind(document);
+    document.execCommand = (command, ...args) => {
+      const result = originalExecCommand(command, ...args);
+      if (String(command).toLowerCase() === 'copy' && result) {
+        showCopySuccessNotice();
+      }
+      return result;
+    };
+  } catch (error) {}
+})();
+</script>
+
 </body>
 </html>
 
+
+<!-- Penyesuaian teks Withdraw dan Riwayat: ukuran kolom/kartu tetap. -->
+<style id="wa-withdraw-text-fit">
+  /* Judul panel menyesuaikan ruang tanpa mengubah tinggi bingkai. */
+  .detail-title {
+    font-size: clamp(14px, 3.4vw, 22px) !important;
+    line-height: 1.05 !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-wrap: balance;
+  }
+
+  /* Teks nomor/tugas pada kartu Withdraw mengecil bila ruang menyempit. */
+  .entries.withdraw-list .withdraw-page-card .entry-number {
+    font-size: clamp(12px, 3.6vw, 17px) !important;
+    line-height: 1.05 !important;
+    white-space: nowrap !important;
+  }
+  .entries.withdraw-list .withdraw-page-card .entry-wa {
+    font-size: clamp(12px, 3.8vw, 18px) !important;
+    line-height: 1.12 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* Teks nomor dan tanggal di Riwayat tetap berada di dalam kolomnya. */
+  .entries.withdraw-list .withdraw-history-card .entry-wa {
+    font-size: clamp(12px, 3.8vw, 17px) !important;
+    line-height: 1.08 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .entries.withdraw-list .withdraw-history-card .withdraw-history-datetime {
+    font-size: clamp(9px, 2.7vw, 11px) !important;
+    line-height: 1.05 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+  }
+</style>

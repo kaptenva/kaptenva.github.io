@@ -999,12 +999,83 @@
     }
 
   </style>
+
+
+
+
+<style id="uniform-touch-button-animation">
+/* Sentuhan tanpa efek mengecil dan tanpa kilatan putih. */
+button,
+input[type="button"],
+input[type="submit"],
+[role="button"],
+.home-page-link {
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation;
+  transform: none !important;
+  transition: none !important;
+}
+button:active:not(:disabled),
+button.touch-pressed,
+input[type="button"]:active,
+input[type="submit"]:active,
+[role="button"]:active,
+[role="button"].touch-pressed,
+.home-page-link:active,
+.home-page-link.touch-pressed {
+  transform: none !important;
+}
+</style>
+
+<style id="copy-success-notice-style">
+#copySuccessNotice {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  transform: translateX(-50%);
+  z-index: 2147483000;
+  display: none;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: rgba(35, 39, 43, .92);
+  color: #fff;
+  font: 12px/1.35 system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#copySuccessNotice.is-visible { display: block; }
+</style>
+
+<style id="card-copy-darken-only">
+
+/* Efek gelap hanya untuk tombol Salin yang berada di kartu VA. */
+.va-managed-copy:active,
+.va-general-copy:active { filter: brightness(.82) !important; }
+
+</style>
 </head>
 <body>
   <nav class="home-page-menu" id="homePageMenu" aria-label="Navigasi halaman">
-    <a class="home-page-link home-link" href="index.html" id="homeToggleButton" aria-label="Home" aria-expanded="false">
+    <a class="home-page-link home-link" href="#" id="homeToggleButton" aria-label="Home" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5v11h13v-11M9.5 20.5v-7h5v7"/></svg>
       <span>Home</span>
+    </a>
+    <a class="home-page-link va-link" href="va.html" aria-label="VA" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a2 2 0 0 1 2 2v11H5.5A2.5 2.5 0 0 1 3 15.5z"/><path d="M3 8h15a2 2 0 0 1 2 2v2h-5a2 2 0 0 0 0 4h5M16 14h.01"/></svg>
+      <span>VA</span>
+    </a>
+    <a class="home-page-link wd-link" href="WD.html" aria-label="WD" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M5.5 8h1m11 8h1"/></svg>
+      <span>WD</span>
+    </a>
+    <a class="home-page-link link-link" href="link.html" aria-label="LINK" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 14.5-1 1a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0M14.5 9.5l1-1a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0M8 16l8-8"/></svg>
+      <span>LINK</span>
+    </a>
+    <a class="home-page-link wa-link" href="wa.html" aria-label="WA" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.8a8.2 8.2 0 1 1 16-3.5Z"/><path d="M8.5 8.3c.3-.6.6-.6 1-.6h.4c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.5.9 1.3 1.6 2.2 2 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2.1-3.1-.3-.9-.1-1.9.3-2.7Z"/></svg>
+      <span>WA</span>
     </a>
   </nav>
 
@@ -1898,6 +1969,108 @@
         console.error('Gagal membaca daftar VA dari Firebase:', error);
       });
     }
+
+
+    // Home membuka/menyembunyikan tombol. VA, WD, LINK, dan WA menuju file masing-masing.
+    (() => {
+      const menu = document.getElementById('homePageMenu');
+      if (!menu) return;
+      const home = document.getElementById('homeToggleButton');
+      const otherButtons = Array.from(menu.querySelectorAll('.home-page-link:not(.home-link)'));
+      const allButtons = Array.from(menu.querySelectorAll('.home-page-link'));
+      const timers = new WeakMap();
+
+      home.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const shouldShow = otherButtons.some(button => button.hidden);
+        otherButtons.forEach(button => {
+          button.hidden = !shouldShow;
+          button.classList.remove('touch-pressed');
+        });
+        home.setAttribute('aria-expanded', String(shouldShow));
+        const oldTimer = timers.get(home);
+        if (oldTimer) clearTimeout(oldTimer);
+        timers.set(home, setTimeout(() => home.classList.remove('touch-pressed'), 150));
+      }, true);
+
+      allButtons.forEach((button) => {
+        button.addEventListener('pointerdown', () => {
+          if (button.hidden) return;
+          const oldTimer = timers.get(button);
+          if (oldTimer) clearTimeout(oldTimer);
+          button.classList.add('touch-pressed');
+        }, { passive: true });
+
+        button.addEventListener('pointercancel', () => {
+          button.classList.remove('touch-pressed');
+        });
+
+        if (button !== home) {
+          button.addEventListener('click', (event) => {
+            if (button.hidden) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const oldTimer = timers.get(button);
+            if (oldTimer) clearTimeout(oldTimer);
+            timers.set(button, setTimeout(() => {
+              button.classList.remove('touch-pressed');
+              window.location.href = button.href;
+            }, 150));
+          }, true);
+        }
+      });
+    })();
   </script>
+
+<script id="copy-success-notice-script">
+(() => {
+  if (window.__copySuccessNoticeInstalled) return;
+  window.__copySuccessNoticeInstalled = true;
+
+  let noticeTimer = null;
+  function showCopySuccessNotice() {
+    let notice = document.getElementById('copySuccessNotice');
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'copySuccessNotice';
+      notice.setAttribute('role', 'status');
+      notice.setAttribute('aria-live', 'polite');
+      notice.textContent = 'Berhasil menyalin';
+      document.body.appendChild(notice);
+    }
+    notice.textContent = 'Berhasil menyalin';
+    notice.classList.add('is-visible');
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => notice.classList.remove('is-visible'), 1500);
+  }
+
+  // Clipboard API: tampilkan pesan hanya setelah penyalinan berhasil.
+  try {
+    const clipboard = navigator.clipboard;
+    if (clipboard && typeof clipboard.writeText === 'function') {
+      const originalWriteText = clipboard.writeText.bind(clipboard);
+      clipboard.writeText = async (value) => {
+        const result = await originalWriteText(value);
+        showCopySuccessNotice();
+        return result;
+      };
+    }
+  } catch (error) {}
+
+  // Fallback browser/file lokal: execCommand mengembalikan true jika berhasil.
+  try {
+    const originalExecCommand = document.execCommand.bind(document);
+    document.execCommand = (command, ...args) => {
+      const result = originalExecCommand(command, ...args);
+      if (String(command).toLowerCase() === 'copy' && result) {
+        showCopySuccessNotice();
+      }
+      return result;
+    };
+  } catch (error) {}
+})();
+</script>
+
 </body>
 </html>
