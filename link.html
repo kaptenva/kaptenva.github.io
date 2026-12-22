@@ -1267,13 +1267,60 @@ input[type="submit"]:active,
 .card .copy:active { filter: brightness(.82) !important; }
 
 </style>
+
+<style id="universal-five-page-navigation">
+#homePageMenu.home-page-menu, nav#homePageMenu {display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;gap:6px!important;width:100%!important;margin:0 0 14px!important;padding:0!important;overflow:visible!important;}
+#homePageMenu>.home-page-link {display:flex!important;flex:0 0 45px!important;width:45px!important;min-width:45px!important;height:45px!important;box-sizing:border-box!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:2px!important;border:1.8px solid currentColor!important;border-radius:12px!important;text-decoration:none!important;font-size:0!important;line-height:0!important;box-shadow:none!important;white-space:nowrap!important;-webkit-tap-highlight-color:transparent!important;}
+#homePageMenu>.home-page-link span {display:none!important;}
+#homePageMenu>.home-page-link svg {display:block!important;width:25px!important;height:25px!important;flex:none!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+#homePageMenu>.home-link {color:#555!important;background:#fff!important;border-color:#666!important;}
+#homePageMenu>.va-link {color:#1684d8!important;background:#e8f5ff!important;border-color:#1684d8!important;}
+#homePageMenu>.wd-link {color:#8650b5!important;background:#f5edff!important;border-color:#8650b5!important;}
+#homePageMenu>.link-link {color:#a68a00!important;background:#fffbe0!important;border-color:#a68a00!important;}
+#homePageMenu>.wa-link {color:#159b53!important;background:#e9fff1!important;border-color:#159b53!important;}
+#homePageMenu>.home-page-link[aria-current="page"] {filter:brightness(.97)!important;}
+#homePageMenu>.home-page-link.touch-pressed,#homePageMenu>.home-page-link:active {transform:none!important;filter:brightness(.90)!important;box-shadow:none!important;}
+@media(max-width:380px){#homePageMenu.home-page-menu,nav#homePageMenu{gap:5px!important}#homePageMenu>.home-page-link{flex-basis:42px!important;width:42px!important;min-width:42px!important;height:42px!important;border-radius:11px!important}#homePageMenu>.home-page-link svg{width:23px!important;height:23px!important}}
+</style>
+
+<style id="nav-compact-preserve-layout-final">
+/* Tombol navigasi diperkecil; ruang navigasi tetap agar konten di bawah tidak bergeser. */
+#homePageMenu.home-page-menu, nav#homePageMenu {
+  display:flex!important; flex-wrap:nowrap!important; justify-content:flex-start!important;
+  align-items:flex-start!important; gap:5px!important; width:100%!important;
+  height:45px!important; min-height:45px!important; margin:0 0 14px!important;
+  padding:0!important; overflow:visible!important;
+}
+#homePageMenu > .home-page-link {
+  box-sizing:border-box!important; display:flex!important; flex:0 0 36px!important;
+  width:36px!important; min-width:36px!important; max-width:36px!important;
+  height:36px!important; min-height:36px!important; max-height:36px!important;
+  padding:0!important; margin:0!important; flex-direction:column!important;
+  align-items:center!important; justify-content:center!important; gap:0!important;
+  border:1.5px solid currentColor!important; border-radius:10px!important;
+  font-size:0!important; line-height:0!important; text-decoration:none!important;
+  box-shadow:none!important; transform:none!important; animation:none!important;
+}
+#homePageMenu > .home-page-link span {display:none!important;}
+#homePageMenu > .home-page-link svg {
+  display:block!important; width:25px!important; height:25px!important;
+  min-width:25px!important; min-height:25px!important; flex:none!important;
+  fill:none!important; stroke:currentColor!important; stroke-width:2!important;
+  stroke-linecap:round!important; stroke-linejoin:round!important;
+}
+#homePageMenu > .home-link {color:#555!important;background:#fff!important;border-color:#666!important;}
+#homePageMenu > .va-link {color:#1684d8!important;background:#e8f5ff!important;border-color:#1684d8!important;}
+#homePageMenu > .wd-link {color:#8650b5!important;background:#f5edff!important;border-color:#8650b5!important;}
+#homePageMenu > .link-link {color:#a68a00!important;background:#fffbe0!important;border-color:#a68a00!important;}
+#homePageMenu > .wa-link {color:#159b53!important;background:#e9fff1!important;border-color:#159b53!important;}
+#homePageMenu > .home-page-link[aria-current="page"] {filter:brightness(.97)!important;}
+#homePageMenu > .home-page-link:active,#homePageMenu > .home-page-link.touch-pressed {transform:none!important;filter:brightness(.90)!important;}
+/* Keep the same reserved navigation height on narrow screens too. */
+@media(max-width:380px){#homePageMenu.home-page-menu,nav#homePageMenu{gap:5px!important;height:45px!important;min-height:45px!important;}#homePageMenu>.home-page-link{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}#homePageMenu>.home-page-link svg{width:25px!important;height:25px!important;}}
+</style>
+
 </head><body><div class="page">
-  <nav class="home-page-menu" id="homePageMenu" aria-label="Navigasi halaman">
-    <a class="home-page-link home-link" href="index.html" id="homeToggleButton" aria-label="Home" aria-expanded="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5v11h13v-11M9.5 20.5v-7h5v7"/></svg>
-      <span>Home</span>
-    </a>
-  </nav>
+  <nav class="home-page-menu" id="homePageMenu" aria-label="Navigasi halaman"><a class="home-page-link home-link" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5v11h13v-11M9.5 20.5v-7h5v7"/></svg><span>Home</span></a><a class="home-page-link va-link" href="va.html" aria-label="VA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a2 2 0 0 1 2 2v11H5.5A2.5 2.5 0 0 1 3 15.5z"/><path d="M3 8h15a2 2 0 0 1 2 2v2h-5a2 2 0 0 0 0 4h5M16 14h.01"/></svg><span>VA</span></a><a class="home-page-link wd-link" href="wd.html" aria-label="WD"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M5.5 8h1m11 8h1"/></svg><span>WD</span></a><a class="home-page-link link-link" href="link.html" aria-label="LINK" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 14.5-1 1a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0 M14.5 9.5l1-1a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0 M8 16l8-8"/></svg><span>LINK</span></a><a class="home-page-link wa-link" href="wa.html" aria-label="WA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20l1.1-4.7a8.5 8.5 0 1 1 16.4-3.7Z"/><path d="M8.4 7.9c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.3 1.6 2.2 2 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.3.3.5 0 .4-.2 1-.6 1.3-.4.4-1 .7-1.7.7-.5 0-1.2-.2-2-.5-1.4-.6-2.7-1.8-3.6-3.1-.7-1-1.1-2-1.1-2.8 0-.6.2-1.1.6-1.5Z"/></svg><span>WA</span></a></nav>
 <div class="section-head" id="brandHead"><div class="section-title">LINK AKUN UTAMA</div><button class="add" id="addBrandButton" type="button"><span>＋</span>Tambah</button></div>
 <div id="brandGrid" class="brand-grid"></div>
 <div class="detail-head" id="detailHead" hidden>
