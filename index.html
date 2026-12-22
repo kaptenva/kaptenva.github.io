@@ -342,15 +342,37 @@ try {
  const cardsEl=document.getElementById('savedCards');
  if(!openBtn||!modal||!form)return;
  const CARD_STORAGE_KEY='acakDataSavedCards_v1';
+ const CARD_FIREBASE_PATH=(typeof CONFIG!=='undefined'&&CONFIG.ROOT_FOLDER?CONFIG.ROOT_FOLDER:'')+'saved_cards';
  let cards=[];
- try{
-   const savedCards=localStorage.getItem(CARD_STORAGE_KEY);
-   cards=savedCards?JSON.parse(savedCards):[];
-   if(!Array.isArray(cards))cards=[];
- }catch(error){cards=[];}
+ let cardsFirebaseReady=false;
+ let pendingCardsWrite=null;
+ let cardRef=null;
+ function readLegacyCards(){
+   try{
+     const savedCards=localStorage.getItem(CARD_STORAGE_KEY);
+     const parsed=savedCards?JSON.parse(savedCards):[];
+     return Array.isArray(parsed)?parsed.filter(item=>item&&typeof item==='object'):[];
+   }catch(error){return [];}
+ }
+ function normalizeCards(value){
+   let list=[];
+   if(Array.isArray(value))list=value.filter(item=>item&&typeof item==='object');
+   else if(value&&typeof value==='object')list=Object.values(value).filter(item=>item&&typeof item==='object');
+   return list.map((item,index)=>({...item,order:Number(item.order)||index+1})).sort((a,b)=>a.order-b.order).map((item,index)=>({...item,order:index+1}));
+ }
  function persistCards(){
-   try{localStorage.setItem(CARD_STORAGE_KEY,JSON.stringify(cards));}
-   catch(error){console.warn('Kartu tidak dapat disimpan di penyimpanan browser.',error);}
+   const safeCards=normalizeCards(cards);
+   cards=safeCards;
+   if(cardRef){
+     if(!cardsFirebaseReady){pendingCardsWrite=JSON.stringify(safeCards);return;}
+     cardRef.set(safeCards).catch(error=>{
+       console.error('Kartu gagal disimpan ke Firebase:',error);
+       try{localStorage.setItem(CARD_STORAGE_KEY,JSON.stringify(safeCards));}catch(e){}
+     });
+   }else{
+     // Penyimpanan lokal hanya menjadi cadangan jika Firebase tidak tersedia.
+     try{localStorage.setItem(CARD_STORAGE_KEY,JSON.stringify(safeCards));}catch(error){console.warn('Kartu tidak dapat disimpan.',error);}
+   }
  }
  let editingIndex=null;
  const cardColors=['#2585c6','#239653','#d18b16','#8052c5','#cf4c7b'];
@@ -418,9 +440,7 @@ try {
        titleLink.target='_blank';titleLink.rel='noopener noreferrer';
        titleLink.textContent=item.title;titleLink.setAttribute('aria-label','Buka '+item.title);
        heading.appendChild(titleLink);
-     }else{
-       heading.textContent=item.title;
-     }
+     }else{heading.textContent=item.title;}
      main.appendChild(heading);
      if(item.showOrder===true || item.showOrder===undefined){
        const note=document.createElement('div');note.className='saved-card-note';note.textContent='#'+String(item.order);main.appendChild(note);
@@ -431,12 +451,44 @@ try {
        editingIndex=cards.indexOf(item);document.getElementById('cardTitle').value=item.title;document.getElementById('cardLink').value=item.link||'';document.getElementById('cardOrder').value=item.showOrder===true?item.order:'';document.getElementById('cardNotes').value=item.notes||'';document.getElementById('addDataTitle').textContent='Edit Data';modal.hidden=false;setTimeout(()=>document.getElementById('cardTitle').focus(),30);
      }));
      tools.appendChild(makeTool('fa-regular fa-trash-can','Hapus kartu',()=>{
-       if(!confirm('Hapus kartu ini?'))return;cards=cards.filter(cardItem=>cardItem!==item);persistCards();renderCards();
+       if(!confirm('Hapus kartu ini?'))return;cards=cards.filter(cardItem=>cardItem!==item);cards=cards.map((cardItem,index)=>({...cardItem,order:index+1}));persistCards();renderCards();
      }));
      card.appendChild(tools);cardsEl.appendChild(card);
    });
  }
- renderCards();
+ async function initializeSharedCards(){
+   try{
+     if(typeof db==='undefined'||!db){cards=readLegacyCards();renderCards();console.warn('Firebase belum tersedia; kartu sementara dibaca dari browser ini.');return;}
+     cardRef=db.ref(CARD_FIREBASE_PATH);
+     const legacyCards=readLegacyCards();
+     const initial=await cardRef.once('value');
+     if(initial.exists()){
+       cards=normalizeCards(initial.val());
+     }else if(legacyCards.length){
+       // Migrasi satu kali: pindahkan kartu browser lama ke Firebase hanya jika node masih kosong.
+       const migrated=await cardRef.transaction(current=>current===null?legacyCards:current,undefined,false);
+       cards=normalizeCards(migrated.snapshot.val());
+     }else{
+       cards=[];
+     }
+     cardsFirebaseReady=true;
+     if(pendingCardsWrite!==null){
+       try{cards=normalizeCards(JSON.parse(pendingCardsWrite));}catch(e){}
+       pendingCardsWrite=null;
+       await cardRef.set(cards);
+     }
+     renderCards();
+     cardRef.on('value',snapshot=>{
+       cards=normalizeCards(snapshot.val());
+       renderCards();
+     },error=>console.error('Gagal membaca kartu Firebase:',error));
+   }catch(error){
+     console.error('Sinkronisasi kartu Firebase gagal:',error);
+     cards=readLegacyCards();
+     renderCards();
+   }
+ }
+ initializeSharedCards();
 })();
 </script>
 
