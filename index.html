@@ -8,7 +8,7 @@
 <style>
  :root{--bg:#ffffff;--card:#ffffff;--text:#555555;--muted:#777777;--border:#cbd2da;--primary:#0866c5}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#ffffff;color:#555555;font-family:'Segoe UI',Roboto,Arial,sans-serif;display:flex;justify-content:center;align-items:flex-start;padding:18px 15px 36px}
+body{margin:0;min-height:100vh;background:#ffffff;color:#555555;font-family:'Segoe UI',Roboto,Arial,sans-serif;display:flex;justify-content:center;align-items:flex-start;padding:36px 15px}
 .container{width:100%;max-width:500px}
 .generator-card{background:#ffffff;border:2px solid #3f718a;border-radius:18px;padding:10px;box-shadow:none}
 .generator-bar{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%}
@@ -100,7 +100,7 @@ body{margin:0;min-height:100vh;background:#ffffff;color:#555555;font-family:'Seg
 <div class="container">
 <nav id="homePageMenu" aria-label="Navigasi halaman">
 <a class="home-page-link home-link" href="#" id="homeToggleButton" aria-label="Home" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5v11h13v-11M9.5 20.5v-7h5v7"/></svg><span>Home</span></a>
-<a class="home-page-link va-link" href="va.html" aria-label="VA" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a2 2 0 0 1 2 2v11H5.5A2.5 2.5 0 0 1 3 15.5z"/><path d="M3 8h15a2 2 0 0 1 2 2v2h-5a2 2 0 0 0 0 4h5M16 14h.01"/></svg><span>VA</span></a>
+<a class="home-page-link va-link" href="VA.html" aria-label="VA" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a2 2 0 0 1 2 2v11H5.5A2.5 2.5 0 0 1 3 15.5z"/><path d="M3 8h15a2 2 0 0 1 2 2v2h-5a2 2 0 0 0 0 4h5M16 14h.01"/></svg><span>VA</span></a>
 <a class="home-page-link wd-link" href="wd.html" aria-label="WD" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M5.5 8h1m11 8h1"/></svg><span>WD</span></a>
 <a class="home-page-link link-link" href="link.html" aria-label="LINK" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 14.5-1 1a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0M14.5 9.5l1-1a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0M8 16l8-8"/></svg><span>LINK</span></a>
 <a class="home-page-link wa-link" href="wa.html" aria-label="WA" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.8a8.2 8.2 0 1 1 16-3.5Z"/><path d="M8.5 8.3c.3-.6.6-.6 1-.6h.4c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.5.9 1.3 1.6 2.2 2 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.2.4.3.4.5 0 .4-.2 1.2-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2.1-3.1-.3-.9-.1-1.9.3-2.7Z"/></svg><span>WA</span></a>
@@ -152,13 +152,13 @@ const CONFIG = {
             FILTER_HANYA_JAWA: true,
 
             FIREBASE: {
-                apiKey: "AIzaSyCZc40pOjfeLypO1WSUv9W07Z4w-_QyuS0",
-                authDomain: "nasik-4c6de.firebaseapp.com",
-                databaseURL: "https://nasik-4c6de-default-rtdb.asia-southeast1.firebasedatabase.app",
-                projectId: "nasik-4c6de",
-                storageBucket: "nasik-4c6de.firebasestorage.app",
-                messagingSenderId: "895802509276",
-                appId: "1:895802509276:web:a5979cebfc8793d2913119"
+                apiKey: "AIzaSyCOoI0-por0PN1T-ZS4AXK-olhYPMqd9eQ",
+                authDomain: "kaptenva.firebaseapp.com",
+                databaseURL: "https://kaptenva-default-rtdb.asia-southeast1.firebasedatabase.app",
+                projectId: "kaptenva",
+                storageBucket: "kaptenva.firebasestorage.app",
+                messagingSenderId: "312532383405",
+                appId: "1:312532383405:web:36cee8afc06572f8487824"
             },
             // ===============================================
             // PENGATURAN FOLDER FIREBASE (AKHIRI DENGAN "/")
@@ -342,36 +342,23 @@ try {
  const cardsEl=document.getElementById('savedCards');
  if(!openBtn||!modal||!form)return;
  const CARD_STORAGE_KEY='acakDataSavedCards_v1';
- const CARD_FIREBASE_PATH=(typeof CONFIG!=='undefined'&&CONFIG.ROOT_FOLDER?CONFIG.ROOT_FOLDER:'')+'saved_cards';
+ const SHARED_CARDS_PATH='shared/savedCards';
  let cards=[];
- let cardsFirebaseReady=false;
- let pendingCardsWrite=null;
- let cardRef=null;
- function readLegacyCards(){
-   try{
-     const savedCards=localStorage.getItem(CARD_STORAGE_KEY);
-     const parsed=savedCards?JSON.parse(savedCards):[];
-     return Array.isArray(parsed)?parsed.filter(item=>item&&typeof item==='object'):[];
-   }catch(error){return [];}
- }
- function normalizeCards(value){
-   let list=[];
-   if(Array.isArray(value))list=value.filter(item=>item&&typeof item==='object');
-   else if(value&&typeof value==='object')list=Object.values(value).filter(item=>item&&typeof item==='object');
-   return list.map((item,index)=>({...item,order:Number(item.order)||index+1})).sort((a,b)=>a.order-b.order).map((item,index)=>({...item,order:index+1}));
+ let cardsRef=null;
+ let applyingRemoteCards=false;
+ try{
+   const savedCards=localStorage.getItem(CARD_STORAGE_KEY);
+   cards=savedCards?JSON.parse(savedCards):[];
+   if(!Array.isArray(cards))cards=[];
+ }catch(error){cards=[];}
+ function persistLocalCards(){
+   try{localStorage.setItem(CARD_STORAGE_KEY,JSON.stringify(cards));}
+   catch(error){console.warn('Kartu tidak dapat disimpan di penyimpanan browser.',error);}
  }
  function persistCards(){
-   const safeCards=normalizeCards(cards);
-   cards=safeCards;
-   if(cardRef){
-     if(!cardsFirebaseReady){pendingCardsWrite=JSON.stringify(safeCards);return;}
-     cardRef.set(safeCards).catch(error=>{
-       console.error('Kartu gagal disimpan ke Firebase:',error);
-       try{localStorage.setItem(CARD_STORAGE_KEY,JSON.stringify(safeCards));}catch(e){}
-     });
-   }else{
-     // Penyimpanan lokal hanya menjadi cadangan jika Firebase tidak tersedia.
-     try{localStorage.setItem(CARD_STORAGE_KEY,JSON.stringify(safeCards));}catch(error){console.warn('Kartu tidak dapat disimpan.',error);}
+   persistLocalCards();
+   if(cardsRef && !applyingRemoteCards){
+     cardsRef.set(cards).catch(error=>console.error('Gagal menyinkronkan kartu ke Firebase:',error));
    }
  }
  let editingIndex=null;
@@ -440,7 +427,9 @@ try {
        titleLink.target='_blank';titleLink.rel='noopener noreferrer';
        titleLink.textContent=item.title;titleLink.setAttribute('aria-label','Buka '+item.title);
        heading.appendChild(titleLink);
-     }else{heading.textContent=item.title;}
+     }else{
+       heading.textContent=item.title;
+     }
      main.appendChild(heading);
      if(item.showOrder===true || item.showOrder===undefined){
        const note=document.createElement('div');note.className='saved-card-note';note.textContent='#'+String(item.order);main.appendChild(note);
@@ -451,44 +440,42 @@ try {
        editingIndex=cards.indexOf(item);document.getElementById('cardTitle').value=item.title;document.getElementById('cardLink').value=item.link||'';document.getElementById('cardOrder').value=item.showOrder===true?item.order:'';document.getElementById('cardNotes').value=item.notes||'';document.getElementById('addDataTitle').textContent='Edit Data';modal.hidden=false;setTimeout(()=>document.getElementById('cardTitle').focus(),30);
      }));
      tools.appendChild(makeTool('fa-regular fa-trash-can','Hapus kartu',()=>{
-       if(!confirm('Hapus kartu ini?'))return;cards=cards.filter(cardItem=>cardItem!==item);cards=cards.map((cardItem,index)=>({...cardItem,order:index+1}));persistCards();renderCards();
+       if(!confirm('Hapus kartu ini?'))return;cards=cards.filter(cardItem=>cardItem!==item);persistCards();renderCards();
      }));
      card.appendChild(tools);cardsEl.appendChild(card);
    });
  }
- async function initializeSharedCards(){
-   try{
-     if(typeof db==='undefined'||!db){cards=readLegacyCards();renderCards();console.warn('Firebase belum tersedia; kartu sementara dibaca dari browser ini.');return;}
-     cardRef=db.ref(CARD_FIREBASE_PATH);
-     const legacyCards=readLegacyCards();
-     const initial=await cardRef.once('value');
-     if(initial.exists()){
-       cards=normalizeCards(initial.val());
-     }else if(legacyCards.length){
-       // Migrasi satu kali: pindahkan kartu browser lama ke Firebase hanya jika node masih kosong.
-       const migrated=await cardRef.transaction(current=>current===null?legacyCards:current,undefined,false);
-       cards=normalizeCards(migrated.snapshot.val());
-     }else{
-       cards=[];
-     }
-     cardsFirebaseReady=true;
-     if(pendingCardsWrite!==null){
-       try{cards=normalizeCards(JSON.parse(pendingCardsWrite));}catch(e){}
-       pendingCardsWrite=null;
-       await cardRef.set(cards);
-     }
-     renderCards();
-     cardRef.on('value',snapshot=>{
-       cards=normalizeCards(snapshot.val());
-       renderCards();
-     },error=>console.error('Gagal membaca kartu Firebase:',error));
-   }catch(error){
-     console.error('Sinkronisasi kartu Firebase gagal:',error);
-     cards=readLegacyCards();
-     renderCards();
+ // Sinkronisasi kartu lintas browser/perangkat melalui Firebase Realtime Database.
+ // Jika database masih kosong, perangkat yang sudah memiliki kartu lokal akan
+ // memigrasikan datanya satu kali. Perangkat kosong tidak menimpa data lokal perangkat lain.
+ try{
+   if(typeof db!=='undefined' && db){
+     cardsRef=db.ref(SHARED_CARDS_PATH);
+     cardsRef.on('value',snapshot=>{
+       const remoteCards=snapshot.val();
+       if(Array.isArray(remoteCards)){
+         applyingRemoteCards=true;
+         cards=remoteCards.filter(item=>item && typeof item==='object' && typeof item.title==='string');
+         persistLocalCards();
+         renderCards();
+         applyingRemoteCards=false;
+       }else if(remoteCards==null && cards.length){
+         const localCopy=cards.map(item=>({...item}));
+         cardsRef.transaction(current=>current==null?localCopy:current)
+           .catch(error=>console.error('Gagal memigrasikan kartu lokal ke Firebase:',error));
+       }else{
+         renderCards();
+       }
+     },error=>{
+       console.error('Gagal membaca kartu bersama dari Firebase:',error);
+     });
+   }else{
+     console.warn('Firebase belum tersedia; kartu hanya tersimpan di browser ini.');
    }
+ }catch(error){
+   console.error('Sinkronisasi kartu Firebase gagal diinisialisasi:',error);
  }
- initializeSharedCards();
+ renderCards();
 })();
 </script>
 
