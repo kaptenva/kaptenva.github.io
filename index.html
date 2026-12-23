@@ -553,21 +553,22 @@ try {
      const main=document.createElement('div');main.className='saved-card-main';
      const number=document.createElement('div');number.className='saved-card-order';number.textContent=String(item.order);main.appendChild(number);
      const heading=document.createElement('h3');heading.className='saved-card-title';
+     const isExternalCard=Number(item.order)===2;
+     const rawCardUrl=item.link?( /^https?:\/\//i.test(item.link)?item.link:'https://'+item.link ):'';
+     const cardUrl=(()=>{
+       if(!rawCardUrl || !isExternalCard) return rawCardUrl;
+       try{const url=new URL(rawCardUrl);url.searchParams.set('externalAndroid','true');return url.toString();}
+       catch{return rawCardUrl+(rawCardUrl.includes('?')?'&':'?')+'externalAndroid=true';}
+     })();
      if(item.link){
        const titleLink=document.createElement('a');
-       titleLink.href=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
+       titleLink.href=cardUrl;
        titleLink.target='_blank';titleLink.rel='noopener noreferrer';
        titleLink.textContent=item.title;titleLink.setAttribute('aria-label','Buka '+item.title);
-       // Di WebToApp, gunakan native bridge bila tersedia agar URL dibuka
-       // melalui browser eksternal. Di browser biasa, tetap gunakan tab baru.
+       // Kartu nomor 2 memakai penanda resmi WebToApp agar dibuka di browser eksternal.
+       // Kartu lain tetap memakai perilaku semula.
        titleLink.addEventListener('click',event=>{
-         if(Number(item.order)===2){
-           event.preventDefault();
-           const target=new URL(titleLink.href);
-           const intentUrl='intent://'+target.host+target.pathname+target.search+'#Intent;scheme=https;package=com.android.chrome;end';
-           window.location.href=intentUrl;
-           return;
-         }
+         if(isExternalCard) return;
          const bridge=window.NativeBridge;
          if(bridge && typeof bridge.openUrl==='function'){
            event.preventDefault();
@@ -587,11 +588,10 @@ try {
        main.setAttribute('tabindex','0');
        main.setAttribute('aria-label','Buka link '+(item.title||'kartu'));
        const openSavedLink=()=>{
-         const savedUrl=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
-         if(Number(item.order)===2){
-           const target=new URL(savedUrl);
-           const intentUrl='intent://'+target.host+target.pathname+target.search+'#Intent;scheme=https;package=com.android.chrome;end';
-           window.location.href=intentUrl;
+         const savedUrl=cardUrl;
+         if(isExternalCard){
+           // Biarkan WebToApp menangani penanda externalAndroid=true.
+           window.location.href=savedUrl;
            return;
          }
          const bridge=window.NativeBridge;
