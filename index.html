@@ -561,9 +561,13 @@ try {
        // Di WebToApp, gunakan native bridge bila tersedia agar URL dibuka
        // melalui browser eksternal. Di browser biasa, tetap gunakan tab baru.
        titleLink.addEventListener('click',event=>{
-         // Khusus kartu nomor 2: biarkan target _blank ditangani WebToApp/browser,
-         // jangan alihkan melalui NativeBridge yang membuka halaman di dalam aplikasi.
-         if(Number(item.order)===2) return;
+         if(Number(item.order)===2){
+           event.preventDefault();
+           const target=new URL(titleLink.href);
+           const intentUrl='intent://'+target.host+target.pathname+target.search+'#Intent;scheme=https;package=com.android.chrome;end';
+           window.location.href=intentUrl;
+           return;
+         }
          const bridge=window.NativeBridge;
          if(bridge && typeof bridge.openUrl==='function'){
            event.preventDefault();
@@ -584,9 +588,10 @@ try {
        main.setAttribute('aria-label','Buka link '+(item.title||'kartu'));
        const openSavedLink=()=>{
          const savedUrl=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
-         // Khusus kartu nomor 2, minta browser/WebToApp membuka tab/handler eksternal.
          if(Number(item.order)===2){
-           window.open(savedUrl,'_blank');
+           const target=new URL(savedUrl);
+           const intentUrl='intent://'+target.host+target.pathname+target.search+'#Intent;scheme=https;package=com.android.chrome;end';
+           window.location.href=intentUrl;
            return;
          }
          const bridge=window.NativeBridge;
