@@ -555,7 +555,19 @@ try {
      const heading=document.createElement('h3');heading.className='saved-card-title';
      if(item.link){
        const titleLink=document.createElement('a');
-       titleLink.href=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
+       const savedLinkUrl=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
+       // Hindari Android App Links untuk URL pendaftaran Shopee:
+       // buka URL perantara di browser, lalu biarkan browser menuju halaman signup.
+       const externalLaunchUrl=(url)=>{
+         try{
+           const parsed=new URL(url);
+           if(parsed.hostname==='shopee.co.id' && parsed.pathname.replace(/\/$/,'')==='/buyer/signup'){
+             return 'https://www.google.com/url?q='+encodeURIComponent(url);
+           }
+         }catch{}
+         return url;
+       };
+       titleLink.href=externalLaunchUrl(savedLinkUrl);
        titleLink.target='_blank';titleLink.rel='noopener noreferrer';
        titleLink.textContent=item.title;titleLink.setAttribute('aria-label','Buka '+item.title);
        // Di WebToApp, gunakan native bridge bila tersedia agar URL dibuka
@@ -581,11 +593,18 @@ try {
        main.setAttribute('aria-label','Buka link '+(item.title||'kartu'));
        const openSavedLink=()=>{
          const savedUrl=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
+         let launchUrl=savedUrl;
+         try{
+           const parsed=new URL(savedUrl);
+           if(parsed.hostname==='shopee.co.id' && parsed.pathname.replace(/\/$/,'')==='/buyer/signup'){
+             launchUrl='https://www.google.com/url?q='+encodeURIComponent(savedUrl);
+           }
+         }catch{}
          const bridge=window.NativeBridge;
          if(bridge && typeof bridge.openUrl==='function'){
-           bridge.openUrl(savedUrl);
+           bridge.openUrl(launchUrl);
          }else{
-           window.open(savedUrl,'_blank','noopener,noreferrer');
+           window.open(launchUrl,'_blank','noopener,noreferrer');
          }
        };
        main.addEventListener('click',event=>{
