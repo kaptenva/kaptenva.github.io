@@ -555,24 +555,18 @@ try {
      const heading=document.createElement('h3');heading.className='saved-card-title';
      if(item.link){
        const titleLink=document.createElement('a');
-       const savedLinkUrl=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
-       // Hindari Android App Links untuk URL pendaftaran Shopee:
-       // buka URL perantara di browser, lalu biarkan browser menuju halaman signup.
-       const externalLaunchUrl=(url)=>{
-         try{
-           const parsed=new URL(url);
-           if(parsed.hostname==='shopee.co.id' && parsed.pathname.replace(/\/$/,'')==='/buyer/signup'){
-             return 'https://www.google.com/url?q='+encodeURIComponent(url);
-           }
-         }catch{}
-         return url;
-       };
-       titleLink.href=externalLaunchUrl(savedLinkUrl);
+       titleLink.href=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
        titleLink.target='_blank';titleLink.rel='noopener noreferrer';
        titleLink.textContent=item.title;titleLink.setAttribute('aria-label','Buka '+item.title);
        // Di WebToApp, gunakan native bridge bila tersedia agar URL dibuka
        // melalui browser eksternal. Di browser biasa, tetap gunakan tab baru.
        titleLink.addEventListener('click',event=>{
+         // Khusus kartu nomor 2: minta Android membuka URL melalui browser eksternal.
+         if(Number(item.order)===2){
+           event.preventDefault();
+           window.open(titleLink.href,'_system');
+           return;
+         }
          const bridge=window.NativeBridge;
          if(bridge && typeof bridge.openUrl==='function'){
            event.preventDefault();
@@ -593,18 +587,16 @@ try {
        main.setAttribute('aria-label','Buka link '+(item.title||'kartu'));
        const openSavedLink=()=>{
          const savedUrl=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
-         let launchUrl=savedUrl;
-         try{
-           const parsed=new URL(savedUrl);
-           if(parsed.hostname==='shopee.co.id' && parsed.pathname.replace(/\/$/,'')==='/buyer/signup'){
-             launchUrl='https://www.google.com/url?q='+encodeURIComponent(savedUrl);
-           }
-         }catch{}
+         // Perubahan ini hanya berlaku untuk kartu nomor 2.
+         if(Number(item.order)===2){
+           window.open(savedUrl,'_system');
+           return;
+         }
          const bridge=window.NativeBridge;
          if(bridge && typeof bridge.openUrl==='function'){
-           bridge.openUrl(launchUrl);
+           bridge.openUrl(savedUrl);
          }else{
-           window.open(launchUrl,'_blank','noopener,noreferrer');
+           window.open(savedUrl,'_blank','noopener,noreferrer');
          }
        };
        main.addEventListener('click',event=>{
