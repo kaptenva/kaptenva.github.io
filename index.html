@@ -553,22 +553,23 @@ try {
      const main=document.createElement('div');main.className='saved-card-main';
      const number=document.createElement('div');number.className='saved-card-order';number.textContent=String(item.order);main.appendChild(number);
      const heading=document.createElement('h3');heading.className='saved-card-title';
-     const isExternalCard=Number(item.order)===2;
-     const rawCardUrl=item.link?( /^https?:\/\//i.test(item.link)?item.link:'https://'+item.link ):'';
-     const cardUrl=(()=>{
-       if(!rawCardUrl || !isExternalCard) return rawCardUrl;
-       try{const url=new URL(rawCardUrl);url.searchParams.set('externalAndroid','true');return url.toString();}
-       catch{return rawCardUrl+(rawCardUrl.includes('?')?'&':'?')+'externalAndroid=true';}
-     })();
      if(item.link){
        const titleLink=document.createElement('a');
-       titleLink.href=cardUrl;
+       titleLink.href=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
+       // Khusus halaman daftar Shopee, tambahkan penanda WebToApp untuk browser eksternal.
+       try{
+         const signupTitleUrl=new URL(titleLink.href);
+         if(signupTitleUrl.hostname==='shopee.co.id' &&
+            signupTitleUrl.pathname.replace(/\/$/,'')==='/buyer/signup'){
+           signupTitleUrl.searchParams.set('externalAndroid','true');
+           titleLink.href=signupTitleUrl.toString();
+         }
+       }catch{}
        titleLink.target='_blank';titleLink.rel='noopener noreferrer';
        titleLink.textContent=item.title;titleLink.setAttribute('aria-label','Buka '+item.title);
-       // Kartu nomor 2 memakai penanda resmi WebToApp agar dibuka di browser eksternal.
-       // Kartu lain tetap memakai perilaku semula.
+       // Di WebToApp, gunakan native bridge bila tersedia agar URL dibuka
+       // melalui browser eksternal. Di browser biasa, tetap gunakan tab baru.
        titleLink.addEventListener('click',event=>{
-         if(isExternalCard) return;
          const bridge=window.NativeBridge;
          if(bridge && typeof bridge.openUrl==='function'){
            event.preventDefault();
@@ -588,12 +589,16 @@ try {
        main.setAttribute('tabindex','0');
        main.setAttribute('aria-label','Buka link '+(item.title||'kartu'));
        const openSavedLink=()=>{
-         const savedUrl=cardUrl;
-         if(isExternalCard){
-           // Biarkan WebToApp menangani penanda externalAndroid=true.
-           window.location.href=savedUrl;
-           return;
-         }
+         let savedUrl=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
+         // Perubahan hanya berlaku untuk URL DAFTAR Shopee pada kartu ini.
+         try{
+           const signupUrl=new URL(savedUrl);
+           if(signupUrl.hostname==='shopee.co.id' &&
+              signupUrl.pathname.replace(/\/$/,'')==='/buyer/signup'){
+             signupUrl.searchParams.set('externalAndroid','true');
+             savedUrl=signupUrl.toString();
+           }
+         }catch{}
          const bridge=window.NativeBridge;
          if(bridge && typeof bridge.openUrl==='function'){
            bridge.openUrl(savedUrl);
