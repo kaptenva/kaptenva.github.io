@@ -545,7 +545,7 @@ try {
      const copy=document.createElement('button');copy.type='button';copy.className='saved-card-copy';copy.setAttribute('aria-label','Salin data');
      const copyIcon=document.createElement('i');copyIcon.className='fa-regular fa-copy';copy.appendChild(copyIcon);
      copy.addEventListener('click',async()=>{
-       const text=[item.title,item.link,item.notes].filter(Boolean).join('\n');
+       const text=item.link || '';
        try{await navigator.clipboard.writeText(text);copyIcon.className='fa-solid fa-check';setTimeout(()=>copyIcon.className='fa-regular fa-copy',900);}
        catch{const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();try{document.execCommand('copy');}catch{}area.remove();}
      });
