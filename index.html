@@ -829,7 +829,7 @@ try {
    document.body.classList.remove('kaptenva-nav-ready');
    const va=nav.querySelector('.va-link');
    const restricted=['.wd-link','.link-link','.wa-link'];
-   if(va)va.hidden=!account;
+   if(va)va.hidden=false;
    restricted.forEach(sel=>{const el=nav.querySelector(sel);if(el)el.hidden=!(account&&account.isAdmin);});
    let loginButton=document.getElementById('kaptenvaLoginButton');
    if(!loginButton){
