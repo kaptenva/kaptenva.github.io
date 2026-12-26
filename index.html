@@ -242,8 +242,61 @@ body { padding: 18px 14px 36px !important; } .container { margin-top: 0 !importa
 #homePageMenu > .home-page-link[hidden] { display: none !important; }
 
 </style>
+
+<style id="kaptenva-login-style">
+#kaptenvaLoginGate{
+  position:fixed;inset:0;z-index:2147483000;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;background:#f3f5f7;
+}
+#kaptenvaLoginGate[hidden]{display:none!important}
+#kaptenvaLoginCard{
+  width:100%;max-width:380px;background:#fff;border:2px solid #3f718a;
+  border-radius:18px;padding:22px 18px;box-shadow:none;
+}
+#kaptenvaLoginTitle{margin:0 0 6px;text-align:center;color:#333;font-size:23px;font-weight:800}
+#kaptenvaLoginSubtitle{margin:0 0 20px;text-align:center;color:#777;font-size:13px}
+.kaptenva-login-label{display:block;margin:12px 0 6px;color:#333;font-size:14px;font-weight:700}
+.kaptenva-login-input{
+  display:block;width:100%;height:44px;padding:0 12px;border:1.5px solid #aeb8c2;
+  border-radius:10px;background:#fff;color:#333;font:inherit;font-size:15px;outline:none;
+}
+.kaptenva-login-input:focus{border-color:#0866c5;box-shadow:0 0 0 2px rgba(8,102,197,.12)}
+#kaptenvaLoginSubmit{
+  display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin-top:20px;
+  border:0;border-radius:10px;background:#0866c5;color:#fff;font-size:16px;font-weight:750;
+  cursor:pointer;touch-action:manipulation;
+}
+#kaptenvaLoginSubmit:disabled{opacity:.65;cursor:wait}
+#kaptenvaLoginMessage{min-height:18px;margin:12px 0 0;color:#b42318;text-align:center;font-size:13px}
+#kaptenvaLogoutButton{
+  flex:0 0 34px;width:34px;height:34px;margin-left:auto;padding:0;
+  display:flex;align-items:center;justify-content:center;border:1.5px solid #9aa0a6;
+  border-radius:10px;background:#fff;color:#555;font-size:16px;cursor:pointer;
+}
+body.kaptenva-auth-locked{overflow:hidden!important}
+</style>
+
 </head>
 <body>
+
+<div id="kaptenvaLoginGate" role="dialog" aria-modal="true" aria-labelledby="kaptenvaLoginTitle">
+  <div id="kaptenvaLoginCard">
+    <h1 id="kaptenvaLoginTitle">LOGIN</h1>
+    <p id="kaptenvaLoginSubtitle">Masuk untuk membuka Home</p>
+    <form id="kaptenvaLoginForm" novalidate>
+      <label class="kaptenva-login-label" for="kaptenvaLoginEmail">Email</label>
+      <input class="kaptenva-login-input" id="kaptenvaLoginEmail" name="email" type="email"
+             autocomplete="username" inputmode="email" required>
+      <label class="kaptenva-login-label" for="kaptenvaLoginPassword">Password</label>
+      <input class="kaptenva-login-input" id="kaptenvaLoginPassword" name="password" type="password"
+             autocomplete="current-password" required>
+      <button id="kaptenvaLoginSubmit" type="submit">Masuk</button>
+      <p id="kaptenvaLoginMessage" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
 <div class="container">
 <nav class="home-page-menu" id="homePageMenu" aria-label="Navigasi halaman"><a class="home-page-link home-link" href="index.html" aria-label="Home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5v11h13v-11M9.5 20.5v-7h5v7"/></svg><span>Home</span></a><a class="home-page-link va-link" href="va.html" aria-label="VA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a2 2 0 0 1 2 2v11H5.5A2.5 2.5 0 0 1 3 15.5z"/><path d="M3 8h15a2 2 0 0 1 2 2v2h-5a2 2 0 0 0 0 4h5M16 14h.01"/></svg><span>VA</span></a><a class="home-page-link wd-link" href="wd.html" aria-label="WD"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M5.5 8h1m11 8h1"/></svg><span>WD</span></a><a class="home-page-link link-link" href="link.html" aria-label="LINK"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 14.5-1 1a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0 M14.5 9.5l1-1a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0 M8 16l8-8"/></svg><span>LINK</span></a><a class="home-page-link wa-link" href="wa.html" aria-label="WA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20l1.1-4.7a8.5 8.5 0 1 1 16.4-3.7Z"/><path d="M8.4 7.9c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.3 1.6 2.2 2 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.3.3.5 0 .4-.2 1-.6 1.3-.4.4-1 .7-1.7.7-.5 0-1.2-.2-2-.5-1.4-.6-2.7-1.8-3.6-3.1-.7-1-1.1-2-1.1-2.8 0-.6.2-1.1.6-1.5Z"/></svg><span>WA</span></a></nav>
 
@@ -644,6 +697,126 @@ try {
    console.error('Sinkronisasi kartu Firebase gagal diinisialisasi:',error);
  }
  renderCards();
+})();
+</script>
+
+
+<script id="kaptenva-login-script">
+(() => {
+  'use strict';
+  const AUTH_API = 'https://kaptenva-auth.nasik.workers.dev';
+  const TOKEN_KEY = 'kaptenva_auth_id_token';
+  const gate = document.getElementById('kaptenvaLoginGate');
+  const form = document.getElementById('kaptenvaLoginForm');
+  const emailInput = document.getElementById('kaptenvaLoginEmail');
+  const passwordInput = document.getElementById('kaptenvaLoginPassword');
+  const submitButton = document.getElementById('kaptenvaLoginSubmit');
+  const message = document.getElementById('kaptenvaLoginMessage');
+  const nav = document.getElementById('homePageMenu');
+  if (!gate || !form || !submitButton || !message) return;
+
+  document.body.classList.add('kaptenva-auth-locked');
+
+  function showLogin(text) {
+    gate.hidden = false;
+    document.body.classList.add('kaptenva-auth-locked');
+    message.textContent = text || '';
+  }
+
+  function showHome() {
+    gate.hidden = true;
+    document.body.classList.remove('kaptenva-auth-locked');
+    message.textContent = '';
+    passwordInput.value = '';
+  }
+
+  function setBusy(busy) {
+    submitButton.disabled = busy;
+    submitButton.textContent = busy ? 'Memeriksa...' : 'Masuk';
+  }
+
+  async function verifyToken(token) {
+    const response = await fetch(AUTH_API + '/me', {
+      method: 'GET',
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.uid || data.disabled) {
+      throw new Error(data.error || 'Sesi login tidak valid. Silakan masuk kembali.');
+    }
+    return data;
+  }
+
+  function addLogoutButton() {
+    if (!nav || document.getElementById('kaptenvaLogoutButton')) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = 'kaptenvaLogoutButton';
+    button.title = 'Keluar';
+    button.setAttribute('aria-label', 'Keluar');
+    button.innerHTML = '<i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>';
+    button.addEventListener('click', () => {
+      try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+      showLogin('Silakan masuk kembali.');
+      emailInput.focus();
+    });
+    nav.appendChild(button);
+  }
+
+  async function restoreSession() {
+    let token = '';
+    try { token = localStorage.getItem(TOKEN_KEY) || ''; } catch (_) {}
+    if (!token) {
+      showLogin('');
+      return;
+    }
+    try {
+      await verifyToken(token);
+      showHome();
+      addLogoutButton();
+    } catch (_) {
+      try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+      showLogin('Sesi berakhir. Silakan masuk kembali.');
+    }
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    if (!email || !password) {
+      showLogin('Email dan password wajib diisi.');
+      return;
+    }
+    setBusy(true);
+    message.textContent = '';
+    try {
+      const response = await fetch(AUTH_API + '/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.idToken) {
+        throw new Error(data.error || 'Login gagal. Periksa email dan password.');
+      }
+      await verifyToken(data.idToken);
+      try { localStorage.setItem(TOKEN_KEY, data.idToken); } catch (_) {}
+      showHome();
+      addLogoutButton();
+    } catch (error) {
+      const text = error && error.message ? error.message : '';
+      if (text.includes('Failed to fetch') || text.includes('NetworkError')) {
+        showLogin('Tidak dapat terhubung. Periksa koneksi dan pengaturan ALLOWED_ORIGIN Worker.');
+      } else {
+        showLogin(text || 'Login gagal. Silakan coba lagi.');
+      }
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  restoreSession();
 })();
 </script>
 
