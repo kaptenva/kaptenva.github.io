@@ -351,6 +351,14 @@ body.kaptenva-visitor .saved-card-note{
 
 </style>
 
+
+<style id="kaptenva-home-layout-stability">
+/* Cegah browser menggeser posisi halaman saat daftar kartu selesai dirender. */
+html, body, .container, #cardsContainer, .cards-container, #savedCards, .saved-cards {
+  overflow-anchor: none !important;
+}
+</style>
+
 </head>
 <body>
 
