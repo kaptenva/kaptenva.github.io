@@ -277,6 +277,32 @@ body { padding: 18px 14px 36px !important; } .container { margin-top: 0 !importa
 body.kaptenva-auth-locked{overflow:hidden!important}
 </style>
 
+
+<style id="kaptenva-access-card-style">
+#kaptenvaLoginButton,#kaptenvaLogoutButton{
+ flex:0 0 34px;width:34px;height:34px;margin-left:auto;padding:0;
+ display:flex;align-items:center;justify-content:center;border:1.5px solid #9aa0a6;
+ border-radius:10px;background:#fff;color:#555;font-size:16px;cursor:pointer;
+}
+#kaptenvaLoginButton[hidden],#kaptenvaLogoutButton[hidden]{display:none!important}
+#kaptenvaLoginGate{display:none}
+#kaptenvaLoginGate:not([hidden]){display:flex}
+body.kaptenva-auth-locked{overflow:hidden!important}
+#btn-add-card[hidden]{display:none!important}
+.saved-card{height:82px;min-height:82px;max-height:82px}
+.saved-card-main{height:100%;min-height:0;max-height:100%;overflow:hidden;justify-content:center}
+.saved-card-title{
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+ overflow:hidden;overflow-wrap:anywhere;word-break:break-word;
+ font-size:clamp(10px,3.4vw,15px);line-height:1.18;margin:0;
+}
+.saved-card-note{font-size:10px!important;line-height:1.1!important;margin-top:3px!important;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.saved-card-tools{flex:0 0 34px}
+.saved-card-tool{min-height:0}
+.saved-card-copy{flex-basis:34px!important}
+</style>
+
 </head>
 <body>
 
@@ -518,44 +544,64 @@ try {
 
 </script>
 
-<script>
+<script id="kaptenva-cards-script">
 (()=>{
+ 'use strict';
+ const API='https://kaptenva-auth.nasik.workers.dev';
+ const TOKEN_KEY='kaptenva_auth_id_token';
  const openBtn=document.getElementById('btn-add-card');
  const modal=document.getElementById('addDataModal');
  const form=document.getElementById('addDataForm');
  const cancel=document.getElementById('cancelAddData');
  const cardsEl=document.getElementById('savedCards');
- if(!openBtn||!modal||!form)return;
- const CARD_STORAGE_KEY='acakDataSavedCards_v1';
- const SHARED_CARDS_PATH='shared/savedCards';
+ if(!openBtn||!modal||!form||!cardsEl)return;
+
  let cards=[];
- let cardsRef=null;
- let applyingRemoteCards=false;
- try{
-   const savedCards=localStorage.getItem(CARD_STORAGE_KEY);
-   cards=savedCards?JSON.parse(savedCards):[];
-   if(!Array.isArray(cards))cards=[];
- }catch(error){cards=[];}
- function persistLocalCards(){
-   try{localStorage.setItem(CARD_STORAGE_KEY,JSON.stringify(cards));}
-   catch(error){console.warn('Kartu tidak dapat disimpan di penyimpanan browser.',error);}
+ let auth={token:'',uid:'',isAdmin:false};
+ let editingIndex=null;
+ let loaded=false;
+ let saving=false;
+ const cardColors=['#2585c6','#239653','#d18b16','#8052c5','#cf4c7b'];
+
+ function token(){try{return localStorage.getItem(TOKEN_KEY)||'';}catch(_){return '';}}
+ async function api(path,method='GET',body){
+   const t=token();
+   if(!t) throw new Error('Silakan login untuk mengelola kartu.');
+   const response=await fetch(API+path,{
+     method,
+     headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},
+     ...(body===undefined?{}:{body:JSON.stringify(body)})
+   });
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok) throw new Error(data.error||'Gagal mengakses penyimpanan kartu.');
+   return data;
+ }
+ function canManage(){return !!auth.uid;}
+ function updateControls(){
+   openBtn.hidden=!canManage();
+   document.body.classList.toggle('kaptenva-visitor',!canManage());
+   renderCards();
  }
  function persistCards(){
-   persistLocalCards();
-   if(cardsRef && !applyingRemoteCards){
-     cardsRef.set(cards).catch(error=>console.error('Gagal menyinkronkan kartu ke Firebase:',error));
-   }
+   if(!canManage()||saving)return;
+   saving=true;
+   api('/cards','PUT',{cards})
+    .catch(e=>{console.error(e);alert(e.message||'Kartu gagal disimpan.');})
+    .finally(()=>{saving=false;});
  }
- let editingIndex=null;
- const cardColors=['#2585c6','#239653','#d18b16','#8052c5','#cf4c7b'];
  function closeModal(){modal.hidden=true;form.reset();editingIndex=null;document.getElementById('addDataTitle').textContent='Tambah Link';}
- function openModal(){editingIndex=null;form.reset();document.getElementById('addDataTitle').textContent='Tambah Link';modal.hidden=false;setTimeout(()=>document.getElementById('cardTitle').focus(),30);}
+ function openModal(){
+   if(!canManage())return;
+   editingIndex=null;form.reset();document.getElementById('addDataTitle').textContent='Tambah Link';
+   modal.hidden=false;setTimeout(()=>document.getElementById('cardTitle').focus(),30);
+ }
  openBtn.addEventListener('click',openModal);
  cancel.addEventListener('click',closeModal);
- modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
+ modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();});
  form.addEventListener('submit',e=>{
    e.preventDefault();
+   if(!canManage())return;
    const title=document.getElementById('cardTitle').value.trim();
    const link=document.getElementById('cardLink').value.trim();
    const orderValue=document.getElementById('cardOrder').value.trim();
@@ -568,255 +614,201 @@ try {
      if(orderValue){
        const requestedPosition=Math.max(1,parseInt(orderValue,10)||oldPosition+1);
        cards.splice(oldPosition,1);
-       const newPosition=Math.min(requestedPosition-1,cards.length);
-       cards.splice(newPosition,0,{...updatedCard,showOrder:true});
-     }else{
-       cards[oldPosition]={...updatedCard};
-     }
+       cards.splice(Math.min(requestedPosition-1,cards.length),0,{...updatedCard,showOrder:true});
+     }else cards[oldPosition]={...updatedCard};
    }else{
      const newCard={title,link,notes,showOrder:!!orderValue,created:Date.now()};
-     if(orderValue){
-       const requestedPosition=Math.max(1,parseInt(orderValue,10)||cards.length+1);
-       const newPosition=Math.min(requestedPosition-1,cards.length);
-       cards.splice(newPosition,0,newCard);
-     }else{
-       cards.push(newCard);
-     }
+     if(orderValue)cards.splice(Math.min(Math.max(1,parseInt(orderValue,10)||cards.length+1)-1,cards.length),0,newCard);
+     else cards.push(newCard);
    }
    cards=cards.map((item,index)=>({...item,order:index+1}));
-   persistCards();
-   renderCards();closeModal();
+   renderCards();persistCards();closeModal();
  });
  function makeTool(icon,label,handler){
-   const b=document.createElement('button');b.type='button';b.className='saved-card-tool';b.setAttribute('aria-label',label);b.title=label;
-   const i=document.createElement('i');i.className=icon;b.appendChild(i);b.addEventListener('click',handler);return b;
+   const b=document.createElement('button');b.type='button';b.className='saved-card-tool';
+   b.setAttribute('aria-label',label);b.title=label;
+   const i=document.createElement('i');i.className=icon;b.appendChild(i);
+   b.addEventListener('click',()=>{if(canManage())handler();});return b;
  }
  function renderCards(){
    cardsEl.replaceChildren();
    cards.forEach((item,index)=>{
-     const card=document.createElement('article');card.className='saved-card';card.style.setProperty('--card-accent',cardColors[index%cardColors.length]);
-     const copy=document.createElement('button');copy.type='button';copy.className='saved-card-copy';copy.setAttribute('aria-label','Salin data');
+     const card=document.createElement('article');card.className='saved-card';
+     card.style.setProperty('--card-accent',cardColors[index%cardColors.length]);
+     const copy=document.createElement('button');copy.type='button';copy.className='saved-card-copy';
+     copy.setAttribute('aria-label','Salin data');
      const copyIcon=document.createElement('i');copyIcon.className='fa-regular fa-copy';copy.appendChild(copyIcon);
      copy.addEventListener('click',async()=>{
-       const text=item.link || '';
+       const text=item.link||'';
        try{await navigator.clipboard.writeText(text);copyIcon.className='fa-solid fa-check';setTimeout(()=>copyIcon.className='fa-regular fa-copy',900);}
        catch{const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();try{document.execCommand('copy');}catch{}area.remove();}
      });
      card.appendChild(copy);
      const main=document.createElement('div');main.className='saved-card-main';
-     const number=document.createElement('div');number.className='saved-card-order';number.textContent=String(item.order);main.appendChild(number);
      const heading=document.createElement('h3');heading.className='saved-card-title';
      if(item.link){
-       const titleLink=document.createElement('a');
-       titleLink.href=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
-       titleLink.target='_blank';titleLink.rel='noopener noreferrer';
-       titleLink.textContent=item.title;titleLink.setAttribute('aria-label','Buka '+item.title);
-       // Di WebToApp, gunakan native bridge bila tersedia agar URL dibuka
-       // melalui browser eksternal. Di browser biasa, tetap gunakan tab baru.
-       titleLink.addEventListener('click',event=>{
+       const a=document.createElement('a');a.href=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
+       a.target='_blank';a.rel='noopener noreferrer';a.textContent=item.title;
+       a.setAttribute('aria-label','Buka '+item.title);
+       a.addEventListener('click',event=>{
          const bridge=window.NativeBridge;
-         if(bridge && typeof bridge.openUrl==='function'){
-           event.preventDefault();
-           bridge.openUrl(titleLink.href);
-         }
+         if(bridge&&typeof bridge.openUrl==='function'){event.preventDefault();bridge.openUrl(a.href);}
        });
-       heading.appendChild(titleLink);
-     }else{
-       heading.textContent=item.title;
-     }
+       heading.appendChild(a);
+     }else heading.textContent=item.title||'';
      main.appendChild(heading);
-     // Seluruh area isi kartu dapat membuka link tersimpan.
-     // Klik pada tombol/tautan yang sudah ada tetap menjalankan fungsi masing-masing.
      if(item.link){
-       main.style.cursor='pointer';
-       main.setAttribute('role','link');
-       main.setAttribute('tabindex','0');
+       main.style.cursor='pointer';main.setAttribute('role','link');main.setAttribute('tabindex','0');
        main.setAttribute('aria-label','Buka link '+(item.title||'kartu'));
-       const openSavedLink=()=>{
-         const savedUrl=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
+       const openLink=()=>{
+         const url=/^https?:\/\//i.test(item.link)?item.link:'https://'+item.link;
          const bridge=window.NativeBridge;
-         if(bridge && typeof bridge.openUrl==='function'){
-           bridge.openUrl(savedUrl);
-         }else{
-           window.open(savedUrl,'_blank','noopener,noreferrer');
-         }
+         if(bridge&&typeof bridge.openUrl==='function')bridge.openUrl(url);
+         else window.open(url,'_blank','noopener,noreferrer');
        };
-       main.addEventListener('click',event=>{
-         if(event.target.closest('a,button')) return;
-         openSavedLink();
-       });
-       main.addEventListener('keydown',event=>{
-         if((event.key==='Enter'||event.key===' ') && event.target===main){
-           event.preventDefault();
-           openSavedLink();
-         }
-       });
+       main.addEventListener('click',event=>{if(!event.target.closest('a,button'))openLink();});
+       main.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target===main){event.preventDefault();openLink();}});
      }
-     if(item.showOrder===true || item.showOrder===undefined){
-       const note=document.createElement('div');note.className='saved-card-note';note.textContent='#'+String(item.order);main.appendChild(note);
+     if(item.showOrder===true||item.showOrder===undefined){
+       const note=document.createElement('div');note.className='saved-card-note';
+       note.textContent='#'+String(item.order||index+1);main.appendChild(note);
      }
      card.appendChild(main);
-     const tools=document.createElement('div');tools.className='saved-card-tools';
-     tools.appendChild(makeTool('fa-regular fa-pen-to-square','Edit kartu',()=>{
-       editingIndex=cards.indexOf(item);document.getElementById('cardTitle').value=item.title;document.getElementById('cardLink').value=item.link||'';document.getElementById('cardOrder').value=item.showOrder===true?item.order:'';document.getElementById('cardNotes').value=item.notes||'';document.getElementById('addDataTitle').textContent='Edit Data';modal.hidden=false;setTimeout(()=>document.getElementById('cardTitle').focus(),30);
-     }));
-     tools.appendChild(makeTool('fa-regular fa-trash-can','Hapus kartu',()=>{
-       if(!confirm('Hapus kartu ini?'))return;cards=cards.filter(cardItem=>cardItem!==item);persistCards();renderCards();
-     }));
-     card.appendChild(tools);cardsEl.appendChild(card);
+     if(canManage()){
+       const tools=document.createElement('div');tools.className='saved-card-tools';
+       tools.appendChild(makeTool('fa-regular fa-pen-to-square','Edit kartu',()=>{
+         editingIndex=cards.indexOf(item);
+         document.getElementById('cardTitle').value=item.title||'';
+         document.getElementById('cardLink').value=item.link||'';
+         document.getElementById('cardOrder').value=item.showOrder===true?item.order:'';
+         document.getElementById('cardNotes').value=item.notes||'';
+         document.getElementById('addDataTitle').textContent='Edit Data';modal.hidden=false;
+         setTimeout(()=>document.getElementById('cardTitle').focus(),30);
+       }));
+       tools.appendChild(makeTool('fa-regular fa-trash-can','Hapus kartu',()=>{
+         if(!confirm('Hapus kartu ini?'))return;
+         cards=cards.filter(x=>x!==item).map((x,i)=>({...x,order:i+1}));
+         renderCards();persistCards();
+       }));
+       card.appendChild(tools);
+     }
+     cardsEl.appendChild(card);
    });
  }
- // Sinkronisasi kartu lintas browser/perangkat melalui Firebase Realtime Database.
- // Jika database masih kosong, perangkat yang sudah memiliki kartu lokal akan
- // memigrasikan datanya satu kali. Perangkat kosong tidak menimpa data lokal perangkat lain.
- try{
-   if(typeof db!=='undefined' && db){
-     cardsRef=db.ref(SHARED_CARDS_PATH);
-     cardsRef.on('value',snapshot=>{
-       const remoteCards=snapshot.val();
-       if(Array.isArray(remoteCards)){
-         applyingRemoteCards=true;
-         cards=remoteCards.filter(item=>item && typeof item==='object' && typeof item.title==='string');
-         persistLocalCards();
-         renderCards();
-         applyingRemoteCards=false;
-       }else if(remoteCards==null && cards.length){
-         const localCopy=cards.map(item=>({...item}));
-         cardsRef.transaction(current=>current==null?localCopy:current)
-           .catch(error=>console.error('Gagal memigrasikan kartu lokal ke Firebase:',error));
-       }else{
-         renderCards();
-       }
-     },error=>{
-       console.error('Gagal membaca kartu bersama dari Firebase:',error);
-     });
-   }else{
-     console.warn('Firebase belum tersedia; kartu hanya tersimpan di browser ini.');
+ async function loadCards(){
+   if(!canManage()){cards=[];loaded=true;renderCards();return;}
+   try{
+     const data=await api('/cards');
+     cards=Array.isArray(data.cards)?data.cards.filter(x=>x&&typeof x==='object'&&typeof x.title==='string'):[];
+     loaded=true;renderCards();
+   }catch(e){
+     console.error('Penyimpanan kartu:',e);
+     cards=[];renderCards();
+     alert('Data kartu belum dapat dimuat: '+(e.message||'Periksa koneksi.'));
    }
- }catch(error){
-   console.error('Sinkronisasi kartu Firebase gagal diinisialisasi:',error);
  }
- renderCards();
+ async function applyAuth(detail){
+   auth={token:detail&&detail.token||'',uid:detail&&detail.uid||'',isAdmin:!!(detail&&detail.isAdmin)};
+   if(!auth.uid){closeModal();cards=[];loaded=true;updateControls();return;}
+   updateControls();
+   await loadCards();
+ }
+ document.addEventListener('kaptenva-auth-change',e=>applyAuth(e.detail||{}));
+ // Script auth berada setelah script kartu; ambil sesi yang sudah diverifikasi bila tersedia.
+ if(window.KaptenVAAuth&&window.KaptenVAAuth.user)applyAuth(window.KaptenVAAuth.user);
+ else {updateControls();renderCards();}
 })();
 </script>
 
 
 <script id="kaptenva-login-script">
-(() => {
-  'use strict';
-  const AUTH_API = 'https://kaptenva-auth.nasik.workers.dev';
-  const TOKEN_KEY = 'kaptenva_auth_id_token';
-  const gate = document.getElementById('kaptenvaLoginGate');
-  const form = document.getElementById('kaptenvaLoginForm');
-  const emailInput = document.getElementById('kaptenvaLoginEmail');
-  const passwordInput = document.getElementById('kaptenvaLoginPassword');
-  const submitButton = document.getElementById('kaptenvaLoginSubmit');
-  const message = document.getElementById('kaptenvaLoginMessage');
-  const nav = document.getElementById('homePageMenu');
-  if (!gate || !form || !submitButton || !message) return;
+(()=>{
+ 'use strict';
+ const AUTH_API='https://kaptenva-auth.nasik.workers.dev';
+ const TOKEN_KEY='kaptenva_auth_id_token';
+ const gate=document.getElementById('kaptenvaLoginGate');
+ const form=document.getElementById('kaptenvaLoginForm');
+ const emailInput=document.getElementById('kaptenvaLoginEmail');
+ const passwordInput=document.getElementById('kaptenvaLoginPassword');
+ const submitButton=document.getElementById('kaptenvaLoginSubmit');
+ const message=document.getElementById('kaptenvaLoginMessage');
+ const nav=document.getElementById('homePageMenu');
+ if(!gate||!form||!submitButton||!message)return;
 
-  document.body.classList.add('kaptenva-auth-locked');
-
-  function showLogin(text) {
-    gate.hidden = false;
-    document.body.classList.add('kaptenva-auth-locked');
-    message.textContent = text || '';
-  }
-
-  function showHome() {
-    gate.hidden = true;
-    document.body.classList.remove('kaptenva-auth-locked');
-    message.textContent = '';
-    passwordInput.value = '';
-  }
-
-  function setBusy(busy) {
-    submitButton.disabled = busy;
-    submitButton.textContent = busy ? 'Memeriksa...' : 'Masuk';
-  }
-
-  async function verifyToken(token) {
-    const response = await fetch(AUTH_API + '/me', {
-      method: 'GET',
-      headers: { 'Authorization': 'Bearer ' + token }
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok || !data.uid || data.disabled) {
-      throw new Error(data.error || 'Sesi login tidak valid. Silakan masuk kembali.');
-    }
-    return data;
-  }
-
-  function addLogoutButton() {
-    if (!nav || document.getElementById('kaptenvaLogoutButton')) return;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.id = 'kaptenvaLogoutButton';
-    button.title = 'Keluar';
-    button.setAttribute('aria-label', 'Keluar');
-    button.innerHTML = '<i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>';
-    button.addEventListener('click', () => {
-      try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
-      showLogin('Silakan masuk kembali.');
-      emailInput.focus();
-    });
-    nav.appendChild(button);
-  }
-
-  async function restoreSession() {
-    let token = '';
-    try { token = localStorage.getItem(TOKEN_KEY) || ''; } catch (_) {}
-    if (!token) {
-      showLogin('');
-      return;
-    }
-    try {
-      await verifyToken(token);
-      showHome();
-      addLogoutButton();
-    } catch (_) {
-      try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
-      showLogin('Sesi berakhir. Silakan masuk kembali.');
-    }
-  }
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    if (!email || !password) {
-      showLogin('Email dan password wajib diisi.');
-      return;
-    }
-    setBusy(true);
-    message.textContent = '';
-    try {
-      const response = await fetch(AUTH_API + '/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.idToken) {
-        throw new Error(data.error || 'Login gagal. Periksa email dan password.');
-      }
-      await verifyToken(data.idToken);
-      try { localStorage.setItem(TOKEN_KEY, data.idToken); } catch (_) {}
-      showHome();
-      addLogoutButton();
-    } catch (error) {
-      const text = error && error.message ? error.message : '';
-      if (text.includes('Failed to fetch') || text.includes('NetworkError')) {
-        showLogin('Tidak dapat terhubung. Periksa koneksi dan pengaturan ALLOWED_ORIGIN Worker.');
-      } else {
-        showLogin(text || 'Login gagal. Silakan coba lagi.');
-      }
-    } finally {
-      setBusy(false);
-    }
-  });
-
-  restoreSession();
+ let user=null;
+ window.KaptenVAAuth={user:null,openLogin:()=>showLogin('')};
+ function publish(next){
+   user=next;
+   window.KaptenVAAuth.user=next;
+   document.dispatchEvent(new CustomEvent('kaptenva-auth-change',{detail:next||{}}));
+   applyNavigation(next);
+ }
+ function showLogin(text){
+   gate.hidden=false;message.textContent=text||'';
+   document.body.classList.add('kaptenva-auth-locked');
+ }
+ function hideLogin(){
+   gate.hidden=true;document.body.classList.remove('kaptenva-auth-locked');
+   message.textContent='';passwordInput.value='';
+ }
+ function setBusy(busy){submitButton.disabled=busy;submitButton.textContent=busy?'Memeriksa...':'Masuk';}
+ async function verifyToken(token){
+   const r=await fetch(AUTH_API+'/me',{headers:{Authorization:'Bearer '+token}});
+   const d=await r.json().catch(()=>({}));
+   if(!r.ok||!d.uid||d.disabled)throw new Error(d.error||'Sesi login tidak valid.');
+   return {token,uid:d.uid,email:d.email||'',isAdmin:!!d.isAdmin};
+ }
+ function applyNavigation(account){
+   if(!nav)return;
+   const va=nav.querySelector('.va-link');
+   const restricted=['.wd-link','.link-link','.wa-link'];
+   if(va)va.hidden=!account;
+   restricted.forEach(sel=>{const el=nav.querySelector(sel);if(el)el.hidden=!!account&&!account.isAdmin;});
+   let loginButton=document.getElementById('kaptenvaLoginButton');
+   if(!loginButton){
+     loginButton=document.createElement('button');loginButton.type='button';loginButton.id='kaptenvaLoginButton';
+     loginButton.title='Login';loginButton.setAttribute('aria-label','Login');
+     loginButton.innerHTML='<i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>';
+     loginButton.addEventListener('click',()=>showLogin(''));
+     nav.appendChild(loginButton);
+   }
+   loginButton.hidden=!!account;
+   let logout=document.getElementById('kaptenvaLogoutButton');
+   if(account&&!logout){
+     logout=document.createElement('button');logout.type='button';logout.id='kaptenvaLogoutButton';
+     logout.title='Keluar';logout.setAttribute('aria-label','Keluar');
+     logout.innerHTML='<i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>';
+     logout.addEventListener('click',()=>{
+       try{localStorage.removeItem(TOKEN_KEY);}catch(_){}
+       publish(null);hideLogin();
+     });
+     nav.appendChild(logout);
+   }
+   if(logout)logout.hidden=!account;
+ }
+ form.addEventListener('submit',async event=>{
+   event.preventDefault();
+   const email=emailInput.value.trim(),password=passwordInput.value;
+   if(!email||!password){message.textContent='Email dan password wajib diisi.';return;}
+   setBusy(true);message.textContent='';
+   try{
+     const r=await fetch(AUTH_API+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+     const d=await r.json().catch(()=>({}));
+     if(!r.ok||!d.idToken)throw new Error(d.error||'Login gagal. Periksa email dan password.');
+     const account=await verifyToken(d.idToken);
+     try{localStorage.setItem(TOKEN_KEY,d.idToken);}catch(_){}
+     publish(account);hideLogin();
+   }catch(e){message.textContent=e.message||'Login gagal. Silakan coba lagi.';}
+   finally{setBusy(false);}
+ });
+ // Home tetap terbuka untuk pengunjung; login hanya muncul saat tombol Login disentuh.
+ hideLogin();publish(null);
+ (async()=>{
+   let t='';try{t=localStorage.getItem(TOKEN_KEY)||'';}catch(_){}
+   if(!t)return;
+   try{const account=await verifyToken(t);publish(account);}
+   catch(_){try{localStorage.removeItem(TOKEN_KEY);}catch(_){}publish(null);}
+ })();
 })();
 </script>
 
