@@ -298,6 +298,13 @@ body { padding: 18px 14px 36px !important; } .container { margin-top: 0 !importa
 body.kaptenva-auth-locked{overflow:hidden!important}
 </style>
 
+<style id="kaptenva-nav-no-flash-fix">
+/* Saat status akun belum diverifikasi, tampilkan Home saja. */
+#homePageMenu > .home-page-link:not(.home-link) { display:none!important; }
+/* Setelah verifikasi, tampilkan hanya tombol yang tidak beratribut hidden. */
+body.kaptenva-nav-ready #homePageMenu > .home-page-link:not([hidden]) { display:flex!important; }
+#homePageMenu > .home-page-link[hidden] { display:none!important; }
+</style>
 
 <style id="kaptenva-access-card-style">
 #kaptenvaLoginButton,#kaptenvaLogoutButton{
@@ -810,6 +817,8 @@ try {
  }
  function applyNavigation(account){
    if(!nav)return;
+   // Navigasi lain tetap tersembunyi sampai status akun sudah dipastikan.
+   document.body.classList.remove('kaptenva-nav-ready');
    const va=nav.querySelector('.va-link');
    const restricted=['.wd-link','.link-link','.wa-link'];
    if(va)va.hidden=!account;
@@ -835,6 +844,7 @@ try {
      nav.appendChild(logout);
    }
    if(logout)logout.hidden=!account;
+   document.body.classList.add('kaptenva-nav-ready');
  }
  form.addEventListener('submit',async event=>{
    event.preventDefault();
