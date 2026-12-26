@@ -590,7 +590,6 @@ try {
  'use strict';
  const API='https://kaptenva-auth.nasik.workers.dev';
  const TOKEN_KEY='kaptenva_auth_id_token';
- const CARD_CACHE_KEY='kaptenva_public_cards_cache';
  const openBtn=document.getElementById('btn-add-card');
  const modal=document.getElementById('addDataModal');
  const form=document.getElementById('addDataForm');
@@ -618,16 +617,13 @@ try {
    if(!response.ok) throw new Error(data.error||'Gagal mengakses penyimpanan kartu.');
    return data;
  }
+ async function publicCards(){
+   const response=await fetch(API+'/public/cards',{method:'GET',headers:{'Accept':'application/json'}});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.error||'Gagal memuat kartu pengunjung.');
+   return data;
+ }
  function canManage(){return !!auth.uid;}
- function saveCardCache(){
-   try{localStorage.setItem(CARD_CACHE_KEY,JSON.stringify(cards));}catch(_){}
- }
- function loadCardCache(){
-   try{
-     const cached=JSON.parse(localStorage.getItem(CARD_CACHE_KEY)||'[]');
-     return Array.isArray(cached)?cached.filter(x=>x&&typeof x==='object'&&typeof x.title==='string'):[];
-   }catch(_){return [];}
- }
  function updateControls(){
    openBtn.hidden=!canManage();
    document.body.classList.toggle('kaptenva-visitor',!canManage());
@@ -708,6 +704,7 @@ try {
        heading.appendChild(a);
      }else heading.textContent=item.title||'';
      main.appendChild(heading);
+     // Pengunjung dapat membuka tautan; kontrol edit/hapus tetap khusus akun yang login.
      if(item.link){
        main.style.cursor='pointer';main.setAttribute('role','link');main.setAttribute('tabindex','0');
        main.setAttribute('aria-label','Buka link '+(item.title||'kartu'));
@@ -747,27 +744,29 @@ try {
    });
  }
  async function loadCards(){
-   if(!canManage()){cards=loadCardCache();loaded=true;renderCards();return;}
    try{
-     const data=await api('/cards');
+     // Admin/pengguna login membaca ruang data sendiri; pengunjung hanya membaca kartu umum.
+     const data=canManage()
+       ? await api('/cards')
+       : await publicCards();
      cards=Array.isArray(data.cards)?data.cards.filter(x=>x&&typeof x==='object'&&typeof x.title==='string'):[];
-     loaded=true;saveCardCache();renderCards();
+     loaded=true;renderCards();
    }catch(e){
      console.error('Penyimpanan kartu:',e);
-     cards=[];renderCards();
-     alert('Data kartu belum dapat dimuat: '+(e.message||'Periksa koneksi.'));
+     cards=[];loaded=true;renderCards();
+     console.warn('Kartu pengunjung belum dapat dimuat:',e.message||e);
    }
  }
  async function applyAuth(detail){
    auth={token:detail&&detail.token||'',uid:detail&&detail.uid||'',isAdmin:!!(detail&&detail.isAdmin)};
-   if(!auth.uid){closeModal();loaded=true;updateControls();return;}
+   if(!auth.uid)closeModal();
    updateControls();
    await loadCards();
  }
  document.addEventListener('kaptenva-auth-change',e=>applyAuth(e.detail||{}));
  // Script auth berada setelah script kartu; ambil sesi yang sudah diverifikasi bila tersedia.
  if(window.KaptenVAAuth&&window.KaptenVAAuth.user)applyAuth(window.KaptenVAAuth.user);
- else {updateControls();renderCards();}
+ else {applyAuth({});}
 })();
 </script>
 
@@ -814,7 +813,7 @@ try {
    const va=nav.querySelector('.va-link');
    const restricted=['.wd-link','.link-link','.wa-link'];
    if(va)va.hidden=!account;
-   restricted.forEach(sel=>{const el=nav.querySelector(sel);if(el)el.hidden=!!account&&!account.isAdmin;});
+   restricted.forEach(sel=>{const el=nav.querySelector(sel);if(el)el.hidden=!(account&&account.isAdmin);});
    let loginButton=document.getElementById('kaptenvaLoginButton');
    if(!loginButton){
      loginButton=document.createElement('button');loginButton.type='button';loginButton.id='kaptenvaLoginButton';
