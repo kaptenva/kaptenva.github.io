@@ -322,12 +322,32 @@ body.kaptenva-auth-locked{overflow:hidden!important}
 .saved-card-tools{flex:0 0 34px}
 .saved-card-tool{min-height:0}
 .saved-card-copy{flex-basis:34px!important}
+
+/* Kartu pengunjung/logout: lebih ringkas karena tombol Edit dan Hapus tidak ditampilkan */
+body.kaptenva-visitor .saved-card{
+  height:68px;
+  min-height:68px;
+  max-height:68px;
+}
+body.kaptenva-visitor .saved-card-main{
+  padding:6px 8px;
+}
+body.kaptenva-visitor .saved-card-title{
+  font-size:clamp(10px,3vw,13px);
+  line-height:1.15;
+  -webkit-line-clamp:2;
+}
+body.kaptenva-visitor .saved-card-note{
+  font-size:9px!important;
+  margin-top:2px!important;
+}
+
 </style>
 
 </head>
 <body>
 
-<div id="kaptenvaLoginGate" role="dialog" aria-modal="true" aria-labelledby="kaptenvaLoginTitle">
+<div id="kaptenvaLoginGate" hidden role="dialog" aria-modal="true" aria-labelledby="kaptenvaLoginTitle">
   <div id="kaptenvaLoginCard">
     <h1 id="kaptenvaLoginTitle">LOGIN</h1>
     <p id="kaptenvaLoginSubtitle">Masuk untuk membuka Home</p>
@@ -570,6 +590,7 @@ try {
  'use strict';
  const API='https://kaptenva-auth.nasik.workers.dev';
  const TOKEN_KEY='kaptenva_auth_id_token';
+ const CARD_CACHE_KEY='kaptenva_public_cards_cache';
  const openBtn=document.getElementById('btn-add-card');
  const modal=document.getElementById('addDataModal');
  const form=document.getElementById('addDataForm');
@@ -598,6 +619,15 @@ try {
    return data;
  }
  function canManage(){return !!auth.uid;}
+ function saveCardCache(){
+   try{localStorage.setItem(CARD_CACHE_KEY,JSON.stringify(cards));}catch(_){}
+ }
+ function loadCardCache(){
+   try{
+     const cached=JSON.parse(localStorage.getItem(CARD_CACHE_KEY)||'[]');
+     return Array.isArray(cached)?cached.filter(x=>x&&typeof x==='object'&&typeof x.title==='string'):[];
+   }catch(_){return [];}
+ }
  function updateControls(){
    openBtn.hidden=!canManage();
    document.body.classList.toggle('kaptenva-visitor',!canManage());
@@ -717,11 +747,11 @@ try {
    });
  }
  async function loadCards(){
-   if(!canManage()){loaded=true;renderCards();return;}
+   if(!canManage()){cards=loadCardCache();loaded=true;renderCards();return;}
    try{
      const data=await api('/cards');
      cards=Array.isArray(data.cards)?data.cards.filter(x=>x&&typeof x==='object'&&typeof x.title==='string'):[];
-     loaded=true;renderCards();
+     loaded=true;saveCardCache();renderCards();
    }catch(e){
      console.error('Penyimpanan kartu:',e);
      cards=[];renderCards();
