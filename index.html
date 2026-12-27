@@ -791,7 +791,10 @@ try {
      let data;
      if(canManage()) data=await api('/cards');
      else {
-       const response=await fetch(API+'/public/cards',{method:'GET'});
+       let lastUid='';
+       try{lastUid=localStorage.getItem('kaptenva_last_logout_uid')||'';}catch(_){}
+       const publicPath=lastUid?('/public/cards?uid='+encodeURIComponent(lastUid)):'/public/cards';
+       const response=await fetch(API+publicPath,{method:'GET'});
        data=await response.json().catch(()=>({}));
        if(!response.ok)throw new Error(data.error||'Kartu belum dapat dimuat.');
      }
@@ -907,6 +910,7 @@ try {
      logout.title='Keluar';logout.setAttribute('aria-label','Keluar');
      logout.innerHTML='<i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>';
      logout.addEventListener('click',()=>{
+       try{if(user&&user.uid)localStorage.setItem('kaptenva_last_logout_uid',user.uid);}catch(_){}
        clearTokens();
        publish(null);hideLogin();
      });
