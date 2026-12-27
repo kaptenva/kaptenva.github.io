@@ -850,6 +850,32 @@ try {
    message.textContent='';passwordInput.value='';
  }
  function setBusy(busy){submitButton.disabled=busy;submitButton.textContent=busy?'Memeriksa...':'Masuk';}
+ function saveTokens(idToken,refreshToken){
+   try{
+     if(idToken)localStorage.setItem(TOKEN_KEY,idToken);
+     if(refreshToken)localStorage.setItem(REFRESH_TOKEN_KEY,refreshToken);
+   }catch(_){}
+ }
+ function clearTokens(){
+   try{
+     localStorage.removeItem(TOKEN_KEY);
+     localStorage.removeItem(REFRESH_TOKEN_KEY);
+   }catch(_){}
+ }
+ async function refreshSession(refreshToken){
+   const r=await fetch(AUTH_API+'/refresh',{
+     method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({refreshToken})
+   });
+   const d=await r.json().catch(()=>({}));
+   if(!r.ok||!d.idToken||!d.refreshToken){
+     throw new Error(d.error||'Sesi login perlu diperbarui.');
+   }
+   const account=await verifyToken(d.idToken);
+   saveTokens(d.idToken,d.refreshToken);
+   return account;
+ }
  async function verifyToken(token){
    const r=await fetch(AUTH_API+'/me',{headers:{Authorization:'Bearer '+token}});
    const d=await r.json().catch(()=>({}));
