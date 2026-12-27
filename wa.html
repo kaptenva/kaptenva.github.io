@@ -3431,7 +3431,23 @@ html.kv-admin-pending body{visibility:hidden!important}
  </form>
 </div>
 <script>
-const $=id=>document.getElementById(id),STORE_KEY='daftarNoWa_v3';
+const $=id=>document.getElementById(id);
+const WA_API='https://kaptenva-auth.nasik.workers.dev';
+const WA_TOKEN_KEY='kaptenva_auth_id_token';
+const WA_LEGACY_KEY='daftarNoWa_v3';
+let waSyncReady=false,waSyncBusy=false,waLastServerUpdate=0;
+function waToken(){try{return localStorage.getItem(WA_TOKEN_KEY)||''}catch(_){return ''}}
+async function waRequest(method='GET',payload){
+ const token=waToken();
+ if(!token)throw new Error('Sesi login tidak ditemukan. Silakan login kembali.');
+ const response=await fetch(WA_API+'/wa',{
+  method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+  ...(payload===undefined?{}:{body:JSON.stringify(payload)})
+ });
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||'Gagal menyinkronkan data WA.');
+ return data;
+}
 function simpleConfirm(message, options={}){
  return new Promise(resolve=>{
   const backdrop=$('simpleConfirmBackdrop');
@@ -3483,8 +3499,44 @@ function setEntryAddMode(mode){
  $('bulkEntryMode').setAttribute('aria-pressed',String(mode==='bulk'));
 }
 
-function loadData(){try{const d=JSON.parse(localStorage.getItem(STORE_KEY));return Array.isArray(d)?d:[]}catch(e){return []}}
-function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(cards));return true}catch(e){alert('Penyimpanan browser tidak tersedia.');return false}}
+function loadData(){return []}
+function persist(){
+ if(!waSyncReady)return false;
+ if(waSyncBusy)return true;
+ waSyncBusy=true;
+ waRequest('PUT',{cards}).then(()=>{
+  waLastServerUpdate=Date.now();
+ }).catch(error=>{
+  console.error('Sinkronisasi WA:',error);
+  showSimpleToast(error.message||'Data WA gagal disimpan');
+ }).finally(()=>{waSyncBusy=false});
+ return true;
+}
+async function loadWaFromFirebase(){
+ try{
+  const result=await waRequest('GET');
+  const serverCards=Array.isArray(result.data&&result.data.cards)?result.data.cards:[];
+  if(!result.exists){
+   // Migrasi satu kali dari data browser lama hanya jika ruang Firebase akun ini masih kosong.
+   let legacy=[];
+   try{const parsed=JSON.parse(localStorage.getItem(WA_LEGACY_KEY)||'null');if(Array.isArray(parsed))legacy=parsed;}catch(_){}
+   cards=legacy;
+   waSyncReady=true;
+   await waRequest('PUT',{cards});
+  }else{
+   cards=serverCards;
+   waSyncReady=true;
+  }
+  waLastServerUpdate=Date.now();
+  renderCards();
+  if(pageMode!=='list')renderEntries();
+ }catch(error){
+  waSyncReady=false;
+  showSimpleToast(error.message||'Data WA gagal dimuat');
+  console.error(error);
+ }
+}
+
 function sorted(items){return [...(items||[])].sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0))}
 // Nomor dibandingkan berdasarkan angka saja agar format spasi/tanda baca tidak membuat duplikat.
 function normalizePhoneNumber(value){return String(value||'').replace(/\D/g,'')}
@@ -3855,7 +3907,19 @@ async function copyQuiet(value){
  const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return !!ok}catch(e){return false}
 }
 async function copyText(value){const ok=await copyQuiet(value);alert(ok?'Nomor WA berhasil disalin':'Tidak dapat menyalin nomor. Silakan salin secara manual.')}
-renderCards();showPage('list');
+setInterval(async()=>{
+ if(document.visibilityState!=='visible'||!waSyncReady||waSyncBusy)return;
+ try{
+  const result=await waRequest('GET');
+  const fresh=Array.isArray(result.data&&result.data.cards)?result.data.cards:[];
+  if(JSON.stringify(fresh)!==JSON.stringify(cards)){
+   cards=fresh;renderCards();
+   if(pageMode!=='list')renderEntries();
+  }
+ }catch(error){console.warn('Pembaruan WA dari perangkat lain gagal:',error.message||error)}
+},5000);
+
+cards=[];renderCards();showPage('list');loadWaFromFirebase();
 
     // Home membuka/menyembunyikan tombol. VA, WD, LINK, dan WA menuju file masing-masing.
     (() => {
