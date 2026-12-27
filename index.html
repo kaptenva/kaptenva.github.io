@@ -786,21 +786,21 @@ try {
    });
  }
  async function loadCards(){
-   if(!canManage()){
-     cards=[];
-     loaded=true;
-     renderCards();
-     return;
-   }
    try{
-     // Hanya akun yang sudah login dapat membaca ruang data miliknya.
-     const data=await api('/cards');
+     // Login: baca data sesuai akun. Logout: baca kartu bersama dalam mode lihat saja.
+     let data;
+     if(canManage()) data=await api('/cards');
+     else {
+       const response=await fetch(API+'/public/cards',{method:'GET'});
+       data=await response.json().catch(()=>({}));
+       if(!response.ok)throw new Error(data.error||'Kartu belum dapat dimuat.');
+     }
      cards=Array.isArray(data.cards)?data.cards.filter(x=>x&&typeof x==='object'&&typeof x.title==='string'):[];
      loaded=true;renderCards();
    }catch(e){
      console.error('Penyimpanan kartu:',e);
      cards=[];loaded=true;renderCards();
-     console.warn('Kartu pengunjung belum dapat dimuat:',e.message||e);
+     console.warn('Kartu belum dapat dimuat:',e.message||e);
    }
  }
  async function applyAuth(detail){
@@ -906,7 +906,7 @@ try {
      logout.innerHTML='<i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>';
      logout.addEventListener('click',()=>{
        clearTokens();
-       publish(null);showLogin('Silakan login untuk melanjutkan.');
+       publish(null);hideLogin();
      });
      nav.appendChild(logout);
    }
@@ -929,7 +929,7 @@ try {
    finally{setBusy(false);}
  });
  // Akses pengunjung dihapus: semua pengguna wajib login.
- showLogin('');publish(null);
+ hideLogin();publish(null);
  (async()=>{
    let t='',rt='';
    try{t=localStorage.getItem(TOKEN_KEY)||'';rt=localStorage.getItem(REFRESH_TOKEN_KEY)||'';}catch(_){}
@@ -943,7 +943,7 @@ try {
      const account=await verifyToken(t);
      publish(account);hideLogin();
    }catch(_){
-     clearTokens();publish(null);
+     clearTokens();publish(null);hideLogin();
    }
  })();
 })();
