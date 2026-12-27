@@ -296,6 +296,10 @@ body { padding: 18px 14px 36px !important; } .container { margin-top: 0 !importa
   border-radius:10px;background:#fff;color:#555;font-size:16px;cursor:pointer;
 }
 body.kaptenva-auth-locked{overflow:hidden!important}
+
+body.kaptenva-auth-locked #homePageMenu{visibility:hidden!important;pointer-events:none!important}
+body.kaptenva-auth-locked #savedCards{visibility:hidden!important}
+body.kaptenva-auth-locked #btn-add-card{visibility:hidden!important}
 </style>
 
 <style id="kaptenva-nav-no-flash-fix">
@@ -340,12 +344,13 @@ body.kaptenva-visitor .saved-card-main{
   padding:6px 8px;
 }
 body.kaptenva-visitor .saved-card-title{
-  font-size:clamp(10px,3vw,13px);
+  font-size:16px!important;
   line-height:1.15;
   -webkit-line-clamp:2;
 }
 body.kaptenva-visitor .saved-card-note{
-  font-size:9px!important;
+  font-size:12px!important;
+  line-height:1.1!important;
   margin-top:2px!important;
 }
 
@@ -356,6 +361,34 @@ body.kaptenva-visitor .saved-card-note{
 /* Cegah browser menggeser posisi halaman saat daftar kartu selesai dirender. */
 html, body, .container, #cardsContainer, .cards-container, #savedCards, .saved-cards {
   overflow-anchor: none !important;
+}
+</style>
+
+
+<style id="kaptenva-initial-auth-visibility">
+/* Keadaan awal sebelum pemeriksaan sesi: cegah tombol akun/tambah sempat tampil. */
+#homePageMenu > .va-link,
+#homePageMenu > .wd-link,
+#homePageMenu > .link-link,
+#homePageMenu > .wa-link {
+  display:none !important;
+}
+#btn-add-card {
+  display:none !important;
+}
+#kaptenvaLoginButton,
+#kaptenvaLogoutButton {
+  visibility:hidden !important;
+}
+body.kaptenva-nav-ready #homePageMenu > .home-page-link:not([hidden]) {
+  display:flex !important;
+}
+body.kaptenva-nav-ready #kaptenvaLoginButton:not([hidden]),
+body.kaptenva-nav-ready #kaptenvaLogoutButton:not([hidden]) {
+  visibility:visible !important;
+}
+body.kaptenva-account-ready #btn-add-card {
+  display:flex !important;
 }
 </style>
 
@@ -632,12 +665,6 @@ try {
    if(!response.ok) throw new Error(data.error||'Gagal mengakses penyimpanan kartu.');
    return data;
  }
- async function publicCards(){
-   const response=await fetch(API+'/public/cards',{method:'GET',headers:{'Accept':'application/json'}});
-   const data=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(data.error||'Gagal memuat kartu pengunjung.');
-   return data;
- }
  function canManage(){return !!auth.uid;}
  function updateControls(){
    openBtn.hidden=!canManage();
@@ -759,11 +786,15 @@ try {
    });
  }
  async function loadCards(){
+   if(!canManage()){
+     cards=[];
+     loaded=true;
+     renderCards();
+     return;
+   }
    try{
-     // Admin/pengguna login membaca ruang data sendiri; pengunjung hanya membaca kartu umum.
-     const data=canManage()
-       ? await api('/cards')
-       : await publicCards();
+     // Hanya akun yang sudah login dapat membaca ruang data miliknya.
+     const data=await api('/cards');
      cards=Array.isArray(data.cards)?data.cards.filter(x=>x&&typeof x==='object'&&typeof x.title==='string'):[];
      loaded=true;renderCards();
    }catch(e){
@@ -804,6 +835,7 @@ try {
  window.KaptenVAAuth={user:null,openLogin:()=>showLogin('')};
  function publish(next){
    user=next;
+   document.body.classList.toggle('kaptenva-account-ready',!!next);
    window.KaptenVAAuth.user=next;
    document.dispatchEvent(new CustomEvent('kaptenva-auth-change',{detail:next||{}}));
    applyNavigation(next);
@@ -829,7 +861,7 @@ try {
    document.body.classList.remove('kaptenva-nav-ready');
    const va=nav.querySelector('.va-link');
    const restricted=['.wd-link','.link-link','.wa-link'];
-   if(va)va.hidden=false;
+   if(va)va.hidden=!account;
    restricted.forEach(sel=>{const el=nav.querySelector(sel);if(el)el.hidden=!(account&&account.isAdmin);});
    let loginButton=document.getElementById('kaptenvaLoginButton');
    if(!loginButton){
@@ -847,7 +879,7 @@ try {
      logout.innerHTML='<i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>';
      logout.addEventListener('click',()=>{
        try{localStorage.removeItem(TOKEN_KEY);}catch(_){}
-       publish(null);hideLogin();
+       publish(null);showLogin('Silakan login untuk melanjutkan.');
      });
      nav.appendChild(logout);
    }
@@ -869,8 +901,8 @@ try {
    }catch(e){message.textContent=e.message||'Login gagal. Silakan coba lagi.';}
    finally{setBusy(false);}
  });
- // Home tetap terbuka untuk pengunjung; login hanya muncul saat tombol Login disentuh.
- hideLogin();publish(null);
+ // Akses pengunjung dihapus: semua pengguna wajib login.
+ showLogin('');publish(null);
  (async()=>{
    let t='';try{t=localStorage.getItem(TOKEN_KEY)||'';}catch(_){}
    if(!t)return;
