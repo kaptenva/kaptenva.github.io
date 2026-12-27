@@ -812,7 +812,9 @@ try {
  document.addEventListener('kaptenva-auth-change',e=>applyAuth(e.detail||{}));
  // Script auth berada setelah script kartu; ambil sesi yang sudah diverifikasi bila tersedia.
  if(window.KaptenVAAuth&&window.KaptenVAAuth.user)applyAuth(window.KaptenVAAuth.user);
- else {applyAuth({});}
+ // Jangan memuat kartu publik sebagai status sementara.
+ // Tunggu event kaptenva-auth-change setelah pemeriksaan sesi selesai,
+ // agar kartu akun biasa tidak sempat menampilkan kartu dari akun lain.
 })();
 </script>
 
