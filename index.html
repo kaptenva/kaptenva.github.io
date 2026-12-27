@@ -822,6 +822,7 @@ try {
  'use strict';
  const AUTH_API='https://kaptenva-auth.nasik.workers.dev';
  const TOKEN_KEY='kaptenva_auth_id_token';
+ const REFRESH_TOKEN_KEY='kaptenva_auth_refresh_token';
  const gate=document.getElementById('kaptenvaLoginGate');
  const form=document.getElementById('kaptenvaLoginForm');
  const emailInput=document.getElementById('kaptenvaLoginEmail');
@@ -878,7 +879,7 @@ try {
      logout.title='Keluar';logout.setAttribute('aria-label','Keluar');
      logout.innerHTML='<i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>';
      logout.addEventListener('click',()=>{
-       try{localStorage.removeItem(TOKEN_KEY);}catch(_){}
+       clearTokens();
        publish(null);showLogin('Silakan login untuk melanjutkan.');
      });
      nav.appendChild(logout);
@@ -896,7 +897,7 @@ try {
      const d=await r.json().catch(()=>({}));
      if(!r.ok||!d.idToken)throw new Error(d.error||'Login gagal. Periksa email dan password.');
      const account=await verifyToken(d.idToken);
-     try{localStorage.setItem(TOKEN_KEY,d.idToken);}catch(_){}
+     saveTokens(d.idToken,d.refreshToken);
      publish(account);hideLogin();
    }catch(e){message.textContent=e.message||'Login gagal. Silakan coba lagi.';}
    finally{setBusy(false);}
@@ -904,10 +905,20 @@ try {
  // Akses pengunjung dihapus: semua pengguna wajib login.
  showLogin('');publish(null);
  (async()=>{
-   let t='';try{t=localStorage.getItem(TOKEN_KEY)||'';}catch(_){}
-   if(!t)return;
-   try{const account=await verifyToken(t);publish(account);}
-   catch(_){try{localStorage.removeItem(TOKEN_KEY);}catch(_){}publish(null);}
+   let t='',rt='';
+   try{t=localStorage.getItem(TOKEN_KEY)||'';rt=localStorage.getItem(REFRESH_TOKEN_KEY)||'';}catch(_){}
+   if(!t&&!rt)return;
+   try{
+     if(rt){
+       const account=await refreshSession(rt);
+       publish(account);hideLogin();return;
+     }
+     // Kompatibilitas sesi lama yang belum memiliki refresh token.
+     const account=await verifyToken(t);
+     publish(account);hideLogin();
+   }catch(_){
+     clearTokens();publish(null);
+   }
  })();
 })();
 </script>
