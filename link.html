@@ -1429,7 +1429,7 @@ async function placeAtPosition(id, requestedPosition){
 }
 function renderCards(){cards.replaceChildren();const list=ordered().filter(([,item])=>(item.brand||"Umum")===currentBrand);if(!list.length){const e=document.createElement("div");e.className="empty";e.textContent="Belum ada catatan di kategori "+currentBrand+". Tekan Tambah untuk membuat catatan pertama.";cards.append(e);return}
 list.forEach(([id,item],i)=>{const p=i===0?palette[0]:palette[((i-1)%(palette.length-1))+1],card=document.createElement("article");card.className="card";card.style.setProperty("--border",p[0]);card.style.setProperty("--bg",p[1]);card.style.setProperty("--copy",p[2]);
-const cp=document.createElement("button");cp.className="copy";cp.type="button";cp.title="Salin link";cp.innerHTML=svg.copy;cp.onclick=async()=>{try{const value=String(item.url||"");if(!value)throw Error("Link kosong");if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{const t=document.createElement("textarea");t.value=value;t.setAttribute("readonly","");t.style.position="fixed";t.style.left="-9999px";t.style.top="0";document.body.append(t);t.focus();t.select();t.setSelectionRange(0,t.value.length);const ok=document.execCommand("copy");t.remove();if(!ok)throw Error("Browser menolak salin")}msg("Link berhasil disalin")}catch(e){msg("Gagal menyalin link")}};
+const cp=document.createElement("button");cp.className="copy";cp.type="button";cp.title="Salin link";cp.innerHTML=svg.copy;cp.onclick=async()=>{try{const value=String(item.url||"");if(!value)throw Error("Link kosong");if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{const t=document.createElement("textarea");t.value=value;t.setAttribute("readonly","");t.style.position="fixed";t.style.left="-9999px";t.style.top="0";document.body.append(t);t.focus();t.select();t.setSelectionRange(0,t.value.length);const ok=document.execCommand("copy");t.remove();if(!ok)throw Error("Browser menolak salin")}}catch(e){msg("Gagal menyalin link")}};
 const main=document.createElement("div");main.className="main";main.tabIndex=0;main.setAttribute("role","link");main.setAttribute("aria-label","Buka "+(item.title||"link"));
 const titleRow=document.createElement("div");titleRow.className="card-title-row";
 const title=document.createElement("div");title.className="title";title.textContent=item.title||"(Tanpa judul)";
@@ -1460,7 +1460,9 @@ flags.append(check);titleRow.append(title,flags);main.append(titleRow);if(String
   // Hanya buka alamat web yang valid; External Links WebToApp akan
   // mengarahkan tautan tersebut ke browser luar aplikasi.
   if(/^https?:\/\//i.test(u)){
-    window.open(u,"_blank","noopener,noreferrer");
+    const bridge=window.NativeBridge;
+    if(bridge&&typeof bridge.openUrl==="function")bridge.openUrl(u);
+    else window.open(u,"_blank","noopener,noreferrer");
   }else{
     msg("Link tidak valid");
   }
