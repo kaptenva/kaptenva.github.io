@@ -928,22 +928,31 @@ try {
    }catch(e){message.textContent=e.message||'Login gagal. Silakan coba lagi.';}
    finally{setBusy(false);}
  });
- // Akses pengunjung dihapus: semua pengguna wajib login.
- hideLogin();publish(null);
+ // Tahan tombol navigasi dan tombol Login/Keluar tetap tersembunyi
+ // sampai status sesi selesai diperiksa, agar tidak berkedip saat refresh.
+ hideLogin();
  (async()=>{
    let t='',rt='';
    try{t=localStorage.getItem(TOKEN_KEY)||'';rt=localStorage.getItem(REFRESH_TOKEN_KEY)||'';}catch(_){}
-   if(!t&&!rt)return;
+   if(!t&&!rt){
+     publish(null);
+     return;
+   }
    try{
      if(rt){
        const account=await refreshSession(rt);
-       publish(account);hideLogin();return;
+       publish(account);
+       hideLogin();
+       return;
      }
      // Kompatibilitas sesi lama yang belum memiliki refresh token.
      const account=await verifyToken(t);
-     publish(account);hideLogin();
+     publish(account);
+     hideLogin();
    }catch(_){
-     clearTokens();publish(null);hideLogin();
+     clearTokens();
+     publish(null);
+     hideLogin();
    }
  })();
 })();
